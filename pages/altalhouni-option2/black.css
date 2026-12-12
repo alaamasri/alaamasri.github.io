@@ -1,0 +1,39 @@
+/* Black version: only what the palette change alone cannot solve. Loaded last. */
+
+/* header: the grey mark turns cream */
+.nav .nav-brand img { filter: none !important; content: url('images/logo-mark-light.png'); }
+.nav { border-bottom-color: rgba(250,246,236,0.1); }
+::selection { background: var(--gold-dark-bg); color: #0b0b09; }
+html { scrollbar-color: #4a473c #0b0b09; background: #0b0b09; }
+
+/* faint logo behind "The team." */
+.op-team-h::after { background: #faf6ec !important; opacity: 0.055 !important; }
+
+/* footer sits on the page black with a hairline, so it doesn't glow after the last section */
+footer.tf { background: #0b0b09; border-top: 1px solid rgba(250,246,236,0.1); }
+
+/* white studio photos: take the glare off */
+.bn-split-img { background: #d9d7d2; }
+.bn-split-img img { filter: brightness(0.9); }
+
+/* map: same free tiles, turned dark */
+.dir, .leaflet-container { background: #12120f !important; }
+.dir-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.82) contrast(0.92) !important; }
+.pin i { background: #d9b45b !important; border-color: #0b0b09 !important; }
+.pin span { background: #1c1b17 !important; color: #f3eedf !important; }
+.pin.on span { background: #d9b45b !important; color: #0b0b09 !important; }
+.leaflet-control-zoom a { background: #1c1b17 !important; color: #f3eedf !important; border-color: #35332b !important; }
+.leaflet-control-zoom a:hover { background: #2a2822 !important; color: #fff !important; }
+.leaflet-control-attribution { background: rgba(11,11,9,0.8) !important; color: #b5af9f !important; }
+.leaflet-control-attribution a { color: #d9b45b !important; }
+
+/* directory panel: quiet edge */
+.dir-list { border-color: rgba(250,246,236,0.14) !important; background: rgba(15,14,12,0.86) !important; box-shadow: 0 18px 50px rgba(0,0,0,0.45) !important; }
+@media (max-width: 860px) { .dir-list { background: var(--b0) !important; box-shadow: none !important; } }
+
+/* the photo of the suit on white, beside the numbered steps */
+.bn-process-img img[src*="xby-"] { filter: brightness(0.88); }
+
+/* full-width photo sections: deeper, so they sit in the black */
+.impact-img img { filter: brightness(0.7) contrast(1.05); }
+.bn-dim .impact-img img { filter: brightness(0.5) contrast(1.08); }
