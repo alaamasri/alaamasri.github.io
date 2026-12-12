@@ -38,13 +38,13 @@ a { color: inherit; text-decoration: none; }
   transition: padding 0.4s ease, background 0.4s ease;
 }
 .nav.transparent { background: transparent; border-bottom-color: transparent; }
-.nav.transparent .nav-brand img { filter: brightness(0) invert(1); }
+.nav.transparent .nav-brand img { filter: none; }
 .nav.transparent .nav-brand span, .nav.transparent .nav-menu a { color: var(--paper); }
 .nav.scrolled { padding: 10px 56px; background: rgba(250,246,236,0.96); border-bottom-color: rgba(26,26,22,0.06); }
-.nav.scrolled .nav-brand img { filter: none; }
+.nav.scrolled .nav-brand img { filter: brightness(0) opacity(0.9); }
 .nav.scrolled .nav-brand span, .nav.scrolled .nav-menu a { color: var(--ink); }
 .nav-brand { display: flex; align-items: center; gap: 14px; }
-.nav-brand img { height: 42px; width: auto; object-fit: contain; transition: filter 0.3s ease; }
+.nav-brand img { content: url('images/logo-mark-light.png'); filter: brightness(0) opacity(0.9); height: 42px; width: auto; object-fit: contain; transition: filter 0.3s ease; }
 .nav-brand span {
   font-family: 'Instrument Serif', serif;
   font-size: 24px; white-space: nowrap;

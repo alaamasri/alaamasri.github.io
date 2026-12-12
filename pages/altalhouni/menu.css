@@ -14,7 +14,7 @@
 
   .nav.is-open { background: #1a1a16 !important; border-bottom-color: transparent !important; }
   .nav.is-open .nav-toggle, .nav.is-open .nav-brand span { color: #faf6ec !important; }
-  .nav.is-open .nav-brand img { filter: brightness(0) invert(1); }
+  .nav.is-open .nav-brand img { filter: none; }
 
   .js .nav-menu { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; height: 100dvh; overflow: hidden auto; overscroll-behavior: contain; display: block; padding: 20px clamp(20px, 3.9vw, 56px) 110px; background: #1a1a16; visibility: hidden; opacity: 0; transition: opacity 0.25s ease, visibility 0s 0.25s; }
   .js .is-open .nav-menu { visibility: visible; opacity: 1; transition: opacity 0.25s ease; }
