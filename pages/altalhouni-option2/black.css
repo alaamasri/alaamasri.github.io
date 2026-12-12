@@ -1,7 +1,7 @@
 /* Black version: only what the palette change alone cannot solve. Loaded last. */
 
-/* header: the original faded mark, in white */
-.nav .nav-brand img { filter: brightness(0) invert(1) !important; }
+/* header: solid mark */
+.nav .nav-brand img { filter: none !important; content: url('images/logo-mark-light.png'); }
 .nav { border-bottom-color: rgba(250,246,236,0.1); }
 ::selection { background: var(--gold-dark-bg); color: #0b0b09; }
 html { scrollbar-color: #4a473c #0b0b09; background: #0b0b09; }
