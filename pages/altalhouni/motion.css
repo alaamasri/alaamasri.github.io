@@ -1,0 +1,58 @@
+/* Scroll motion, shared. Nothing is hidden by this file alone: without motion.js every block is simply visible. */
+:root { --m-ease: cubic-bezier(.16,1,.3,1); }
+
+/* Thin lines that draw themselves (motion.js swaps the border for this) */
+.m-line { position: relative; }
+.m-line.m-top { border-top-color: transparent !important; }
+.m-line.m-bottom { border-bottom-color: transparent !important; }
+.m-line.m-top::before, .m-line.m-bottom::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; transform-origin: left; pointer-events: none; }
+.m-line.m-top::before { top: -1px; background: var(--m-top); }
+.m-line.m-bottom::after { bottom: -1px; background: var(--m-bottom); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the headline glides in from the right and settles, the rest follows as a quiet second beat */
+  .hx-lines { animation: m-in 0.5s var(--m-ease) 60ms backwards, m-rise 2s var(--m-ease) 60ms backwards; }
+  .hx-lede { animation: m-in 2.6s var(--m-ease) 400ms backwards, m-rise-s 2.6s var(--m-ease) 400ms backwards; }
+  .hx-index { animation: m-in 2.6s var(--m-ease) 700ms backwards; }
+
+  /* Layers that drift with the scroll; motion.js writes --py */
+  .hx, .impact-img { overflow: hidden; }
+  .hx-media { translate: 0 var(--py, 0px); }
+  .impact-img img { top: -8%; height: 116%; translate: 0 var(--py, 0px); }
+  .proof::before, footer.tf::before { translate: 0 var(--py, 0px); }
+}
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-rise { from { translate: 60px 0; } }
+@keyframes m-rise-s { from { translate: 0 10px; } }
+/* Every later slide line arrives the way the first one does */
+@media (prefers-reduced-motion: no-preference) {
+  .hx .hx-line { transform: translateX(60px); }
+  .hx .hx-line.on { transform: none; transition: opacity .5s var(--m-ease) .3s, visibility 0s .3s, transform 2s var(--m-ease) .3s; }
+}
+
+/* About, Impact and Our people: the same opening as the home headline */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-open, .im-open, .op-open { overflow: clip; }
+  .ab-open h1, .im-open h1, .op-open h1 { animation: m-in 0.5s var(--m-ease) 60ms backwards, m-rise 2s var(--m-ease) 60ms backwards; }
+  .ab-open .eyebrow, .im-open .eyebrow, .op-open .eyebrow { animation: m-in 1.2s var(--m-ease) 60ms backwards; }
+  .ab-lede, .im-open p, .op-lede, .op-two p { animation: m-in 2.6s var(--m-ease) 400ms backwards, m-rise-s 2.6s var(--m-ease) 400ms backwards; }
+  .op-open img { animation: m-in 1.8s var(--m-ease) 200ms backwards; }
+  .ab-story > img { object-position: 50% calc(60% + var(--py, 0%)); }
+  .im .im-wheat { object-position: 50% calc(60% + var(--py, 0%)); }
+  .im .im-street { object-position: 50% calc(64% + var(--py, 0%)); }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) { .ab-story > img { object-position: 72% calc(50% + var(--py, 0%)); } }
+
+/* Our business, News and the company pages */
+.bn-steps li::after { transform-origin: top; }
+.bn-process { overflow-x: clip; } /* text arriving from the right must not widen the page */
+@media (prefers-reduced-motion: no-preference) {
+  .ob main { overflow-x: clip; }
+  .nw-open { overflow: clip; }
+  .ob-head h1, .nw-open h1, .bn-hero-title h1 { animation: m-in 0.5s var(--m-ease) 60ms backwards, m-rise 2s var(--m-ease) 60ms backwards; }
+  .ob-head .eyebrow, .nw-eyebrow, .bn-crumb { animation: m-in 1.2s var(--m-ease) 60ms backwards; }
+  .ob-head p, .nw-open p, .bn-hero-lede { animation: m-in 2.6s var(--m-ease) 400ms backwards, m-rise-s 2.6s var(--m-ease) 400ms backwards; }
+  /* the logo only fades, in its place; the title beside it does the moving */
+  .bn-logo, .bn-hero-title h1:has(.bn-wordmark) { animation: m-in 0.9s ease-out 150ms backwards; }
+  .bn-hero-img { translate: 0 var(--py, 0px); }
+}
