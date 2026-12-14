@@ -31,7 +31,8 @@
     ['.news-teaser .container > .eyebrow, .news-teaser .section-head', 'up', 80],
     ['.news-grid > .news-card', 'up', 90],
     ['.news-teaser .container > div:last-child', 'small', 0],
-    ['.press-head > *', 'up', 80],
+    ['.reach > div > *', 'up', 80],
+    ['.reach > img', 'fade', 0],
     ['.press-list > div > *', 'up', 50],
     /* about */
     ['.ab-story > img', 'slow', 0],
@@ -42,6 +43,11 @@
     ['.ab-val > div > *', 'up', 80],
     ['.ab-val dl > div > *', 'up', 60],
     ['.ab-team > div > *', 'up', 80],
+    /* careers */
+    ['.ca-work > *', 'up', 80],
+    ['.ca-group > img', 'fade', 0],
+    ['.ca-group > div > *', 'up', 80],
+    ['.ca-jobs > h2, .ca-jobs > div > *', 'up', 80],
     /* impact */
     ['.im-photo', 'fade', 0],
     ['.im-msg > div > *', 'up', 80],

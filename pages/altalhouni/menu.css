@@ -4,7 +4,6 @@
   .nav, .nav.scrolled { padding-inline: clamp(20px, 3.9vw, 56px); }
   .js .nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px -8px 0; padding: 0; background: none; border: 0; color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .nav.transparent .nav-toggle, .xby .nav .nav-toggle { color: #faf6ec; }
-  .nav-toggle:focus-visible, .nav.is-open a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   /* two lines that cross into a close mark */
   .nav-toggle i { grid-area: 1 / 1; width: 24px; height: 1.5px; background: currentColor; transition: transform 0.35s cubic-bezier(.16,1,.3,1); }
   .nav-toggle i:first-child { transform: translateY(-4px); }

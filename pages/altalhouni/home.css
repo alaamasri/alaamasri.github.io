@@ -8,7 +8,6 @@
   font-variant-numeric: lining-nums;
 }
 .hn ::selection { background: var(--brass); color: var(--paper); }
-.hn :focus-visible { outline: 2px solid var(--brass-glow); outline-offset: 3px; }
 .hn em { font-style: italic; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -89,7 +88,6 @@
 .hx-tab::before { background: var(--paper); transform: scaleX(0); transform-origin: left; z-index: 1; }
 .hx-tab.on::before { animation: hxProgress var(--dur, 7s) linear forwards; }
 .hx.paused .hx-tab.on::before { animation-play-state: paused; }
-.hx-tab:focus-visible::after, .hx-tab:focus-visible::before { height: 4px; margin-top: -2px; }
 @media (hover: hover) {
   .hx-tab:hover::after, .hx-tab:hover::before { height: 4px; margin-top: -2px; }
   .hx-tab:hover::after { background: rgba(250,246,236,0.62); }
@@ -176,7 +174,7 @@
   background: linear-gradient(0deg, rgba(26,26,22,0.92) 0%, rgba(26,26,22,0.6) 34%, rgba(26,26,22,0) 62%),
               linear-gradient(180deg, rgba(26,26,22,0.45) 0%, rgba(26,26,22,0) 22%);
 }
-.fr a:hover > img, .fr a:focus-visible > img { transform: scale(1.04); }
+.fr a:hover > img { transform: scale(1.04); }
 .fr-year {
   position: absolute; z-index: 1; top: 20px; left: 24px;
   font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: 34px; line-height: 1; letter-spacing: -0.02em;
@@ -250,7 +248,7 @@
 .press-list dt { font-size: 14px; color: var(--ink-soft); }
 .press-list dd { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; letter-spacing: -0.01em; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
 .press-list a { text-decoration: none; transition: color .25s; }
-.press-list a:hover, .press-list a:focus-visible { color: var(--brass); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.press-list a:hover { color: var(--brass); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1100px) {
@@ -312,3 +310,16 @@
 .proof::before { content: ""; position: absolute; z-index: -1; pointer-events: none; aspect-ratio: 1; height: 1100px; top: calc(50% - 530px); left: max(37%, 530px); background: url("images/logo-mark.svg") center / contain no-repeat; opacity: 0.06; }
 @media (max-width: 980px) { .proof::before { height: auto; width: 150%; max-width: 900px; top: auto; bottom: -70px; left: 12%; } }
 .bn .proof::before { display: none; } /* home page only */
+
+/* home contact: words on the left, the office filling the right half */
+.hn main > .reach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; padding: 0 !important; background: var(--cream); }
+.reach > div { padding: 44px clamp(32px, 5vw, 80px) 44px max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); }
+.reach h2 { font-size: clamp(42px, 5.4vw, 78px); line-height: 1.02; }
+.reach p { margin-top: 16px; max-width: 46ch; font-size: 16px; line-height: 1.7; color: var(--ink-soft); }
+.reach .btn-pill { margin-top: 24px; }
+.reach > img { display: block; width: 100%; height: 100%; min-height: 380px; max-height: 420px; object-fit: cover; object-position: 60% 50%; }
+@media (max-width: 860px) {
+  .hn main > .reach { grid-template-columns: minmax(0, 1fr); }
+  .reach > div { padding: 52px var(--gutter) 36px; }
+  .reach > img { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}

@@ -44,10 +44,10 @@ a { color: inherit; text-decoration: none; }
 .nav.scrolled .nav-brand img { filter: brightness(0) opacity(0.9); }
 .nav.scrolled .nav-brand span, .nav.scrolled .nav-menu a { color: var(--ink); }
 .nav-brand { display: flex; align-items: center; gap: 14px; }
-.nav-brand img { content: url('images/logo-mark-light.png'); filter: brightness(0) opacity(0.9); height: 42px; width: auto; object-fit: contain; transition: filter 0.3s ease; }
+.nav-brand img { content: url('images/logo-mark-light.png'); filter: brightness(0) opacity(0.9); height: 48px; width: auto; object-fit: contain; transition: filter 0.3s ease; }
 .nav-brand span {
   font-family: 'Instrument Serif', serif;
-  font-size: 24px; white-space: nowrap;
+  font-size: 26px; white-space: nowrap;
   transition: color 0.3s ease;
 }
 .nav-menu { display: flex; align-items: center; gap: 32px; }
@@ -1484,7 +1484,6 @@ html, body { scroll-behavior: smooth; }
     transition: border-color 0.2s;
     outline: none;
   }
-.dir-search input:focus { border-color: var(--brass); }
 .dir-search::before {
     content: ''; position: absolute; left: 20px; top: 50%;
     width: 16px; height: 16px; transform: translateY(-50%);
@@ -1817,3 +1816,6 @@ html, body { scroll-behavior: smooth; }
 
 .co-sub-contact .co-sub-line { font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
 .co-sub-contact .co-sub-line + .co-sub-line { margin-top: 2px; }
+
+/* no focus borders and no tap flash anywhere (owner request) */
+*, *::before, *::after { outline: none !important; -webkit-tap-highlight-color: transparent; }
