@@ -65,3 +65,8 @@
   .ab-team p { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ab-hist li, .ab-hist img, .ab-y, .ab-n { transition: none !important; } }
+
+/* Impact sections, merged into this page: their own grid handles the side spacing (impact.css) */
+.ab > .im { padding: 0 !important; }
+.im-wheat { scroll-margin-top: 72px; }
+.ab .im-com h2 { font-size: clamp(34px, 4vw, 58px); line-height: 1.08; }

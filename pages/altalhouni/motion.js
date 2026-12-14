@@ -49,8 +49,8 @@
     ['.im-com-h > *', 'up', 80],
     ['.im-c > *', 'up', 60],
     /* our people */
-    ['.op-team-h > *', 'up', 80],
-    ['.op-team li > *', 'up', 90],
+    ['.op-team > .eyebrow, .op-team > h2', 'up', 80],
+    ['.op-grid > article', 'up', 80],
     /* our business */
     ['.ob-sec > h2', 'up', 0],
     ['.ob-card', 'up', 90],
@@ -74,7 +74,7 @@
     ['.tf-top > *', 'up', 70],
     ['.tf-end > *', 'small', 70]
   ];
-  const LINES = '.ledger > div, .family-quote figcaption, .commit > div, .press-list > div, .ab-val dl > div, .im-c, .op-two, .op-team li, .ob-sec > h2, .bn .ledger, .bn-cols > *, .bn-channels > div, .bn-clients > li, .bn-cat > li, .bn-names, .tf-end';
+  const LINES = '.ledger > div, .family-quote figcaption, .commit > div, .press-list > div, .ab-val dl > div, .im-c, .op-two, .ob-sec > h2, .bn .ledger, .bn-cols > *, .bn-channels > div, .bn-clients > li, .bn-cat > li, .bn-names, .tf-end';
   /* [section that is measured, element that receives --py, mode, strength]
      'crop' moves the visible part of a photo inside its frame, in percent */
   const DRIFT = [

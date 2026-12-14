@@ -1,6 +1,6 @@
 /* Footer, shared by every page. Self-contained so it looks the same whichever page styles load before it. */
 footer.tf { --gold: var(--gold-dark-bg, #d9b45b); --soft: rgba(250,246,236,0.84); --rule: rgba(250,246,236,0.18); --g: clamp(20px, 3.9vw, 56px); background: var(--ink); color: var(--paper); font-family: 'Inter Tight', sans-serif; padding: clamp(56px, 5.6vw, 84px) max(var(--g), calc((100% - 1440px) / 2 + var(--g))) 28px; }
-.tf-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1.6fr) minmax(0, 3.8fr) minmax(0, 2.6fr); column-gap: clamp(28px, 3.4vw, 56px); }
+.tf-top { display: grid; grid-template-columns: minmax(0, 2.8fr) minmax(0, 7fr) minmax(0, 2.2fr); column-gap: clamp(28px, 3.4vw, 56px); }
 
 .tf-lead img { display: block; width: 38px; height: auto; margin: 0; opacity: 1; }
 .tf-name { display: block; width: fit-content; margin-top: 16px; font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; color: var(--paper); transition: color 0.2s ease; }
@@ -9,7 +9,8 @@ footer.tf { --gold: var(--gold-dark-bg, #d9b45b); --soft: rgba(250,246,236,0.84)
 
 .tf-col h2 { font-family: inherit; font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--gold); margin: 0 0 14px; }
 .tf-col ul { list-style: none; margin: 0; padding: 0; }
-.tf-biz ul { columns: 2; column-gap: 24px; }
+/* businesses in the Directory's categories */
+.tf-cats { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px 24px; }
 .tf-col li { break-inside: avoid; }
 .tf-col a, .tf-col address { display: block; padding: 4px 0; font-size: 16px; font-style: normal; line-height: 1.5; letter-spacing: -0.01em; color: var(--soft); }
 .tf-col address { margin-bottom: 10px; }
@@ -20,8 +21,9 @@ footer.tf a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px;
 .tf-end { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; margin-top: clamp(44px, 4.6vw, 72px); padding-top: 22px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.5; color: var(--soft); }
 .tf-end span:last-child { font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.2; letter-spacing: -0.005em; color: var(--paper); }
 
+@media (max-width: 1180px) { .tf-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1000px) {
-  .tf-top { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 2fr); row-gap: 40px; }
+  .tf-top { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); row-gap: 40px; }
   .tf-lead { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
