@@ -1,0 +1,24 @@
+/* Privacy Policy (privacy.html). Laid out like a news article: one centred reading column, no photo. */
+.ab.pp > * { padding-inline: max(var(--gutter), calc((100% - 720px) / 2)) !important; }
+
+.pp-head { padding-block: clamp(64px, 7vw, 112px) clamp(36px, 4vw, 56px); }
+.pp-head h1 { font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(42px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.035em; color: var(--ink); margin-top: 18px; }
+.pp-date { margin-top: 22px; font-size: 14px; color: var(--muted); }
+
+.hn main .pp-body { padding-block: 0 clamp(88px, 9vw, 136px); }
+.pp-text { border-top: 1px solid var(--line); padding-top: clamp(40px, 4.5vw, 64px); }
+.hn main .pp-text section { padding: 0 !important; scroll-margin-top: 96px; } /* the shared section padding would indent the text */
+.pp-text section + section { margin-top: clamp(48px, 5vw, 72px); }
+.pp-text h2 { font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.03em; margin: 0 0 20px; }
+.pp-text h2 span { color: var(--brass); }
+.pp-text p, .pp-text li, .pp-text address { font-size: 17px; line-height: 1.75; color: var(--ink-soft); text-wrap: pretty; }
+.pp-text p + p, .pp-text ul + p, .pp-text address + p { margin-top: 16px; }
+.pp-text ul { list-style: none; margin: 16px 0 20px; padding: 0; }
+.pp-text li { position: relative; padding-left: 22px; }
+.pp-text li + li { margin-top: 8px; }
+.pp-text li::before { content: ""; position: absolute; left: 0; top: 0.85em; width: 10px; height: 1px; background: var(--brass); }
+.pp-text strong { font-weight: 500; color: var(--ink); }
+.pp-text address { font-style: normal; margin-top: 12px; padding-left: 20px; border-left: 1px solid var(--brass); }
+.pp-text a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.pp-text a:hover { color: var(--brass); }
+
