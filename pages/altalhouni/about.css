@@ -70,3 +70,10 @@
 .ab > .im { padding: 0 !important; }
 .im-wheat { scroll-margin-top: 72px; }
 .ab .im-com h2 { font-size: clamp(34px, 4vw, 58px); line-height: 1.08; }
+
+/* Our History link (opens history.html): the old Amman photo full width, words over it */
+.hn main .ab-past{position:relative;padding:0!important;color:var(--paper);background:var(--ink)}
+.ab-past img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%;opacity:.62}
+.ab-past>div{position:absolute;left:0;right:0;bottom:0;padding:0 max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter))) clamp(40px,5vw,72px);background:linear-gradient(to top,rgba(26,26,22,.85),rgba(26,26,22,0))}
+.ab-past h2{font-size:clamp(34px,4.4vw,64px);line-height:1.04;margin:16px 0 18px}.ab-past p{font-size:17px;line-height:1.7;color:rgba(250,246,236,.82);max-width:48ch;margin-bottom:28px}
+@media(max-width:860px){.ab-past img{aspect-ratio:4/3}.ab-past>div{position:static;background:var(--ink);padding:36px var(--gutter) 56px}}

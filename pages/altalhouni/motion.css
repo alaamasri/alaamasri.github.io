@@ -40,6 +40,10 @@
   .ab-story > img { object-position: 50% calc(60% + var(--py, 0%)); }
   .im .im-wheat { object-position: 50% calc(60% + var(--py, 0%)); }
   .im .im-street { object-position: 50% calc(64% + var(--py, 0%)); }
+  .ab-past > img, .x-wide img { object-position: 50% calc(55% + var(--py, 0%)); }
+  .x-open h1 { animation: m-in 0.5s var(--m-ease) 60ms backwards, m-rise 2s var(--m-ease) 60ms backwards; }
+  .x-open .eyebrow { animation: m-in 1.2s var(--m-ease) 60ms backwards; }
+  .x-lede { animation: m-in 2.6s var(--m-ease) 400ms backwards, m-rise-s 2.6s var(--m-ease) 400ms backwards; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) { .ab-story > img { object-position: 72% calc(50% + var(--py, 0%)); } }
 

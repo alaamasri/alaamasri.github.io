@@ -43,6 +43,12 @@
     ['.ab-val > div > *', 'up', 80],
     ['.ab-val dl > div > *', 'up', 60],
     ['.ab-team > div > *', 'up', 80],
+    ['.ab-past > div > *', 'up', 80],
+    /* history */
+    ['.x-wide img', 'slow', 0],
+    ['.c1-yr > *', 'up', 80],
+    ['.c1-body > :not(.c1-ms)', 'up', 80],
+    ['.c1-ms > li', 'up', 60],
     /* careers */
     ['.ca-work > *', 'up', 80],
     ['.ca-group > img', 'fade', 0],
@@ -89,6 +95,8 @@
     ['.proof', '.proof', 'mid', -0.1],
     ['.impact', '.impact-img img', 'mid', -0.07],
     ['.ab-story > img', '.ab-story > img', 'crop', 16],
+    ['.ab-past', '.ab-past > img', 'crop', 16],
+    ['.x-wide', '.x-wide img', 'crop', 16],
     ['.im-wheat', '.im-wheat', 'crop', 16],
     ['.im-street', '.im-street', 'crop', 16],
     ['footer.tf', 'footer.tf', 'mid', -0.1]
