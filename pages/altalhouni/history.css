@@ -123,3 +123,4 @@
   .hn main .c3{padding-top:40px!important;padding-bottom:40px!important}
 }
 @media(max-width:860px){.hn main .x-wide{padding-bottom:0}.hn main .x-wide+.c3a .c3a-p:first-child{padding-top:40px}}
+.x-wide figcaption{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted);max-width:72ch}.x-wide figcaption b{font-weight:500;color:var(--ink)} /* the Ma'an station caption sits under the cover photo */
