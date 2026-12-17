@@ -32,6 +32,16 @@
 @media(max-width:860px){.hn main .c1-ch,.c1-two{grid-template-columns:minmax(0,1fr)}.c1-yr{position:static}.c1-p{grid-template-columns:120px minmax(0,1fr)}.c1-p.c1-np{grid-template-columns:minmax(0,1fr)}.c1-ms li{grid-template-columns:64px minmax(0,1fr);gap:16px}}
 
 /* v3: list with a changing photo (chosen 2026-12-17) */
+/* first two people: still rows with a small portrait, sides alternate; the scrolling photo is kept for the long milestone lists */
+.hn main .c3a{border-top:1px solid var(--line);padding-block:clamp(64px,7vw,104px) 0}
+.c3a-p{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.c3a-t{grid-column:1/8;grid-row:1}.c3a-p figure{grid-column:9/13;grid-row:1}
+.c3a-p+.c3a-p{margin-top:clamp(72px,8vw,120px)}
+.c3a-p.r .c3a-t{grid-column:6/13}.c3a-p.r figure{grid-column:1/5}
+.c3a-p figure{margin:0}
+.c3a-p img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;display:block}
+.c3-s.c3a-t{padding:0;border:0}
+.hn main .c3a+.c3{border-top:0;margin-top:clamp(72px,8vw,120px);padding-top:0}.hn main .c3+.c3a{border-top:0;padding-top:clamp(72px,8vw,120px)}.c3-s.c3a-t .c3-m:first-of-type{margin-top:28px}
 
 .x-open{padding-block:clamp(56px,6.5vw,96px) clamp(40px,4.5vw,64px);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);column-gap:clamp(32px,5vw,80px);align-items:end}
 .x-open .eyebrow{grid-column:1/-1}
@@ -43,14 +53,73 @@
 
 @media(max-width:600px){}
 @media(max-width:860px){.x-open{grid-template-columns:1fr;row-gap:20px}.x-wide img{aspect-ratio:4/3}}
-.hn main .c3{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);border-top:1px solid var(--line);padding-block:clamp(64px,7vw,104px)}
+.hn main .c3{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:1px solid var(--line);padding-block:clamp(64px,7vw,104px)}
 .c3-s{padding-bottom:56px}.c3-s+.c3-s{border-top:1px solid var(--line);padding-top:48px}
 .c3-s h2{font-size:clamp(30px,3vw,44px);line-height:1.06;margin:14px 0 18px}.c3-s .c3-h2{margin-top:40px}
 .c3-s p{font-size:16px;line-height:1.7;color:var(--ink-soft);max-width:56ch}.c3-s p+p{margin-top:14px}
 .c3-note{margin-top:22px!important;padding-left:18px;border-left:2px solid var(--brass)}.c3-note b{font-weight:500;color:var(--ink)}
 .c3-m{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line);margin-top:28px}.c3-m+.c3-m{margin-top:0}
 .c3-m time{font-family:var(--serif);font-size:28px;line-height:1;color:var(--brass)}.c3-m h3{font-size:17px;font-weight:500;line-height:1.35;letter-spacing:-.01em}.c3-m p{margin-top:4px;font-size:15px}
-.c3-r figure{position:sticky;top:96px;height:calc(100vh - 136px);background:var(--cream-dark);overflow:hidden}
+.c3-l{grid-column:1/8}.c3-r{grid-column:9/13}
+.c3-r figure{position:sticky;top:120px;height:auto;aspect-ratio:4/3;background:var(--cream-dark);overflow:hidden}
 .c3-r img{width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}.c3-r img.out{opacity:0}
-.c3-r img[src*="khalil"],.c3-r img[src*="yassin"]{object-fit:contain;padding:8%}
-@media(max-width:860px){.hn main .c3{grid-template-columns:minmax(0,1fr)}.c3-r{display:none}.c3-s[data-img]::before{content:"";display:block;aspect-ratio:16/10;margin-bottom:28px;background:center/cover var(--cream-dark);background-image:var(--bg)}}
+.c3-r img[data-p="1"]{object-position:50% 16%} /* portraits fill the frame, face kept in view */
+.c3-s{padding-bottom:clamp(88px,9vw,136px)}
+@media(max-width:860px){.c3a-p,.c3a-p.r{grid-template-columns:minmax(0,1fr);row-gap:28px}.c3a-t,.c3a-p.r .c3a-t{grid-column:1;grid-row:2}.c3a-p figure,.c3a-p.r figure{grid-column:1;grid-row:1;width:min(100%,280px)}.c3-l,.c3-r{grid-column:1}.hn main .c3{grid-template-columns:minmax(0,1fr)}.c3-r{display:none}.c3-s[data-img]::before{content:"";display:block;aspect-ratio:16/10;margin-bottom:28px;background:center/cover var(--cream-dark);background-image:var(--bg)}.c3-s[data-img*="khalil"]::before,.c3-s[data-img*="yassin"]::before{aspect-ratio:4/5;background-position:50% 16%}.c3-m[data-img]::before{content:"";grid-column:1/-1;aspect-ratio:16/10;background:center/cover var(--cream-dark);background-image:var(--bg)}.c3-m[data-img*="yassin"]::before,.c3-s[data-img="history-amman.jpg"] .c3-m[data-img="history-amman.jpg"]::before{display:none}}.c3 .c3-s,.c3 .c3-s+.c3-s{padding:0;border-top:0}.c3 .c3-m{margin-top:0}.c3 .c3-s:last-child .c3-m{border-bottom:1px solid var(--line)} /* Dr. Osama’s milestones: one list beside the scrolling photo */
+
+/* polish 2026-12-17: one rhythm for all four people. Text always 6 columns, photo always 5, a column of air between;
+   each person opens with a hairline; paragraphs and milestone lists share one width; every photo 4:5 */
+.hn main .c3a,.hn main .c3{border-top:0;padding-block:0;margin-top:0}
+.c3a-p,.hn main .c3{column-gap:24px;align-items:start;border-top:1px solid var(--line);padding-block:clamp(56px,6vw,88px)}
+.c3a-p+.c3a-p{margin-top:0}
+.hn main .c3+.c3a{padding-top:0}
+.hn main .c3a-ng{border-bottom:1px solid var(--line);margin-bottom:clamp(72px,8vw,120px)}
+.c3a-t,.c3-l{grid-column:1/7}
+.c3a-p figure,.c3-r{grid-column:8/13}
+.c3a-p.r figure{grid-column:1/6}.c3a-p.r .c3a-t{grid-column:7/13}
+.c3a-p img,.c3-r figure{aspect-ratio:4/5}
+.c3-r figure{top:112px;height:auto}
+.c3-s p,.c3a-t p{max-width:none}
+.c3-s .eyebrow{display:block}
+.c3-s h2{margin:14px 0 20px}
+.c3-note{margin:24px 0 0!important}
+.c3-s .c3-m:first-of-type{margin-top:36px}
+.c3-m{grid-template-columns:72px minmax(0,1fr);gap:16px;padding:16px 0}
+.c3-m time{font-size:26px}
+.c3-s>.c3-m:last-child{border-bottom:1px solid var(--line)}
+.c3 .c3-s{padding:0}
+.hn main .c3a+.c3{padding-top:clamp(56px,6vw,88px);border-top:1px solid var(--line)}
+@media(max-width:860px){
+  .c3a-p,.hn main .c3{padding-block:48px}
+  .c3a-t,.c3-l,.c3a-p.r .c3a-t{grid-column:1}
+  .c3a-p figure,.c3a-p.r figure{grid-column:1;width:min(100%,300px)}
+  .c3-r{display:none}
+}
+.c3a-p{align-items:center} /* still photos sit level with the middle of their text */
+.c3-r{align-self:stretch} /* Dr. Osama: the photo column runs the full height so the photo stays put while his text scrolls */
+@media(max-width:860px){.c3a-p{align-items:start}}
+.c3-r figure{aspect-ratio:1/1} /* shorter than the portraits so Dr. Osama’s text has room to scroll past it */
+.x-wide{margin:0}.x-wide img{width:100%;height:auto;display:block}
+.hn main .x-wide+.c3a .c3a-p:first-child{border-top:0;padding-top:0}
+.c3-r figure{aspect-ratio:4/5} /* Dr. Osama's photo back to the portrait height */
+.hn main .x-wide{padding-inline:max(var(--gutter,56px),calc((100% - 1440px)/2 + var(--gutter,56px)));padding-bottom:clamp(56px,6vw,88px)}
+.x-wide img{aspect-ratio:21/9;object-fit:cover;object-position:50% 55%}
+@media(max-width:860px){.hn main .x-wide{padding-inline:24px;padding-bottom:40px}.x-wide img{aspect-ratio:4/3}}
+.hn main .c3a+.c3{margin-top:0} /* same gap before Dr. Osama as between the other people */
+.hn main .c3 .c3-s .c3-m,.hn main .c3a .c3-s .c3-m{border-bottom:0} /* no rule under the last milestone */
+.hn main .c3a-ng{border-bottom:0}
+@media(max-width:860px){
+  .c3a-p figure,.c3a-p.r figure{width:100%}
+  .c3a-p,.hn main .c3,.hn main .c3a+.c3{padding-block:40px}
+  .c3a-p,.c3a-p.r{row-gap:24px}
+  .hn main .x-wide+.c3a .c3a-p:first-child{padding-top:0}
+  .hn main .c3a-ng{margin-bottom:56px}
+  .c3-s[data-img]::before{margin-bottom:24px}
+  .c3-s .c3-m:first-of-type{margin-top:28px}
+  .c3-m[data-img]::before{margin-bottom:4px}
+}
+@media(max-width:980px){ /* the site-wide section padding (80px, !important) doubled the gaps here */
+  .hn main .c3a{padding-top:0!important;padding-bottom:0!important}
+  .hn main .c3{padding-top:40px!important;padding-bottom:40px!important}
+}
+@media(max-width:860px){.hn main .x-wide{padding-bottom:0}.hn main .x-wide+.c3a .c3a-p:first-child{padding-top:40px}}
