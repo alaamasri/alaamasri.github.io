@@ -124,3 +124,6 @@
 }
 @media(max-width:860px){.hn main .x-wide{padding-bottom:0}.hn main .x-wide+.c3a .c3a-p:first-child{padding-top:40px}}
 .x-wide figcaption{margin-top:14px;font-size:14px;line-height:1.6;color:var(--muted);max-width:72ch}.x-wide figcaption b{font-weight:500;color:var(--ink)} /* the Ma'an station caption sits under the cover photo */
+
+/* next generation: photo stays put while the text scrolls, like Dr. Osama */
+@media(min-width:861px){.c3a-ng .c3a-p{align-items:stretch}.c3a-ng .c3a-p figure{align-self:stretch}.c3a-ng .c3a-p figure img{position:sticky;top:112px}}
