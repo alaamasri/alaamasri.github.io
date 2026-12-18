@@ -18,7 +18,6 @@
 <style>
 /* T: the shared ttg-history design, in the site's colours and type */
 .tt{--paper-2:var(--cream);--paper-3:var(--cream);--rule:rgba(26,26,22,.16);--sans:'Inter Tight',sans-serif;--wrap:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));padding-top:72px}
-.progress{position:fixed;top:0;left:0;z-index:1001;height:2px;width:0;background:var(--brass)}
 /* chapter rail */
 .rail{position:fixed;left:32px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:20px;pointer-events:none}
 .rail-item{display:flex;align-items:center;gap:14px;pointer-events:auto;cursor:pointer;opacity:.4;color:var(--ink);text-decoration:none;transition:opacity .35s ease,color .35s ease}
@@ -137,11 +136,6 @@
       <a href="news.html">News</a>
   </div>
 </nav>
-
-<!-- Scroll progress -->
-<div class="progress" id="progress"></div>
-
-
 
 <!-- Fixed left rail: era progress -->
 <nav class="rail" aria-label="Chapters" id="rail">
@@ -369,7 +363,7 @@
 <script src="menu.js"></script>
 <script src="motion.js"></script>
 <script>(()=>{
-const bar=document.getElementById('progress');const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%'};addEventListener('scroll',onScroll,{passive:true});onScroll();
+
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.documentElement.animate){
 /* the site's scroll motion (motion.js): blocks rise and settle, rows are dealt in, thin lines draw themselves */
 const EASE='cubic-bezier(.16,1,.3,1)',K={up:['0 30px',900],slow:['0 30px',1400],side:['-38px 0',900]};
