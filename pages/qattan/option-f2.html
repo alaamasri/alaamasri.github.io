@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-alt="option-f2-en.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مؤسسة عبد المحسن القطّان — الخيار F، مع الأنماط</title>
+<meta name="description" content="مؤسسة عبد المحسن القطّان: مؤسسة ثقافية وتربوية مستقلة تعمل في فلسطين والعالم العربي منذ 1993.">
+<link rel="preload" href="fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/loss-marginalia-wall.webp" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400..700&display=swap">
+<link rel="stylesheet" href="opt/e.css" id="css-e">
+<link rel="stylesheet" href="opt/f.css" id="css-f">
+<link rel="stylesheet" href="opt/g.css" id="css-g" disabled>
+<link rel="stylesheet" href="opt/g-navy.css" id="css-gn" disabled>
+<link rel="stylesheet" href="opt/f2.css" id="css-small">
+<link rel="stylesheet" href="opt/fx.css">
+<script>
+/* Style switcher: pick the stylesheets before first paint (opt/fx.js writes the choice) */
+(function () {
+  var s = {}; try { s = JSON.parse(localStorage.getItem("qattan-f-style")) || {}; } catch (e) {}
+  /* a link may pick the style: ?theme=navy&menu=big&font=lora (kept as the saved choice) */
+  var q = new URLSearchParams(location.search); ["theme", "menu", "font"].forEach(function (k) { if (q.get(k)) s[k] = q.get(k); });
+  if (q.toString()) { try { localStorage.setItem("qattan-f-style", JSON.stringify(s)); } catch (e) {} }
+  var theme = s.theme || "orange", menu = s.menu || "small", d = document.documentElement;
+  d.dataset.theme = theme; d.dataset.menu = menu;
+  var g = theme === "centred" || theme === "navy-centred";
+  document.getElementById("css-e").disabled = g;
+  document.getElementById("css-f").disabled = theme !== "orange";
+  document.getElementById("css-g").disabled = theme !== "centred";
+  document.getElementById("css-gn").disabled = theme !== "navy-centred";
+  document.getElementById("css-small").disabled = menu !== "small";
+})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="o-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></symbol><symbol id="o-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><path d="M17.2 6.8h.01"/></symbol><symbol id="o-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol><symbol id="o-in" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.5h.01M11.5 16.5v-6M11.5 13a2.5 2.5 0 0 1 5 0v3.5"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-diag" viewBox="0 0 24 24"><path d="M17 17 7 7M7 16V7h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-calplus" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13v5M9.5 15.5h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11M7 10l5 5 5-5M4 16.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.6 11.4 8.9-8.9M17 6l3 3M14.5 8.5l2 2"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><path d="M8.5 18.5h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7h8"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 5v15M3 16h18M21 20v-7a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2.5c0 6-8.5 11-8.5 11z"/></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 21h18M5 17.5V10M9.7 17.5V10M14.3 17.5V10M19 17.5V10M12 3l8.5 4.5h-17z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.6-.7 1.6-1.5 0-.9-.8-1.3-.8-2.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.3-4-7.7-9-7.7z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.8" r="1.2"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9.5 12 4.5 2 9.5l10 5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-3.5-5.8"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.3-1.4 8 4.8-2.6 4.8 2.6-1.4-8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.5 4.5 3 4.5v14c5.5 0 7.5.5 9 2 1.5-1.5 3.5-2 9-2v-14c-5.5 0-7.5.5-9 2zM12 6.5v14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="1.5"/><path d="M10 21.5v-4h4v4M8.5 7h1M14.5 7h1M8.5 11h1M14.5 11h1M8.5 15h1M14.5 15h1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1.5"/><path d="M4.5 8.5V19a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5M10 12.5h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 15a2 2 0 0 1-2 2H8l-4.5 4V5.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21.5V3.5h12.5l-2 4.5 2 4.5H5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 21.5s7.5-3.5 7.5-9.5V5.5L12 2.5 4.5 5.5V12c0 6 7.5 9.5 7.5 9.5z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4M12 17.3h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.5-7.5 11.5-7.5 11.5S4.5 15.5 4.5 10a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 9.5v6M7 11l5-1.5 5 1.5M9 21.5l3-6 3 6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 4.5 19.5 8.5 9 19H5v-4zM13 7l4 4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14.5 21.5v-8h3l.5-3.5h-3.5V8c0-1 .4-1.7 1.8-1.7h1.8V3.2c-.3 0-1.4-.2-2.7-.2-2.7 0-4.4 1.6-4.4 4.6V10H8v3.5h3v8"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.8 16.8a24 24 0 0 1 0-9.6 2 2 0 0 1 1.4-1.4C5.8 5.4 9 5.2 12 5.2s6.2.2 7.8.6a2 2 0 0 1 1.4 1.4 24 24 0 0 1 0 9.6 2 2 0 0 1-1.4 1.4c-1.6.4-4.8.6-7.8.6s-6.2-.2-7.8-.6a2 2 0 0 1-1.4-1.4z"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8.5a5.5 5.5 0 0 1 5.5 5.5v7h-3.7v-7a1.8 1.8 0 0 0-3.6 0v7h-3.7v-7A5.5 5.5 0 0 1 16 8.5zM2.5 9.5h3.7v11.5H2.5z"/><circle cx="4.3" cy="4.6" r="2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+  <symbol id="s-fb" viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></symbol>
+  <symbol id="s-ig" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 0 0 0-9.6zm0 2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6zm5.3-3.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
+  <symbol id="s-yt" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></symbol>
+  <symbol id="s-in" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2zM8.1 18.9H5.1V9.6h3zM6.6 8.3a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM18.9 18.9h-3v-4.5c0-1.1 0-2.5-1.5-2.5s-1.75 1.2-1.75 2.4v4.6h-3V9.6h2.9v1.3h.04a3.2 3.2 0 0 1 2.86-1.57c3.06 0 3.6 2 3.6 4.6z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">الانتقال إلى المحتوى</a>
+
+<header class="top" data-menu="small">
+  <a class="logo" href="#" aria-label="مؤسسة عبد المحسن القطّان، الصفحة الرئيسية"><img src="img/logo-ink.svg" alt="" width="104" height="62"></a>
+  <nav class="tabs" aria-label="القائمة الرئيسية">
+    <div class="ti">
+      <a class="tab" href="#about" aria-haspopup="true">عن القطان<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#about">عن القطان<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">قصتنا</a></li><li><a href="#">أبرز المحطات في مسيرتنا</a></li><li><a href="#">الرؤية والرسالة والقيم</a></li><li><a href="#">الرؤية الاستراتيجية والالتزامات الشاملة القائمة على القيم</a></li><li><a href="#">مجلس الأمناء</a></li><li><a href="#">طاقم العمل</a></li><li><a href="#">التقارير السنوية</a></li><li><a href="#">السياسات المؤسسية</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#prog" aria-haspopup="true">برامجنا<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#prog">برامجنا<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">برنامج الثقافة</a></li><li><a href="#">برنامج التعليم</a></li><li><a href="#">المنح والفرص</a></li><li><a href="#">المنح المفتوحة</a></li><li><a href="#">فرص وموارد</a></li><li><a href="#">أسئلة شائعة للمتقدمين</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#lib" aria-haspopup="true">المكتبة<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#lib">المكتبة<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">مكتبة رام الله</a></li><li><a href="#">مكتبة غزة</a></li><li><a href="#">البحث في المراجع</a></li><li><a href="#">حجوزات</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#ev" aria-haspopup="true">الفعاليات والأخبار<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#ev">الفعاليات والأخبار<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">رزنامة الفعاليات</a></li><li><a href="#">أخبار من الميدان</a></li><li><a href="#">أرقام من الميدان</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#fac" aria-haspopup="true">مرافق القطان<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#fac">مرافق القطان<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">مركز رام الله</a></li><li><a href="#">مركز غزة</a></li><li><a href="#">مرافق القطان</a></li><li><a href="#">تخطيط جولة</a></li><li><a href="#">حجز المرافق والتأجير</a></li><li><a href="#">حجز بيت الضيافة</a></li><li><a href="#">جولات المعارض</a></li><li><a href="#">حجوزات المكتبة</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#arc" aria-haspopup="true">الأرشيف<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#arc">الأرشيف<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">أرشيف المؤسسة</a></li><li><a href="#">أرشيف الفعاليات والبرامج والأنشطة</a></li><li><a href="#">البحث في الأرشيف</a></li><li><a href="#">طلب مادة أرشيفية</a></li></ul></div>
+    </div>
+      <div class="ti"><a class="tab" href="#contact">الاتصال بنا</a></div>
+  </nav>
+  <div class="tools">
+    <div class="dd book-dd">
+      <button class="sbtn" type="button" aria-expanded="false" aria-controls="dd-book"><svg class="i"><use href="#i-key"/></svg>الحجز<svg class="i chev"><use href="#i-chev"/></svg></button>
+      <div class="panel b-panel" id="dd-book" hidden>
+        <div class="p-book">
+          <a href="#fac"><svg class="i"><use href="#i-key"/></svg><span><b>حجز المرافق</b><small>قاعات وفضاءات في رام الله وغزة</small></span></a>
+          <a href="#fac"><svg class="i"><use href="#i-bed"/></svg><span><b>بيت الضيافة</b><small>إقامة للفنانين والضيوف</small></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="ibtn" type="button" aria-expanded="false" aria-controls="dd-q" aria-label="البحث في الموقع"><svg class="i"><use href="#i-search"/></svg></button>
+      <div class="panel q-panel" id="dd-q" hidden>
+        <form class="finder site-q" role="search" action="#">
+          <label class="field">
+            <svg class="i"><use href="#i-search"/></svg>
+            <span class="sr">البحث في الموقع</span>
+            <input id="q" type="search" placeholder="البحث في البرامج والفعاليات والمكتبة والأرشيف" aria-controls="q-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off">
+          </label>
+          <ul class="results" id="q-results" role="listbox" hidden></ul>
+        </form>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="ibtn" type="button" aria-expanded="false" aria-controls="dd-qa" aria-label="الوصول السريع"><svg class="i"><use href="#i-grid"/></svg></button>
+      <div class="panel" id="dd-qa" hidden>
+        <p class="p-h"><b>الوصول السريع</b><small>أكثر الإجراءات استخداماً في موقع القطان، بضغطة واحدة</small></p>
+        <div class="p-book">
+          <a href="#fac"><svg class="i"><use href="#i-key"/></svg><span><b>حجز المرافق</b><small>قاعات وفضاءات في رام الله وغزة</small></span></a>
+          <a href="#fac"><svg class="i"><use href="#i-bed"/></svg><span><b>بيت الضيافة</b><small>إقامة للفنانين والضيوف</small></span></a>
+        </div>
+        <div class="p-cols">
+          <div><h3>استكشاف وحجز</h3><ul><li><a href="#">البحث في المكتبة</a></li><li><a href="#">المشاركة في فعالية</a></li><li><a href="#">حجز مقعد للقراءة</a></li></ul></div>
+          <div><h3>فرص ومساعدة</h3><ul><li><a href="#">التقدّم إلى فرصة</a></li><li><a href="#">البحث في الأرشيف</a></li><li><a href="#">أسئلة شائعة وإجابات</a></li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="ibtn" type="button" aria-expanded="false" aria-controls="dd-login" aria-label="تسجيل الدخول"><svg class="i"><use href="#i-user"/></svg></button>
+        <div class="panel wide" id="dd-login" hidden>
+          <p class="p-h"><b>بوابة القطان الرقمية الموحدة</b><small>مدخل واحد لكل الأنظمة الخارجية والداخلية الخاصة بالمؤسسة</small></p>
+          <div class="p-cols">
+            <div><h3 class="dot-coral">مستخدم زائر</h3><a class="p-cta" href="#">دخول / إنشاء حساب زائر</a><ul><li><a href="#">التقدم للوظائف الشاغرة</a></li><li><a href="#">التقدم للمنح والفرص</a></li><li><a href="#">تسجيل كزائر/ة دائم/ة في القطان</a></li></ul></div>
+            <div><h3 class="dot-olive">طاقم القطان</h3><a class="p-cta" href="#">دخول الواجهة الداخلية</a><ul><li><a href="#">نظام إدارة المستفيدين</a></li><li><a href="#">نظام المتابعة والتقييم</a></li><li><a href="#">نظام الموارد البشرية</a></li><li><a href="#">نظام الشؤون المالية والمشتريات</a></li><li><a href="#">البريد الإلكتروني المؤسسي</a></li><li><a href="#">نظام إدارة محتوى الموقع</a></li></ul></div>
+          </div>
+        </div>
+    </div>
+    <a class="support" href="#donate"><svg class="i"><use href="#i-heart"/></svg>دعم الثقافة والتربية</a>
+  </div>
+</header>
+<header class="top" data-menu="big">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="مؤسسة عبد المحسن القطّان، الصفحة الرئيسية"><img src="img/logo-ink.svg" alt="" width="84" height="50"></a>
+    <form class="finder site-q" role="search" action="#">
+      <label class="field">
+        <svg class="i"><use href="#i-search"/></svg>
+        <span class="sr">البحث في الموقع</span>
+        <input id="q" type="search" placeholder="البحث" aria-controls="q-results" aria-autocomplete="list" aria-expanded="false" autocomplete="off">
+      </label>
+      <ul class="results" id="q-results" role="listbox" hidden></ul>
+    </form>
+<div class="strip">
+      <a class="sbtn" href="#fac"><svg class="i"><use href="#i-key"/></svg>حجز المرافق</a>
+      <a class="sbtn" href="#fac"><svg class="i"><use href="#i-bed"/></svg>بيت الضيافة</a>
+      <span class="sep" aria-hidden="true"></span>
+      <div class="dd">
+        <button class="ibtn tip" type="button" aria-expanded="false" aria-controls="dd-qa" aria-label="الوصول السريع" data-tip="الوصول السريع"><svg class="i"><use href="#i-grid"/></svg></button>
+        <div class="panel" id="dd-qa" hidden>
+          <p class="p-h"><b>الوصول السريع</b><small>أكثر الإجراءات استخداماً في موقع القطان، بضغطة واحدة</small></p>
+          <div class="p-cols">
+            <div><h3 class="dot-coral">استكشاف وحجز</h3><ul><li><a href="#">البحث في المكتبة</a></li><li><a href="#">المشاركة في فعالية</a></li><li><a href="#">حجز مرفق</a></li></ul></div>
+            <div><h3 class="dot-olive">فرص ومساعدة</h3><ul><li><a href="#">التقدّم إلى فرصة</a></li><li><a href="#">البحث في الأرشيف</a></li><li><a href="#">أسئلة شائعة وإجابات</a></li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="ibtn tip" type="button" aria-expanded="false" aria-controls="dd-login" aria-label="تسجيل الدخول" data-tip="تسجيل الدخول"><svg class="i"><use href="#i-user"/></svg></button>
+        <div class="panel wide" id="dd-login" hidden>
+          <p class="p-h"><b>بوابة القطان الرقمية الموحدة</b><small>مدخل واحد لكل الأنظمة الخارجية والداخلية الخاصة بالمؤسسة</small></p>
+          <div class="p-cols">
+            <div><h3 class="dot-coral">مستخدم زائر</h3><a class="p-cta" href="#">دخول / إنشاء حساب زائر</a><ul><li><a href="#">التقدم للوظائف الشاغرة</a></li><li><a href="#">التقدم للمنح والفرص</a></li><li><a href="#">تسجيل كزائر/ة دائم/ة في القطان</a></li></ul></div>
+            <div><h3 class="dot-olive">طاقم القطان</h3><a class="p-cta" href="#">دخول الواجهة الداخلية</a><ul><li><a href="#">نظام إدارة المستفيدين</a></li><li><a href="#">نظام المتابعة والتقييم</a></li><li><a href="#">نظام الموارد البشرية</a></li><li><a href="#">نظام الشؤون المالية والمشتريات</a></li><li><a href="#">البريد الإلكتروني المؤسسي</a></li><li><a href="#">نظام إدارة محتوى الموقع</a></li></ul></div>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-red btn-sm support" href="#donate"><svg class="i"><use href="#i-heart"/></svg>دعم الثقافة والتربية</a>
+    </div>
+  </div>
+  <div class="navrow"><div class="wrap">
+  <nav class="tabs" aria-label="القائمة الرئيسية">
+    <div class="ti">
+      <a class="tab" href="#about" aria-haspopup="true">عن القطان<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#about">عن القطان<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">قصتنا</a></li><li><a href="#">أبرز المحطات في مسيرتنا</a></li><li><a href="#">الرؤية والرسالة والقيم</a></li><li><a href="#">الرؤية الاستراتيجية والالتزامات الشاملة القائمة على القيم</a></li><li><a href="#">مجلس الأمناء</a></li><li><a href="#">طاقم العمل</a></li><li><a href="#">التقارير السنوية</a></li><li><a href="#">السياسات المؤسسية</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#prog" aria-haspopup="true">برامجنا<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#prog">برامجنا<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">برنامج الثقافة</a></li><li><a href="#">برنامج التعليم</a></li><li><a href="#">المنح والفرص</a></li><li><a href="#">المنح المفتوحة</a></li><li><a href="#">فرص وموارد</a></li><li><a href="#">أسئلة شائعة للمتقدمين</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#lib" aria-haspopup="true">المكتبة<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#lib">المكتبة<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">مكتبة رام الله</a></li><li><a href="#">مكتبة غزة</a></li><li><a href="#">البحث في المراجع</a></li><li><a href="#">حجوزات</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#ev" aria-haspopup="true">الفعاليات والأخبار<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#ev">الفعاليات والأخبار<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">رزنامة الفعاليات</a></li><li><a href="#">أخبار من الميدان</a></li><li><a href="#">أرقام من الميدان</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#fac" aria-haspopup="true">مرافق القطان<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#fac">مرافق القطان<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">مركز رام الله</a></li><li><a href="#">مركز غزة</a></li><li><a href="#">مرافق القطان</a></li><li><a href="#">تخطيط جولة</a></li><li><a href="#">حجز المرافق والتأجير</a></li><li><a href="#">حجز بيت الضيافة</a></li><li><a href="#">جولات المعارض</a></li><li><a href="#">حجوزات المكتبة</a></li></ul></div>
+    </div>
+    <div class="ti">
+      <a class="tab" href="#arc" aria-haspopup="true">الأرشيف<svg class="i chev"><use href="#i-chev"/></svg></a>
+      <div class="sub"><a class="sub-h" href="#arc">الأرشيف<svg class="i"><use href="#i-arrow"/></svg></a><ul><li><a href="#">أرشيف المؤسسة</a></li><li><a href="#">أرشيف الفعاليات والبرامج والأنشطة</a></li><li><a href="#">البحث في الأرشيف</a></li><li><a href="#">طلب مادة أرشيفية</a></li></ul></div>
+    </div>
+      <div class="ti"><a class="tab" href="#contact">الاتصال بنا</a></div>
+  </nav>
+  <div class="nav-end"><div class="u-social">
+      <a href="https://www.facebook.com/QattanFoundation" aria-label="فيسبوك"><svg class="i solid"><use href="#s-fb"/></svg></a><a href="https://www.instagram.com/qattanfoundation/" aria-label="إنستغرام"><svg class="i solid"><use href="#s-ig"/></svg></a><a href="https://www.youtube.com/user/QattanFoundation" aria-label="يوتيوب"><svg class="i solid"><use href="#s-yt"/></svg></a><a href="https://www.linkedin.com/company/a.m.-qattan-foundation/" aria-label="لينكدإن"><svg class="i solid"><use href="#s-in"/></svg></a>
+    </div><a class="lang" href="option-f2-en.html" lang="en" aria-label="English">EN</a></div>
+  </div></div>
+</header>
+<script>
+/* keep only the chosen header, and the hero rail only with the small menu */
+(function () {
+  var m = document.documentElement.dataset.menu;
+  document.querySelectorAll("header.top[data-menu]").forEach(function (el) { if (el.dataset.menu !== m) el.remove(); });
+})();
+</script>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="h-band">
+    <div class="rail">
+    <a href="https://www.facebook.com/QattanFoundation" aria-label="فيسبوك"><svg class="i"><use href="#o-fb"/></svg></a>
+    <a href="https://www.instagram.com/qattanfoundation/" aria-label="إنستغرام"><svg class="i"><use href="#o-ig"/></svg></a>
+    <a href="https://www.youtube.com/user/QattanFoundation" aria-label="يوتيوب"><svg class="i"><use href="#o-yt"/></svg></a>
+    <a href="https://www.linkedin.com/company/a.m.-qattan-foundation/" aria-label="لينكدإن"><svg class="i"><use href="#o-in"/></svg></a>
+    <a class="lang" href="option-f2-en.html" lang="en" aria-label="English">EN</a>
+  </div>
+    <h1 id="hero-h"><span class="who">مؤسسة عبد المحسن القطّان</span><span class="what">في خدمة <em>الثقافة والتربية</em> في فلسطين والعالم العربي</span></h1>
+    <div class="h-side">
+      <p class="lede">منذ 1993، من رام الله وغزة ولندن.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#prog">استكشاف برامجنا<svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-line" href="#about">قصتنا</a>
+      </div>
+    </div>
+  </div>
+  <figure class="h-media">
+    <img src="img/loss-marginalia-wall.webp" alt="جدار من معرض «هوامش الفقد»: خطوط بيضاء متموجة على جدار داكن في قاعة العرض" width="1600" height="1067" fetchpriority="high">
+    <button class="play" type="button"><span class="dot"><svg class="i"><use href="#i-play"/></svg></span>مشاهدة قصتنا</button>
+  </figure>
+</section>
+
+<section class="motto" aria-label="عن المؤسسة">
+  <img class="mk" src="img/mark-red.svg" alt="" width="58" height="76">
+  <ul>
+    <li><p>مؤسسة ثقافية وتعليمية مستقلة، تأسست عام 1993</p></li>
+  </ul>
+</section>
+
+<!-- 1 · About -->
+<section class="sec about" id="about" aria-labelledby="about-h">
+  <div class="sheet">
+    <div class="story">
+      <div class="txt">
+        <h2 id="about-h">قصتنا</h2>
+        <p>تأسست عام 1993 على يد <b>عبد المحسن القطّان</b>، بدعم من زوجته <b>ليلى المقدادي القطّان</b>، مؤسسةً عائلية مستقلة ممولة ذاتياً. ثم توسّع عملها ليشمل مركز الطفل في غزة، وقاعات الموزاييك في لندن، ومبنى رام الله عام 2018.</p>
+        <a class="more" href="#">الكتيّب الكامل: هكذا بدأ كل شيء<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <figure>
+        <img src="img/building-ramallah.webp" alt="مبنى مؤسسة عبد المحسن القطّان في رام الله بواجهته الحجرية" loading="lazy" width="1600" height="1067">
+        <blockquote class="quote"><p>«الثقافة والتعليم أدوات <em>لتحرر الفرد</em>، وتمكين النساء والأطفال والمجتمع ككل.»</p><footer>عمر القطّان، رئيس مجلس الأمناء</footer></blockquote>
+      </figure>
+    </div>
+
+    <div class="tline">
+      <h3>أبرز المحطات في مسيرتنا</h3>
+      <div class="track">
+        <div class="ruler" aria-hidden="true"></div>
+        <ol>
+        <li class="up" style="--at:0%; --n:0"><b>1993</b><p>التأسيس بتمويل عائلي مستقل</p></li>
+        <li class="dn" style="--at:15.15%; --n:1"><b>1998</b><p>التسجيل الرسمي في فلسطين</p></li>
+        <li class="up" style="--at:45.45%; --n:2"><b>2008</b><p>قاعات الموزاييك في لندن</p></li>
+        <li class="dn" style="--at:54.55%; --n:3"><b>2011</b><p>الثقافة والتربية في الشتات</p></li>
+        <li class="up" style="--at:75.76%; --n:4"><b>2018</b><p>مبنى المؤسسة في رام الله</p></li>
+        <li class="dn now" style="--at:100%; --n:5"><b>اليوم</b><p>حضور في فلسطين والشتات</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="impact ledger">
+      <figure class="im-photo">
+        <img src="img/library-gaza.webp" alt="مكتبة الأطفال في مركز القطان في غزة: رفوف كتب ملونة وطاولات قراءة" loading="lazy" width="1140" height="550">
+        <figcaption class="total"><b data-count="30000" data-suffix="+">30,000+</b><span>مستفيد ومستفيدة</span></figcaption>
+      </figure>
+      <div class="im-body">
+        <div class="lead"><h3>أثرنا في غزة، 2025</h3><div class="regions" role="group" aria-label="المنطقة">
+          <button type="button" aria-pressed="true">غزة</button>
+          <button type="button" disabled>رام الله · قريباً</button>
+          <button type="button" disabled>الشتات · قريباً</button>
+        </div></div>
+        <ul class="figs">
+          <li><b data-count="11250">11,250</b><span>طفل/ة</span></li>
+          <li><b data-count="5348">5,348</b><span>في الفنون والإنتاج</span></li>
+          <li><b data-count="171">171</b><span>مبادرة مجتمعية</span></li>
+          <li><b data-count="137">137</b><span>معلم/ة</span></li>
+          <li><b data-count="80">80</b><span>مربية طفولة</span></li>
+          <li><b data-count="63">63</b><span>كاتب/ة</span></li>
+        </ul>
+        <p class="note">الأرقام من نشاطات القطان في غزة خلال 2025، وستُستكمل بأرقام باقي المناطق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Programmes + grants -->
+<section class="sec prog" id="prog" aria-labelledby="prog-h">
+  <div class="sheet">
+    <div class="head"><h2 id="prog-h">مسارات عملنا الرئيسية</h2></div>
+    <div class="pgrid">
+      <a class="pcard" href="#"><img src="img/gallery-visitor-sm.webp" alt=""><div class="b"><h3>برنامج الثقافة</h3><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+      <a class="pcard" href="#"><img src="img/classroom-making-sm.webp" alt=""><div class="b"><h3>برنامج التعليم</h3><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+      <a class="pcard" href="#"><img src="img/child-centre-workshop-sm.webp" alt=""><div class="b"><h3>مسار التواصل المجتمعي</h3><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+      <a class="pcard" href="#"><img src="img/children-drawings-sm.webp" alt=""><div class="b"><h3>المنح</h3><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+    </div>
+
+    <div class="grants">
+      <div class="head"><h3>المنح المفتوحة</h3><a class="more" href="#">كل المنح والفرص<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+      <ul class="glist">
+        <li><a href="#"><span class="date"><b>30</b><i>أيلول</i></span><h4>منحة استوديو الفنون البصرية 2026</h4><span class="left"><b>49 يوماً</b><span class="bar" style="--w:42%"><i></i></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+        <li><a href="#"><span class="date"><b>15</b><i>تشرين الأول</i></span><h4>منحة الفنون الأدائية 2026</h4><span class="left"><b>64 يوماً</b><span class="bar" style="--w:58%"><i></i></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+        <li><a href="#"><span class="date"><b>05</b><i>تشرين الثاني</i></span><h4>منحة الكتابة الإبداعية</h4><span class="left"><b>85 يوماً</b><span class="bar" style="--w:76%"><i></i></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Library -->
+<section class="sec lib" id="lib" aria-labelledby="lib-h">
+  <div class="sheet">
+    <div class="txt">
+      <h2 id="lib-h">مكتبة ليلى المقدادي القطّان</h2>
+      <p class="lib-line">البحث في الفهرس وحجز مكان للقراءة، من هنا مباشرة.</p>
+      <form class="libq" role="search" action="https://libsys.qattanfoundation.org" target="_blank">
+        <label class="field">
+          <svg class="i"><use href="#i-search"/></svg>
+          <span class="sr">البحث في الفهرس</span>
+          <input id="libq" name="q" type="search" placeholder="عنوان كتاب، مؤلف أو موضوع">
+        </label>
+        <button class="btn btn-navy" type="submit">بحث</button>
+      </form>
+      <p class="topics"><span>مواضيع:</span><a href="#">أدب فلسطيني</a><a href="#">كتب أطفال</a><a href="#">تاريخ شفوي</a><a href="#">فنون بصرية</a></p>
+      <a class="more" href="#">حجز مقعد للقراءة<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <figure><img src="img/library-entrance.webp" alt="مدخل مكتبة القطان بواجهتها المثقبة واسمها بالعربية والإنجليزية" loading="lazy" width="1600" height="1067"><figcaption class="stat"><b>111K+</b><span>عنوان بين رام الله وغزة</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- 4 · Events + news -->
+<section class="sec ev" id="ev" aria-labelledby="ev-h">
+  <div class="sheet">
+    <div class="head"><div><h2 id="ev-h">رزنامة الفعاليات</h2><p class="intro">مواعيد فعاليات المؤسسة القادمة، مع إضافة أيٍّ منها إلى الرزنامة الشخصية بضغطة واحدة.</p></div><a class="more" href="#">الرزنامة الكاملة<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+    <ul class="evs">
+      <li><span class="date"><b>18</b><i>شباط</i></span><h3>افتتاح معرض بشرى خليلي</h3><span class="where"><svg class="i"><use href="#i-pin"/></svg>لندن</span><button class="ibtn" type="button" data-ics="2027-02-18|افتتاح معرض بشرى خليلي|لندن" aria-label="إضافة إلى الرزنامة"><svg class="i"><use href="#i-calplus"/></svg></button></li>
+      <li><span class="date"><b>05</b><i>آذار</i></span><h3>محاضرة إدوارد سعيد السنوية</h3><span class="where"><svg class="i"><use href="#i-pin"/></svg>رام الله</span><button class="ibtn" type="button" data-ics="2027-03-05|محاضرة إدوارد سعيد السنوية|رام الله" aria-label="إضافة إلى الرزنامة"><svg class="i"><use href="#i-calplus"/></svg></button></li>
+      <li><span class="date"><b>21</b><i>آذار</i></span><h3>ورشة الدراما في التعليم</h3><span class="where"><svg class="i"><use href="#i-pin"/></svg>رام الله</span><button class="ibtn" type="button" data-ics="2027-03-21|ورشة الدراما في التعليم|رام الله" aria-label="إضافة إلى الرزنامة"><svg class="i"><use href="#i-calplus"/></svg></button></li>
+    </ul>
+
+    <div class="news">
+      <div class="head"><h3>آخر الأخبار</h3><a class="more" href="#">كل الأخبار<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+      <div class="ngrid">
+        <a class="ncard" href="#"><figure><img src="img/gallery-viewer-sm.webp" alt=""></figure><div class="b"><h4>د. فادي جودة يُلقي محاضرة إدوارد سعيد السنوية</h4><time>تموز 2026</time></div></a>
+        <a class="ncard" href="#"><figure><img src="img/team-group-sm.webp" alt=""></figure><div class="b"><h4>مجلس الأمناء يجتمع في عمّان</h4><time>حزيران 2026</time></div></a>
+        <a class="ncard" href="#"><figure><img src="img/opening-crowd-sm.webp" alt=""></figure><div class="b"><h4>من منحة «حراكات» إلى معرض فردي</h4><time>أيار 2026</time></div></a>
+        <a class="ncard" href="#"><figure><img src="img/gaza-child-balloons-sm.webp" alt=""></figure><div class="b"><h4>الموسيقى مدخلاً للتعلّم المبكر</h4><time>أيار 2026</time></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Facilities -->
+<section class="sec fac" id="fac" aria-labelledby="fac-h">
+  <div class="sheet">
+    <div class="stage">
+      <img src="img/centre-gaza.webp" alt="مبنى مركز القطان الثقافي في غزة وسط أشجار النخيل" loading="lazy" width="1600" height="1067">
+      <div class="st-h"><h2 id="fac-h">قاعات وفضاءات متاحة للاستئجار والفعاليات</h2><p>تتيح المؤسسة قاعاتها وفضاءاتها في رام الله وغزة للمؤسسات والأفراد لتنظيم فعالياتهم الثقافية والتعليمية والمجتمعية.</p></div>
+      <div class="acts acts-3">
+        <a class="act" href="#"><span class="ic"><svg class="i"><use href="#i-download"/></svg></span><span><b>تحميل كتيّب المرافق</b><small>مواصفات القاعات وأسعارها، PDF</small></span></a>
+        <a class="act hot" href="#"><span class="ic"><svg class="i"><use href="#i-key"/></svg></span><span><b>حجز المرافق</b><small>حجز قاعة أو فضاء مباشرة عبر الموقع</small></span></a>
+        <a class="act" href="#"><span class="ic"><svg class="i"><use href="#i-route"/></svg></span><span><b>تخطيط جولة</b><small>جولة تعريفية في مركز رام الله أو غزة</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Archive -->
+<section class="sec arc" id="arc" aria-labelledby="arc-h">
+  <div class="sheet">
+    <div class="head"><h2 id="arc-h">أكثر من 14 عاماً من المعارض والبرامج، بالفلترة لا بالتصفح</h2><a class="more" href="#">الأرشيف الكامل<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="arcs">
+      <a class="arcard" href="#"><span class="ic"><svg class="i"><use href="#i-landmark"/></svg></span><span><b>أرشيف المؤسسة</b><small>بيانات وإعلانات وقرارات ووثائق رسمية صادرة عن المؤسسة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="arcard" href="#"><span class="ic"><svg class="i"><use href="#i-palette"/></svg></span><span><b>أرشيف الأنشطة والفعاليات</b><small>معارض وبرامج وجولات ومطبوعات ومحفوظات بصرية</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="tools2">
+      <form class="field" role="search" action="#" data-archive-search>
+        <svg class="i"><use href="#i-search"/></svg>
+        <label class="sr" for="aq">البحث في الأرشيف</label>
+        <input id="aq" type="search" placeholder="البحث بكلمة مفتاحية…">
+      </form>
+      <div class="years-f" role="group" aria-label="السنة">
+        <button type="button" data-year="all" aria-pressed="true">كل السنوات</button>
+        <button type="button" data-year="2026" aria-pressed="false">2026</button>
+        <button type="button" data-year="2025" aria-pressed="false">2025</button>
+        <button type="button" data-year="2024" aria-pressed="false">2024</button>
+      </div>
+    </div>
+    <h3 class="ex-h">أمثلة من الأرشيف</h3>
+    <div class="records" aria-live="polite">
+      <a class="record" href="#" data-year="2026"><figure><img src="img/loss-marginalia-poster-sm.webp" alt="ملصق معرض «هوامش الفقد»"></figure><div class="b"><div><h3>هوامش الفقد</h3><small>معرض · 2026</small></div><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+      <a class="record" href="#" data-year="2025"><figure><img src="img/youth-computers-sm.webp" alt="فتية يعملون على حواسيب في ورشة"></figure><div class="b"><div><h3>ورش التعلّم الرقمي لليافعين</h3><small>غزة · 2025</small></div><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+      <a class="record" href="#" data-year="2018"><figure><img src="img/building-ramallah-sm.webp" alt="مبنى المؤسسة في رام الله"></figure><div class="b"><div><h3>افتتاح مبنى رام الله</h3><small>مواد بصرية · 2018</small></div><span class="go"><svg class="i"><use href="#i-diag"/></svg></span></div></a>
+    </div>
+    <p class="norec" hidden>لا نتائج لهذا البحث. يمكن تجربة كلمة أو سنة أخرى.</p>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="sec letter" aria-labelledby="nl-h">
+  <div class="card">
+    <span class="ic"><svg class="i"><use href="#i-mail"/></svg></span>
+    <div><h2 id="nl-h">النشرة الشهرية</h2><p>أخبار وفرص ومواعيد، مرة في الشهر.</p></div>
+    <form data-newsletter action="#">
+      <label class="sr" for="nl">البريد الإلكتروني</label>
+      <input id="nl" type="email" required placeholder="البريد الإلكتروني" autocomplete="email">
+      <button class="btn btn-navy" type="submit">اشتراك</button>
+    </form>
+  </div>
+</section>
+
+<!-- Directory -->
+<section class="sec dir" id="dir" aria-labelledby="dir-h">
+  <h2 id="dir-h">كل أقسام المؤسسة، بلا قوائم متداخلة</h2>
+  <div class="dgrid">
+    <a class="dcard" href="#about" style="--n:0"><span><b>عن القطان</b><small>منذ 1993</small></span></a>
+    <a class="dcard" href="#prog" style="--n:1"><span><b>برامجنا</b><small>3 منح مفتوحة</small></span></a>
+    <a class="dcard" href="#lib" style="--n:2"><span><b>المكتبة</b><small>+111K عنوان</small></span></a>
+    <a class="dcard" href="#ev" style="--n:3"><span><b>الفعاليات والأخبار</b><small>3 مواعيد قادمة</small></span></a>
+    <a class="dcard" href="#fac" style="--n:4"><span><b>مرافق القطان</b><small>رام الله · غزة</small></span></a>
+    <a class="dcard" href="#arc" style="--n:5"><span><b>الأرشيف</b><small>14 عاماً</small></span></a>
+    <div class="dcard faq"><span><b>سؤال عن خدماتنا أو برامجنا؟</b><a href="#">أسئلة وأجوبة شائعة<svg class="i"><use href="#i-arrow"/></svg></a></span></div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="sec partners" aria-labelledby="pt-h">
+  <h2 id="pt-h">مؤسسات صديقة</h2>
+  <ul class="logos">
+    <li><a href="#" style="--h:var(--coral)"><img class="logo" src="img/partners/palestinian-museum.png" alt="" style="--w:170px"><span class="nm">المتحف الفلسطيني</span></a></li>
+    <li><a href="#" style="--h:#B7820F"><img class="logo" src="img/partners/visual-arts-forum.png" alt="" style="--w:96px"><span class="nm">منتدى الفنون البصرية</span></a></li>
+    <li><a href="#" style="--h:var(--glass)"><img class="logo inv" src="img/partners/riwaq.png" alt="" style="--w:96px"><span class="nm">رواق</span></a></li>
+  </ul>
+  <div class="masahaat">
+    <div><h3>«مساحات المشترك»</h3><p>مشروع يجمع المؤسسة بشركائها لتطوير مبادرات ثقافية مشتركة.</p></div>
+    <a class="btn btn-red" href="#">التقدّم لمشروع مساحات المشترك<svg class="i"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div class="f-main">
+      <div class="f-about">
+        <img src="img/logo-white-fill.svg" alt="مؤسسة عبد المحسن القطّان" width="160" height="96">
+        <p>مؤسسة تنموية مستقلة تعمل في فلسطين والوطن العربي منذ 1993، لدعم الثقافة والفنون والتعليم.</p>
+        <div class="social"><a class="ibtn" href="https://www.facebook.com/QattanFoundation" aria-label="فيسبوك"><svg class="i solid"><use href="#s-fb"/></svg></a><a class="ibtn" href="https://www.instagram.com/qattanfoundation/" aria-label="إنستغرام"><svg class="i solid"><use href="#s-ig"/></svg></a><a class="ibtn" href="https://www.youtube.com/user/QattanFoundation" aria-label="يوتيوب"><svg class="i solid"><use href="#s-yt"/></svg></a><a class="ibtn" href="https://www.linkedin.com/company/a.m.-qattan-foundation/" aria-label="لينكدإن"><svg class="i solid"><use href="#s-in"/></svg></a></div>
+      </div>
+      <nav class="f-links" aria-label="روابط سريعة">
+        <a href="#fac">حجز المرافق</a>
+        <a href="#ev">رزنامة الفعاليات والأخبار</a>
+        <a href="#">سياسات عامة</a>
+        <a href="#">التواصل معنا</a>
+        <a class="btn btn-white btn-sm" href="#"><svg class="i"><use href="#i-user"/></svg>تسجيل الدخول</a>
+      </nav>
+    </div>
+
+    <div class="f-voice">
+      <div><h2>صوتكم يصلنا</h2><p>قنوات تواصل مباشرة مع المؤسسة، متاحة دائماً عند الحاجة إليها.</p></div>
+      <div class="row">
+        <a class="btn btn-red btn-sm" href="#"><svg class="i"><use href="#i-chat"/></svg>تواصل عام</a>
+        <a class="btn btn-red btn-sm" href="#"><svg class="i"><use href="#i-mail"/></svg>تقديم شكوى</a>
+        <a class="btn btn-red btn-sm" href="#"><svg class="i"><use href="#i-flag"/></svg>الإبلاغ عن مخالفة</a>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p>جميع الحقوق محفوظة لمؤسسة عبد المحسن القطّان – مؤسسة خيرية مسجلة في المملكة المتحدة رقم 1029450</p>
+      <nav aria-label="روابط قانونية"><a href="#">الاتصال بنا</a><a href="#">سياسة الخصوصية</a><a href="#">خريطة الموقع</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+<script src="opt/d.js" defer></script>
+<script src="opt/fx.js" defer></script>
+</body>
+</html>

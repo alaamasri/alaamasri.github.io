@@ -1,0 +1,9 @@
+/* Type, after Expertise: Inter Tight throughout, medium-weight headings, open body text */
+:root { --display: "Inter Tight", system-ui, sans-serif; --text: "Inter Tight", system-ui, sans-serif; }
+body { font-size: 17px; line-height: 1.56; }
+h1, h2, h3, h4, .hero .what, #about-h, .motto p, .track b, .total b, .lib .stat b,
+.glist .date b, .evs .date b, .dcard b, .st-h h2, .letter h2, .f-voice h2, .ncard h4, .pcard h3, .glist h4, .evs h3 { font-weight: 500; letter-spacing: -.01em; }
+.hero .what { max-width: 19ch; font-size: 58px; line-height: 1.17; }
+.sec h2 { line-height: 1.18; }
+.tab, .sbtn, nav a { font-size: 15px; font-weight: 500; letter-spacing: .025em; }
+.btn, .more { font-weight: 600; }

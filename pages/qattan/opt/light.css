@@ -1,0 +1,89 @@
+/* Light base shared by options A, B, C.
+   Colour leaves the big surfaces and lives in tabs, icons, dates and accents. */
+:root {
+  --stone: #F2F1EE;
+  --line: rgba(16, 22, 42, .10);
+  --saffron-ink: #8A5D00;
+  --card: var(--stone);
+}
+
+/* Hero */
+.drawer .tab.is-on { --c: var(--hero-bg); --on: var(--ink); }
+.front { background: var(--hero-bg); isolation: isolate; }
+.front > * { position: relative; z-index: 1; }
+.front h1 em { color: var(--coral-ink); }
+.front .field { background: var(--field-bg, #fff); box-shadow: inset 0 0 0 1.5px var(--line); }
+.front .field:focus-within { box-shadow: 0 0 0 3px var(--ink); }
+
+/* Sheets turn light */
+.sheet { background: var(--sheet, #fff); color: var(--ink); position: relative; isolation: isolate; }
+.sheet > * { position: relative; z-index: 1; }
+.about .ftab .i { color: var(--coral-ink); }
+
+/* About */
+.miles li { background: var(--card); }
+.impact { background: var(--card); color: var(--ink); }
+.regions button { background: #fff; color: var(--mute); }
+.regions [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.big b { color: var(--coral-ink); }
+.figs li { background: #fff; }
+.figs .i { color: var(--coral-ink); }
+.figs span { color: var(--mute); }
+
+/* Programmes + grants */
+.pcard .ic { color: var(--olive); }
+.glist a { background: var(--card); }
+.glist .date { background: #fff; }
+
+/* Library */
+.lib .field { background: var(--card); box-shadow: none; }
+.lib .field:focus-within { box-shadow: 0 0 0 3px var(--ink); }
+.lib .btn-paper { background: var(--ink); color: var(--paper); }
+.lib .num { color: var(--indigo); }
+
+/* Events + news */
+.evs li { background: var(--card); }
+.ncard { background: var(--card); }
+
+/* Archive */
+.tools2 .field { background: var(--card); color: var(--ink); }
+.tools2 .field .i, .tools2 .field input::placeholder { color: var(--mute); }
+.tools2 .field:focus-within { box-shadow: 0 0 0 3px var(--ink); }
+.years-f button { background: var(--card); color: var(--ink); }
+.years-f button:hover { background: #E6E4DF; }
+.years-f [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.record { background: var(--card); }
+.record small { color: var(--mute); }
+.record .go { box-shadow: inset 0 0 0 1.5px var(--line); }
+.record:hover .go { background: var(--ink); color: var(--paper); }
+.norec { color: var(--mute); }
+
+/* Newsletter */
+.letter .card { background: var(--letter-bg, var(--stone)); position: relative; overflow: hidden; isolation: isolate; }
+.letter .card > * { position: relative; z-index: 1; }
+.letter .ic { color: var(--paper); background: var(--coral-ink); }
+
+/* Directory: white cards, colour as a top band and the icon */
+.dcard { position: relative; overflow: hidden; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.dcard::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 8px; background: var(--c); }
+.dcard .i { color: var(--c); }
+.dcard.t-ink .i { color: var(--ink); }
+.dcard.t-saffron .i { color: var(--saffron-ink); }
+.dcard.t-coral .i { color: var(--coral-ink); }
+.dcard small { color: var(--mute); opacity: 1; }
+
+/* Partners */
+.plist a { background: var(--card); }
+
+/* Logo-mark layer, off by default (--mark-o: 0); options switch it on per surface */
+.front::after, .sheet::after, .letter .card::after, .foot::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: var(--mark-c, var(--coral)); opacity: var(--mark-o, 0);
+  -webkit-mask: url("../img/mark.svg") no-repeat; mask: url("../img/mark.svg") no-repeat;
+  -webkit-mask-size: var(--mark-s, auto 140%); mask-size: var(--mark-s, auto 140%);
+  -webkit-mask-position: var(--mark-p, right -80px top -60px); mask-position: var(--mark-p, right -80px top -60px);
+}
+.foot { position: relative; overflow: hidden; isolation: isolate; }
+.foot > .wrap { position: relative; z-index: 1; }
+.years-f [aria-pressed="true"]:hover { background: var(--ink); }
+.stage { background: #0B2A28; }

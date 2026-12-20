@@ -1,0 +1,20 @@
+/* Option F style switcher (opt/fx.js). Always loaded, whatever look is chosen. */
+
+/* the hero rail belongs to the small menu only */
+html[data-menu="big"] .h-band .rail { display: none; }
+
+.styler { position: fixed; inset-inline-end: 24px; bottom: 24px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-family: "Readex Pro", system-ui, sans-serif; }
+.st-btn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 7px; background: #10162A; color: #fff; box-shadow: 0 6px 20px rgba(16, 22, 42, .22); transition: background .2s; }
+.st-btn svg { width: 22px; height: 22px; }
+.st-btn:hover, .st-btn[aria-expanded="true"] { background: #FF5440; }
+.st-panel { width: 380px; padding: 18px; border-radius: 7px; background: #fff; color: #10162A; box-shadow: 0 12px 40px rgba(16, 22, 42, .18); }
+.st-panel[hidden] { display: none; }
+.st-t { display: block; margin-bottom: 12px; font-family: "El Messiri", "Readex Pro", system-ui, sans-serif; font-weight: 600; font-size: 18px; }
+.st-g + .st-g { margin-top: 14px; }
+.st-l { display: block; margin-bottom: 6px; font-size: 13px; color: #5C6275; }
+.st-seg { display: flex; gap: 4px; padding: 4px; border-radius: 7px; background: #F1F1EF; }
+.st-seg button { flex: 1; padding: 8px 6px; border-radius: 5px; font-size: 13.5px; color: #10162A; white-space: nowrap; transition: background .2s, color .2s; }
+.st-seg button:hover { background: rgba(16, 22, 42, .06); }
+.st-seg button[aria-checked="true"] { background: #10162A; color: #fff; }
+.st-seg { flex-wrap: wrap; }
+.st-seg button { flex: 1 1 40%; }

@@ -1,0 +1,17 @@
+/* Option H font suggestions, picked from the sticky switcher (opt/fx.js). Title face, then text face. */
+html[data-hhead="messiri"]    { --display: "El Messiri", "Readex Pro", system-ui, sans-serif; }
+html[data-hhead="cairo"]      { --display: "Cairo", "Readex Pro", system-ui, sans-serif; }
+html[data-hhead="kufi"]       { --display: "Noto Kufi Arabic", "Readex Pro", system-ui, sans-serif; }
+html[data-hhead="plex"]       { --display: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif; }
+html[data-hhead="tajawal"]    { --display: "Tajawal", "Readex Pro", system-ui, sans-serif; }
+html[data-hhead="amiri"]      { --display: "Amiri", "Readex Pro", serif; }
+html[data-hhead="changa"]     { --display: "Changa", "Readex Pro", system-ui, sans-serif; }
+
+html[data-hbody="readex"]  { --text: "Readex Pro", system-ui, sans-serif; }
+html[data-hbody="plex"]    { --text: "IBM Plex Sans Arabic", system-ui, sans-serif; }
+html[data-hbody="noto"]    { --text: "Noto Sans Arabic", system-ui, sans-serif; }
+html[data-hbody="tajawal"] { --text: "Tajawal", system-ui, sans-serif; }
+
+/* Amiri is a naskh: it reads small at the same size, so the titles step up */
+html[data-hhead="amiri"] :is(.wall h1, .sec h2) { font-weight: 700; }
+html[data-hhead="amiri"] .wall h1 { font-size: 64px; line-height: 1.35; }

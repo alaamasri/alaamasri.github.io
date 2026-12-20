@@ -1,0 +1,99 @@
+/* Option F with the simple menu of options H, I and J: one row, logo, menu, search icon,
+   quick access, account and support; social and language move to a rail in the hero.
+   Loaded over opt/e.css + opt/f.css. Rules taken from opt/h.css, recoloured for a white header. */
+:root { --floor: #EEEEEC; }
+
+/* ===== Header: light, laid over the hall ===== */
+.top { position: absolute; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: 36px; height: 112px; padding-inline: var(--px); background: linear-gradient(to bottom, rgba(8, 11, 24, .62), rgba(8, 11, 24, 0)); color: #fff; }
+.top::after { content: ""; position: absolute; inset-inline: var(--px); bottom: 0; height: 1px; background: var(--hair-w); }
+.top .logo { margin: 0; }
+.top .logo img { height: 60px; width: auto; }
+.top .tabs { gap: 2px; }
+.top .tab { height: 112px; padding-inline: 14px; font-size: 15px; color: #fff; }
+.top .ti:first-child .tab { padding-inline-start: 14px; }
+.top .tab .chev { opacity: .6; }
+.top .tab::after { inset-inline: 14px; bottom: 0; background: #fff; }
+.top .ti:first-child .tab::after { inset-inline-start: 14px; }
+.top .sub { top: calc(100% + 1px); color: var(--navy); }
+.tools { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.top .ibtn { width: 44px; height: 44px; border: 0; background: none; color: #fff; }
+.top .ibtn .i { width: 20px; height: 20px; }
+.top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
+.top .panel { top: calc(100% + 34px); color: var(--navy); }
+.support { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin-inline-start: 10px; padding-inline: 18px; border: 1px solid rgba(255, 255, 255, .55); font-size: 14px; color: #fff; transition: background .25s, border-color .25s, color .25s; }
+.support .i { width: 16px; height: 16px; color: var(--red); transition: color .25s; }
+.support:hover { background: #fff; border-color: #fff; color: var(--navy); }
+
+/* Search lives in a panel behind its icon */
+.q-panel { width: 560px; padding: 22px; }
+.q-panel .finder { position: relative; }
+.q-panel .field { display: flex; align-items: center; gap: 12px; height: 56px; padding-inline: 18px; border: 1px solid var(--navy); }
+.q-panel .field .i { width: 20px; height: 20px; color: var(--mute); }
+.q-panel input { flex: 1; height: 100%; font-size: 16px; }
+
+/* Quick access: the two bookings lead the panel */
+.p-book { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.p-book a { display: flex; gap: 12px; padding: 14px 16px; background: var(--floor); transition: background .2s, color .2s; }
+.p-book .i { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red-text); }
+.p-book b { display: block; font-family: var(--display); font-weight: 500; font-size: 17px; }
+.p-book small { display: block; font-size: 12.5px; color: var(--mute); }
+.p-book a:hover { background: var(--navy); color: #fff; }
+.p-book a:hover small { color: var(--ink-soft); }
+.p-cols h3::before { display: none; }
+.top .tab, .support, .next span, .next { white-space: nowrap; }
+.top { gap: 28px; }
+.top .tab { padding-inline: 11px; }
+.top .ti:first-child .tab { padding-inline-start: 11px; }
+.top .tab::after, .top .ti:first-child .tab::after { inset-inline: 11px; }
+.top .tab .chev { width: 12px; height: 12px; }
+.q-panel .finder, .q-panel .field { width: 100%; max-width: none; margin: 0; }
+.top .tab .chev { display: none; }
+
+/* White header in navy ink, sitting in the flow above the red hero */
+.top { position: relative; height: 104px; background: #fff; color: var(--navy); }
+.top::after { display: none; }
+.top .tab { height: 104px; color: var(--navy); }
+.top .tab::after { background: var(--red); }
+.top .ibtn { color: var(--navy); }
+.top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(16, 22, 42, .07); }
+.top .panel { top: calc(100% + 1px); }
+.support { border: 0; background: var(--red); color: #fff; }
+.support .i { color: #fff; }
+.support:hover { background: var(--navy); color: #fff; }
+
+/* Rail: social and language at mid height of the red hero, on the left */
+.hero { position: relative; }
+/* Vertical rail: social and language at mid height of the far edge */
+.rail { position: absolute; inset-inline-end: calc(var(--px) - 64px); top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rail::before, .rail::after { content: ""; width: 1px; height: 64px; margin-block: 8px; background: var(--hair-w); }
+.rail a { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; opacity: .85; transition: opacity .2s, color .2s; }
+.rail .i { width: 16px; height: 16px; }
+.rail a:hover { opacity: 1; color: var(--red); }
+.rail .lang { height: 36px; padding: 0; border: 0; font-size: 13px; letter-spacing: .08em; }
+.hero .rail { inset-inline-end: 28px; }
+.hero .rail::before, .hero .rail::after { background: rgba(255, 255, 255, .45); }
+.hero .rail a { color: #fff; opacity: .9; }
+.hero .rail a:hover { color: var(--navy); opacity: 1; }
+.rail .i { width: 18px; height: 18px; stroke-width: 1.6; }
+.hero .rail { top: 50%; translate: 0 -50%; }
+/* the band keeps a clear gutter for the rail */
+.hero .h-band { padding-inline-end: calc(var(--px) + 56px); }
+.hero .rail::before, .hero .rail::after { display: none; }
+
+/* The two bookings come back as quiet text links before the icons */
+.tools .sbtn { height: 44px; padding-inline: 10px; border-radius: 7px; font-size: 15px; color: var(--navy); white-space: nowrap; }
+.tools .sbtn:hover { background: var(--floor); color: var(--navy); }
+.tsep { width: 1px; height: 22px; margin-inline: 8px; background: var(--line); }
+.top .logo, .tools, .tools > * { flex: none; }
+.top .tab { padding-inline: 10px; }
+.top .ti:first-child .tab { padding-inline-start: 0; }
+
+/* Bookings: one quiet text menu, the two bookings inside; the row keeps its air */
+.book-dd .sbtn { gap: 7px; }
+.book-dd .sbtn .chev { width: 12px; height: 12px; color: var(--navy); opacity: .6; transition: transform .2s; }
+.book-dd .sbtn[aria-expanded="true"] { background: var(--floor); }
+.book-dd .sbtn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.b-panel { width: 460px; padding: 18px; }
+.b-panel .p-book { margin: 0; }
+.tools { gap: 6px; }
+.book-dd { margin-inline-end: 10px; }

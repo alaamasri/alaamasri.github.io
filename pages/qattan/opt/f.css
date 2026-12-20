@@ -1,0 +1,46 @@
+/* Option F: option E with the brand red taking the fields navy held.
+   On red: white text, navy accents, white buttons. The Gaza figures, the newsletter band and the footer stay navy. */
+
+/* Hero band */
+.hero { background: var(--red); }
+.hero .who { color: #fff; }
+.hero .who::before { background: #fff; }
+.hero .what em { color: var(--navy); }
+.hero .lede { color: #fff; }
+.hero .btn-red { background: #fff; color: var(--navy); }
+.hero .btn-red:hover { background: var(--navy); color: #fff; }
+.hero .btn-line { border-color: rgba(255, 255, 255, .7); }
+.h-band::after { opacity: .09; }
+.h-band::before { opacity: .16; }
+
+/* Our story quote */
+.quote { background: var(--red); }
+.quote em { color: var(--navy); }
+.quote footer { color: #fff; }
+
+/* Facilities box */
+.st-h { background: var(--red); }
+.st-h p { color: #fff; }
+.act.hot { background: var(--navy); }
+.act.hot .ic { color: var(--navy); }
+.act.hot:hover { background: var(--red-ink); }
+
+/* Newsletter takes the navy */
+.sec.letter { background: var(--navy); }
+.letter .btn-navy { background: var(--red-ink); }
+.letter .btn-navy:hover { background: #fff; color: var(--navy); }
+
+/* Directory: About cell */
+.dcard:first-child { background: var(--red); }
+.dcard:first-child small { color: #fff; }
+a.dcard:first-child:hover { background: var(--navy); }
+
+/* Masahaat */
+.masahaat { background: var(--red); }
+.masahaat p { color: #fff; }
+.masahaat .btn-red { background: #fff; color: var(--navy); }
+.masahaat .btn-red:hover { background: var(--navy); color: #fff; }
+
+
+/* Buttons in the brand red */
+.btn-red { background: var(--red); }

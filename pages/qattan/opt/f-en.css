@@ -1,0 +1,20 @@
+/* Option F, English: left-to-right mirror of the few direction-bound details */
+
+/* Lines that grow from the reading start */
+.tab::after, .ruler::after, .pcard .b::after { transform-origin: left; }
+
+/* Pattern fades start from the mirrored corners */
+.h-band::before { --at: 0 0; }
+.prog, .ev { --at: 100% 0; }
+.dir { --at: 0 0; }
+
+/* Figures align to the reading start */
+.total b, .lib .stat b { text-align: left; }
+.lib figure img { object-position: 0 center; }
+
+/* Facilities photo darkens behind the text box, now on the left */
+.stage::after { background: linear-gradient(to right, rgba(16, 22, 42, .55), rgba(16, 22, 42, .1)); }
+.arcard:hover > .i { transform: translateX(6px); }
+
+/* Footer calligraphy sits on the far side, as in Arabic */
+.foot::after { -webkit-mask-position: right -140px top -90px; mask-position: right -140px top -90px; }

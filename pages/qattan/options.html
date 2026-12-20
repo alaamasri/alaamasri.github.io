@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مؤسسة عبد المحسن القطّان — الخيارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500..700&family=Readex+Pro:wght@300..600&display=swap">
+<style>
+  :root { --red: #FF5440; --navy: #10162A; --ink-2: #5C6275; --line: #E6E6E3; --gray: #F4F4F2; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Readex Pro", system-ui, sans-serif; color: var(--navy); background: #fff; line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+
+  header { display: flex; align-items: center; gap: 28px; padding: 40px 0 56px; }
+  header img { height: 64px; }
+  header h1 { font-family: "El Messiri", "Readex Pro", sans-serif; font-weight: 600; font-size: 40px; line-height: 1.2; }
+  header p { color: var(--ink-2); font-size: 16px; }
+  header .bar { width: 1px; align-self: stretch; background: var(--line); }
+
+  section { padding: 0 0 64px; }
+  section + section { padding-top: 48px; border-top: 1px solid var(--line); }
+  .sh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+  .sh b { font-family: "El Messiri", sans-serif; font-size: 15px; color: var(--red); }
+  .sh h2 { font-family: "El Messiri", "Readex Pro", sans-serif; font-weight: 600; font-size: 28px; line-height: 1.3; }
+  .sh span { color: var(--ink-2); font-size: 15px; }
+
+  .grid { display: grid; gap: 28px; grid-template-columns: repeat(3, 1fr); }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .grid.five { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+
+  .card { display: block; }
+  .shot { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 7px; background: var(--gray); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .shot img { transform: scale(1.03); }
+  .card:hover .shot { border-color: var(--navy); }
+  .tag { position: absolute; top: 12px; inset-inline-start: 12px; padding: 3px 10px; border-radius: 5px; background: var(--red); color: #fff; font-size: 12.5px; font-weight: 500; }
+  .tag.navy { background: var(--navy); }
+  .meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; }
+  .meta h3 { font-size: 17px; font-weight: 500; }
+  .meta small { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+  .card:hover h3 { color: var(--red); }
+  .grid.five .meta h3 { font-size: 15.5px; }
+
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 14px; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; border-radius: 7px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="img/logo-ink.svg" alt="مؤسسة عبد المحسن القطّان">
+    <span class="bar" aria-hidden="true"></span>
+    <div>
+      <h1>خيارات الصفحة الرئيسية</h1>
+      <p>كل الخيارات في مكان واحد. النقر على أي صورة يفتح الخيار.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="s1">
+    <div class="sh"><b>01</b><h2 id="s1">البداية والخيار المعتمد</h2></div>
+    <div class="grid two">
+      <a class="card" target="_blank" rel="noopener" href="index-v1.html">
+        <div class="shot"><img src="img/thumbs/legacy.jpg" alt="" loading="lazy"><span class="tag navy">التصميم الأول</span></div>
+        <div class="meta"><h3>التصميم الأول</h3><small>index-v1</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="index.html">
+        <div class="shot"><img src="img/thumbs/d.jpg" alt="" loading="lazy"><span class="tag">معتمد</span></div>
+        <div class="meta"><h3>الخيار D</h3><small>index</small></div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="sh"><b>02</b><h2 id="s2">التصميم الثاني</h2><span>تصميم واحد بعدة ألوان، والأنماط تتغير من زر الإعدادات في الصفحة</span></div>
+    <div class="grid five">
+      <a class="card" target="_blank" rel="noopener" href="option-f2.html?theme=navy&amp;menu=small">
+        <div class="shot"><img src="img/thumbs/f-navy.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>كحلي</h3><small>E</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-f2.html?theme=navy-centred&amp;menu=small">
+        <div class="shot"><img src="img/thumbs/f-navy-c.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>كحلي وسطي</h3><small>جديد</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-f2.html?theme=orange&amp;menu=small">
+        <div class="shot"><img src="img/thumbs/f-orange.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>برتقالي</h3><small>F</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-f2.html?theme=centred&amp;menu=small">
+        <div class="shot"><img src="img/thumbs/f-orange-c.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>برتقالي وسطي</h3><small>G</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-f2-en.html?theme=orange&amp;menu=small">
+        <div class="shot"><img src="img/thumbs/f-en.jpg" alt="" loading="lazy"><span class="tag navy">EN</span></div>
+        <div class="meta"><h3>النسخة الإنجليزية</h3><small>English</small></div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="sh"><b>03</b><h2 id="s3">تصاميم الواجهة الجديدة</h2><span>المحتوى نفسه، وواجهة مختلفة لكل خيار</span></div>
+    <div class="grid">
+      <a class="card" target="_blank" rel="noopener" href="option-h.html">
+        <div class="shot"><img src="img/thumbs/h.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>جدار المعرض</h3><small>H</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-i.html">
+        <div class="shot"><img src="img/thumbs/i.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>الشاشة الحجرية</h3><small>I</small></div>
+      </a>
+      <a class="card" target="_blank" rel="noopener" href="option-j.html">
+        <div class="shot"><img src="img/thumbs/j.jpg" alt="" loading="lazy"></div>
+        <div class="meta"><h3>الملصق المطبوع</h3><small>J</small></div>
+      </a>
+    </div>
+  </section>
+
+  <footer>مؤسسة عبد المحسن القطّان · تصميم الصفحة الرئيسية</footer>
+</div>
+</body>
+</html>

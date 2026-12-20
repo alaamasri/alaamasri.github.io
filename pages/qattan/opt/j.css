@@ -1,0 +1,160 @@
+/* Option J: Print poster. Loaded after opt/e.css and opt/h.css; this sheet owns the world.
+   Manila poster paper; photographs pulled in hard black and white and printed onto the paper;
+   one heavy headline across the sheet; red ink for the title words and the main action. */
+
+:root {
+  --paper: #F4EFE4;      /* light manila poster stock */
+  --paper-2: #FAF7F1;    /* a lighter pull of the same stock */
+  --floor: var(--paper-2);
+  --poster: "Lalezar", "El Messiri", system-ui, sans-serif;
+}
+
+/* ===== Header: navy ink on the paper ===== */
+.top { background: none; color: var(--navy); }
+.top::after { display: none; }
+.top .tab { color: var(--navy); }
+.top .tab::after { background: var(--red); }
+.top .ibtn { color: var(--navy); }
+.top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(16, 22, 42, .08); }
+.support { border-color: rgba(16, 22, 42, .4); color: var(--navy); }
+.support:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ===== The poster ===== */
+.poster-hall { background: var(--paper); color: var(--navy); }
+.poster-hall::after { display: none; }
+
+/* The print: a framed, hard black-and-white photograph printed onto the paper */
+.prints { position: absolute; top: 120px; bottom: 260px; inset-inline: var(--px); overflow: hidden; background: var(--paper); }
+.print { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0;
+  filter: grayscale(1) contrast(2.2) brightness(.92); mix-blend-mode: multiply; transition: opacity 1.4s var(--ease); }
+.print.on { opacity: 1; }
+
+/* The series: which print is up, as a paper tag on the photograph */
+.series { position: absolute; top: 136px; inset-inline-start: calc(var(--px) + 16px); z-index: 2; display: flex; align-items: center; gap: 14px; padding: 6px 12px; border-radius: 7px; background: var(--paper); }
+.nums { display: flex; gap: 2px; }
+.nums button { padding: 3px 5px; font-size: 13px; letter-spacing: .06em; color: var(--mute); border-bottom: 2px solid transparent; font-variant-numeric: tabular-nums; }
+.nums button[aria-selected="true"] { color: var(--navy); border-color: var(--red); }
+.series .cap { font-size: 13px; color: var(--navy); }
+
+/* One heavy line across the sheet */
+.poster-hall h1 { position: absolute; inset-inline: var(--px); bottom: 118px; font-family: var(--poster); font-weight: 400; font-size: min(5.15vw, 73px); margin-bottom: 10px; line-height: 1.15; white-space: nowrap; color: var(--navy); }
+.poster-hall h1 em { font-style: normal; color: var(--red); }
+.foot-row { position: absolute; inset-inline: var(--px); bottom: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.foot-row .lede { font-size: 18px; color: var(--ink-2); }
+.foot-row .ctas { display: flex; gap: 12px; }
+.btn-line { border: 1px solid rgba(16, 22, 42, .45); color: var(--navy); }
+.btn-line .i { width: 14px; height: 14px; }
+.btn-line:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* The next event: a ticket pasted over the print's corner, with a big poster date */
+.ticket { position: absolute; inset-inline-end: calc(var(--px) + 28px); bottom: 228px; z-index: 2; display: flex; align-items: stretch; width: 380px; overflow: hidden; border-radius: 7px; background: #fff; color: var(--navy); transition: transform .3s var(--ease); }
+.ticket .date { display: grid; place-content: center; width: 96px; flex: none; background: var(--red); color: #fff; text-align: center; font-size: 14px; }
+.ticket .date b { font-family: var(--poster); font-weight: 400; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
+.ticket .what { display: grid; gap: 2px; padding: 16px 18px; flex: 1; }
+.ticket small { font-size: 13px; color: var(--mute); }
+.ticket .what b { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.35; }
+.ticket em { font-style: normal; font-size: 13px; color: var(--ink-2); }
+.ticket > .i { align-self: center; margin-inline-end: 18px; width: 20px; height: 20px; color: var(--red); }
+.ticket:hover { transform: translateY(-3px); }
+
+/* Rail: frosted, on the left, over the print */
+.poster-hall .rail { inset-inline-start: auto; inset-inline-end: calc(var(--px) + 16px); top: calc((120px + 100% - 360px) / 2); translate: 0 -50%; padding: 10px 0; gap: 2px; border-radius: 7px;
+  background: rgba(244, 239, 228, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.poster-hall .rail::before, .poster-hall .rail::after { display: none; }
+.poster-hall .rail a { color: var(--navy); }
+.poster-hall .rail a:hover { color: var(--red); }
+
+/* ===== Every photograph below is printed the same way: hard black and white on the paper ===== */
+.story figure, .pcard figure, .ncard figure, .record figure, .lib figure, .fac .stage, .arcard figure { background: var(--paper); }
+.story figure img, .pcard img, .ncard img, .record img, .lib figure img, .fac .stage > img, .arcard img {
+  filter: grayscale(1) contrast(1.7) brightness(.97); mix-blend-mode: multiply; }
+.im-photo img { filter: grayscale(1) contrast(1.4); }
+
+/* Section titles take the poster face */
+.sec h2 { font-family: var(--poster); font-weight: 400; letter-spacing: 0; }
+
+/* ===== Paper rooms ===== */
+.sec.about { background: #fff; }
+.sec.about::after { display: none; }
+.sec.about::before { display: block; background: var(--navy); opacity: .11; --at: 0 100%; }
+.sec.prog, .sec.ev, .sec.arc, .sec.dir { background: var(--paper-2); }
+.story .txt { order: 2; }
+.story figure { margin-inline-end: 0; margin-inline-start: calc(-1 * var(--px)); }
+.story .quote { inset-inline-start: auto; inset-inline-end: -64px; z-index: 2; background: var(--red); color: #fff; border-top: 0; }
+.story .quote em { color: #fff; }
+.story .quote footer { color: rgba(255, 255, 255, .88); }
+
+/* ===== Red sheets and navy accents ===== */
+.st-h { background: var(--red); }
+.st-h p { color: #fff; }
+.act.hot { background: var(--navy); }
+.act.hot .ic { color: var(--navy); }
+.act.hot:hover { background: var(--red); }
+.sec.letter { background: var(--red); }
+.letter .btn-navy { background: var(--navy); color: #fff; padding-inline: 32px; }
+.letter .btn-navy:hover { background: #fff; color: var(--navy); }
+
+/* ===== Soft corners on every button, icon tile and popup ===== */
+.btn, .ibtn, .support, .more .c, .pcard .go, .act .ic, .letter .ic,
+.panel, .sub, .q-panel .field, .field, .finder input, .lib form, .lib button { border-radius: 7px; }
+.panel, .sub { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) { .print { transition: none; } .ticket { transition: none; } }
+.sec .story h2, .sec .st-h h2, .sec.letter h2, .sec .lib h2 { font-family: var(--poster); font-weight: 400; }
+
+/* =====================================================================
+   The poster carried through every room: heavy titles under a printed bar,
+   big poster numbers and dates, programmes as a row of pasted posters,
+   listings set like a festival bill.
+   ===================================================================== */
+
+/* Section titles: Lalezar under a thick printed bar */
+.sec h2 { font-size: 60px; line-height: 1.15; padding-top: 22px; border-top: 6px solid var(--navy); width: fit-content; max-width: 100%; }
+.sec.letter h2, .st-h h2 { border-top-color: #fff; }
+.sec.dir h2 { font-size: 52px; }
+
+/* Programmes: four posters pasted in a row, each numbered in red */
+.pgrid { grid-template-columns: repeat(4, 1fr); grid-template-rows: auto; gap: 24px; counter-reset: poster; }
+.pcard, .pcard:first-child, .pcard:nth-child(4) { grid-row: auto; grid-column: auto; position: relative; padding: 14px 14px 0; background: #fff; counter-increment: poster; }
+.pcard img { aspect-ratio: 3 / 4; height: auto; flex: none; }
+.pcard::before { content: "0" counter(poster); position: absolute; top: 24px; inset-inline-start: 26px; z-index: 1; font: 400 64px/1 var(--poster); color: var(--red); }
+.pcard .b { padding: 16px 0 18px; }
+.pcard h3 { font-family: var(--poster); font-weight: 400; font-size: 28px; }
+.pcard .go { background: var(--paper); }
+
+/* Bills: grants and events listed with big red poster dates */
+.glist, .evs { border-top: 6px solid var(--navy); }
+.glist a, .evs li { border-bottom: 2px solid var(--navy); }
+.glist .date b, .evs .date b { font-family: var(--poster); font-weight: 400; font-size: 64px; line-height: 1; color: var(--red); }
+.glist .date i, .evs .date i { font-size: 14px; color: var(--navy); font-weight: 600; }
+.glist h4, .evs h3 { font-family: var(--poster); font-weight: 400; font-size: 30px; line-height: 1.3; }
+.glist .bar { height: 4px; background: rgba(16, 22, 42, .12); }
+
+/* Chronology: years in the poster face */
+.track li b { font-family: var(--poster); font-weight: 400; font-size: 44px; }
+
+/* Figures: Gaza and the library speak in poster numbers */
+.figs b, .total b, .lib .stat b { font-family: var(--poster); font-weight: 400; }
+.figs b { font-size: 48px; }
+.total b { font-size: 60px; }
+
+/* Our story: the quote is set as a poster line */
+.story .quote p { font-family: var(--poster); font-weight: 400; font-size: 26px; line-height: 1.5; }
+.story h2 { font-size: 72px; }
+
+/* News, archive and directory titles in the poster face */
+.ncard h4, .record h3, .arcard b, .dcard b, .st-h h2, .letter h2 { font-family: var(--poster); font-weight: 400; }
+.ncard h4, .record h3 { font-size: 24px; line-height: 1.35; }
+.dcard b { font-size: 30px; }
+.st-h h2 { font-size: 46px; }
+.letter h2 { font-size: 48px; }
+
+/* Partners print in one ink */
+.logos img { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+.sub-h, .tline h3, .ex-h { font-family: var(--poster); font-weight: 400; font-size: 32px; }
+.sec .head h3 { font-family: var(--poster); font-weight: 400; font-size: 32px; }
+
+/* Photographs stay in full colour; the poster lives in the paper, the type and the red */
+.print, .story figure img, .pcard img, .ncard img, .record img, .lib figure img, .fac .stage > img, .arcard img, .im-photo img { filter: none; mix-blend-mode: normal; }
+.pcard::before { top: 14px; inset-inline-start: 14px; padding: 8px 12px 4px; background: #fff; font-size: 52px; border-end-end-radius: 7px; }
+

@@ -1,0 +1,127 @@
+/* Option I: Stone screen. Loaded after opt/e.css and opt/h.css; this sheet owns the world.
+   White perforated screen, a very light floor, white inner rooms, navy shadow, red only for the title words and the main action. */
+
+:root {
+  --screen: #FFFFFF;     /* the hero screen: white perforated metal */
+  --stone: #F4F4F2;      /* the light floor of the inner rooms */
+  --stone-2: #E9E9E6;
+  --floor: var(--stone);
+}
+
+/* ===== Header: light, navy on the solid stone band ===== */
+.top { background: none; color: var(--navy); }
+.top::after { background: rgba(16, 22, 42, .14); }
+.top .tab { color: var(--navy); }
+.top .tab::after { background: var(--red); }
+.top .ibtn { color: var(--navy); }
+.top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(16, 22, 42, .07); }
+.support { border-color: rgba(16, 22, 42, .35); color: var(--navy); }
+.support:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ===== The screen ===== */
+.stone-hall { background: var(--screen); color: var(--navy); }
+.stone-hall::after { display: none; }
+.facade { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
+.screen { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; background: none; }
+
+.stone { position: absolute; inset-inline-start: calc(var(--px) + 56px); top: 50%; translate: 0 -38%; width: min(600px, 42vw); }
+.stone h1 { font-family: var(--display); font-weight: 600; font-size: 56px; line-height: 1.3; text-wrap: balance; }
+.stone h1 em { font-style: normal; color: var(--red); }
+.stone .lede { margin-top: 20px; max-width: 30em; font-size: 18px; color: var(--ink-2); }
+.stone .ctas { display: flex; gap: 12px; margin-top: 34px; }
+.btn-stone { border: 1px solid rgba(16, 22, 42, .4); color: var(--navy); }
+.btn-stone .i { width: 14px; height: 14px; }
+.btn-stone:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* Rail on the solid stone, mid height of the start edge */
+.stone-hall .rail { inset-inline-start: calc(var(--px) - 20px); inset-inline-end: auto; }
+.stone-hall .rail::before, .stone-hall .rail::after { background: rgba(16, 22, 42, .25); }
+.stone-hall .rail a { color: var(--navy); }
+.stone-hall .rail a:hover { color: var(--red); }
+
+/* A stone plaque set into the screen: the next event */
+.plaque { position: absolute; inset-inline-end: var(--px); bottom: 64px; display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; width: 360px; padding: 20px 24px; background: var(--stone); color: var(--navy); transition: background .25s, color .25s; }
+.plaque small { grid-column: 1; font-size: 13px; color: var(--mute); }
+.plaque b { grid-column: 1; font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.35; }
+.plaque span { grid-column: 1; font-size: 14px; color: var(--ink-2); }
+.plaque .i { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 20px; height: 20px; color: var(--red); }
+.plaque:hover { background: var(--navy); color: #fff; }
+.plaque:hover small, .plaque:hover span { color: rgba(255, 255, 255, .75); }
+
+/* ===== Rooms below: stone and white, joined by perforated bands ===== */
+.sec.prog, .sec.ev, .sec.arc, .sec.dir { background: var(--stone); }
+.sec.prog::before, .sec.ev::before, .sec.dir::before { display: block; content: ""; position: absolute; inset: 0 0 auto; height: 132px; z-index: 0; opacity: 1;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2722%27 height=%2722%27%3E%3Cpath d=%27M7.5 7.5l7 7M14.5 7.5l-7 7%27 stroke=%27%23fff%27 stroke-width=%272.6%27/%3E%3C/svg%3E") 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(to bottom, #000, transparent); mask: linear-gradient(to bottom, #000, transparent); }
+
+/* Photographs meet the stone through a perforated edge */
+.story figure::after, .lib figure::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 176px; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, transparent 0 5px, var(--stone) 5.5px) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(to left, #000, transparent); mask: linear-gradient(to left, #000, transparent); }
+.lib figure::after { background: radial-gradient(circle, transparent 0 5px, #fff 5.5px) 0 0 / 22px 22px; }
+.sec.about { background: #fff; }
+
+/* Plaques: white on stone */
+.quote { border-top-color: var(--navy); }
+.ncard .b, .record .b, .plate { background: #fff; }
+.dgrid { background: var(--navy); }
+.quote { z-index: 2; }
+
+
+/* ===== Our story: white room, photograph on the right, words on the left ===== */
+.story .txt { order: 2; }
+.story figure { margin-inline-end: 0; margin-inline-start: calc(-1 * var(--px)); }
+.story .quote { inset-inline-start: auto; inset-inline-end: -64px; background: var(--stone); }
+.story figure::after { inset-inline-start: auto; inset-inline-end: 0; background: radial-gradient(circle, transparent 0 5px, #fff 5.5px) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(to right, #000, transparent); mask: linear-gradient(to right, #000, transparent); }
+
+/* ===== Hero rail on the left, over the open screen: a white strip ===== */
+.stone-hall .rail { inset-inline-start: auto; inset-inline-end: 28px; padding: 10px 0; background: var(--screen); gap: 2px; }
+.stone-hall .rail::before, .stone-hall .rail::after { display: none; }
+.plaque { background: var(--screen); }
+
+/* The photo edges are cut by a stitch mask from i.js; the old dot overlays go */
+.story figure::after, .lib figure::after { display: none; }
+
+/* ===== Red rooms: the quote, the facilities panel, the newsletter; their accent buttons go navy ===== */
+.story .quote { background: var(--red); color: #fff; border-top-color: var(--navy); }
+.story .quote em { color: #fff; }
+.story .quote footer { color: rgba(255, 255, 255, .88); }
+.st-h { background: var(--red); }
+.st-h p { color: #fff; }
+.act.hot { background: var(--navy); }
+.act.hot .ic { color: var(--navy); }
+.act.hot:hover { background: var(--red); }
+.sec.letter { background: var(--red); }
+.letter .btn-navy { background: var(--navy); color: #fff; padding-inline: 32px; }
+.letter .btn-navy:hover { background: #fff; color: var(--navy); }
+
+/* Rail: a frosted, softly rounded strip */
+.stone-hall .rail { background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 6px; }
+
+/* ===== The whole logo tile, faint and uncropped, on the hero's white side ===== */
+.stone-hall::after { display: block; content: ""; position: absolute; z-index: -1; top: 50%; inset-inline-start: calc(var(--px) - 40px); width: 540px; aspect-ratio: 187 / 246; translate: 0 -44%; pointer-events: none;
+  background: var(--navy); opacity: .035;
+  -webkit-mask: url("../img/mark.svg") center / contain no-repeat; mask: url("../img/mark.svg") center / contain no-repeat; }
+
+/* ===== Our story: the tatreez pattern of the other options, faded from the words' corner ===== */
+.sec.about::after { display: none; }
+.sec.about::before { display: block; background: var(--navy); opacity: .11; --at: 0 100%; }
+
+/* ===== Soft corners on every button, icon tile and popup ===== */
+.btn, .ibtn, .support, .more .c, .pcard .go, .act .ic, .letter .ic, .plaque,
+.panel, .sub, .q-panel .field, .field, .finder input, .lib form, .lib button { border-radius: 5px; }
+.panel, .sub { overflow: hidden; }
+
+/* ===== Quote: white rule on the red plate ===== */
+.story .quote { border-top-color: #fff; }
+
+/* No header rule */
+.top::after { display: none; }
+.top { border-bottom: 0; }
+
+/* Header tools sit over the photo: the icons on a frosted white plate like the rail, support in solid red */
+.top .tools { padding: 4px; border-radius: 6px; background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.top .support { margin-inline-start: 6px; border: 0; background: var(--red); color: #fff; }
+.top .support .i { color: #fff; }
+.top .support:hover { background: var(--navy); color: #fff; }

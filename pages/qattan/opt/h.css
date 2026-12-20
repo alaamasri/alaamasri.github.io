@@ -1,0 +1,230 @@
+/* Option H: Gallery wall. Loaded over opt/e.css (shared structure); this sheet owns the world.
+   White walls, gallery-floor grey for alternate rooms, navy for dark rooms, red only as title vinyl and the main action. */
+
+:root {
+  --display: "El Messiri", "Readex Pro", system-ui, sans-serif;
+  --floor: #EEEEEC;
+  --wall: #FFFFFF;
+  --ink-soft: rgba(255, 255, 255, .78);
+  --hair-w: rgba(255, 255, 255, .22);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* The gallery has plain walls: no tatreez; the logo calligraphy stays only behind Our story */
+.sec::before, .letter::after, .foot::after { display: none; }
+
+/* Titles are cut vinyl: El Messiri, medium weight */
+h1, h2, h3, .sec h2, #about-h, .track b, .dcard b, .p-h b, .sub-h, .logos .nm, .quote p { font-family: var(--display); }
+.sec h2 { font-size: 48px; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+#about-h { font-size: 64px; font-weight: 500; }
+.sec .head h3, .tline h3, .impact h3 { font-weight: 500; }
+
+/* ===== Header: light, laid over the hall ===== */
+.top { position: absolute; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: 36px; height: 112px; padding-inline: var(--px); background: linear-gradient(to bottom, rgba(8, 11, 24, .62), rgba(8, 11, 24, 0)); color: #fff; }
+.top::after { content: ""; position: absolute; inset-inline: var(--px); bottom: 0; height: 1px; background: var(--hair-w); }
+.top .logo { margin: 0; }
+.top .logo img { height: 60px; width: auto; }
+.top .tabs { gap: 2px; }
+.top .tab { height: 112px; padding-inline: 14px; font-size: 15px; color: #fff; }
+.top .ti:first-child .tab { padding-inline-start: 14px; }
+.top .tab .chev { opacity: .6; }
+.top .tab::after { inset-inline: 14px; bottom: 0; background: #fff; }
+.top .ti:first-child .tab::after { inset-inline-start: 14px; }
+.top .sub { top: calc(100% + 1px); color: var(--navy); }
+.tools { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.top .ibtn { width: 44px; height: 44px; border: 0; background: none; color: #fff; }
+.top .ibtn .i { width: 20px; height: 20px; }
+.top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
+.top .panel { top: calc(100% + 34px); color: var(--navy); }
+.support { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin-inline-start: 10px; padding-inline: 18px; border: 1px solid rgba(255, 255, 255, .55); font-size: 14px; color: #fff; transition: background .25s, border-color .25s, color .25s; }
+.support .i { width: 16px; height: 16px; color: var(--red); transition: color .25s; }
+.support:hover { background: #fff; border-color: #fff; color: var(--navy); }
+
+/* Search lives in a panel behind its icon */
+.q-panel { width: 560px; padding: 22px; }
+.q-panel .finder { position: relative; }
+.q-panel .field { display: flex; align-items: center; gap: 12px; height: 56px; padding-inline: 18px; border: 1px solid var(--navy); }
+.q-panel .field .i { width: 20px; height: 20px; color: var(--mute); }
+.q-panel input { flex: 1; height: 100%; font-size: 16px; }
+
+/* Quick access: the two bookings lead the panel */
+.p-book { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.p-book a { display: flex; gap: 12px; padding: 14px 16px; background: var(--floor); transition: background .2s, color .2s; }
+.p-book .i { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--red-text); }
+.p-book b { display: block; font-family: var(--display); font-weight: 500; font-size: 17px; }
+.p-book small { display: block; font-size: 12.5px; color: var(--mute); }
+.p-book a:hover { background: var(--navy); color: #fff; }
+.p-book a:hover small { color: var(--ink-soft); }
+.p-cols h3::before { display: none; }
+
+/* ===== The hall: full-bleed rooms ===== */
+.hall { position: relative; height: 100vh; min-height: 760px; max-height: 1000px; overflow: hidden; background: var(--navy); color: #fff; isolation: isolate; }
+.rooms { position: absolute; inset: 0; z-index: -2; }
+.room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 100%); transform: scale(1.06); transition: clip-path 1.4s var(--ease-out), transform 8s linear; }
+.room.on { clip-path: inset(0); transform: scale(1); }
+.room.out { clip-path: inset(0); transform: scale(1); z-index: -1; }
+.hall::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(to top, rgba(8, 11, 24, .88) 0%, rgba(8, 11, 24, .35) 48%, rgba(8, 11, 24, .1) 70%, rgba(8, 11, 24, .4) 100%),
+  linear-gradient(to left, rgba(8, 11, 24, .45), transparent 60%); }
+
+.wall { position: absolute; inset-inline-start: var(--px); bottom: 72px; width: min(760px, 56vw); }
+.wall h1 { font-family: var(--display); font-weight: 500; font-size: 64px; line-height: 1.2; text-wrap: balance; }
+.wall h1 em { font-style: normal; color: var(--red); }
+.wall .lede { margin-top: 18px; max-width: 34em; font-size: 18px; color: var(--ink-soft); }
+.wall .ctas { display: flex; gap: 12px; margin-top: 32px; }
+.btn-glass { border: 1px solid rgba(255, 255, 255, .55); color: #fff; }
+.btn-glass .i { width: 14px; height: 14px; }
+.btn-glass:hover { background: #fff; border-color: #fff; color: var(--navy); }
+
+/* Wall label: what is on now, and what comes next */
+.label { position: absolute; inset-inline-end: calc(var(--px) + 56px); bottom: 72px; width: 340px; }
+.count { display: flex; gap: 6px; margin-bottom: 14px; }
+.count button { flex: 1; height: 20px; display: grid; align-items: center; }
+.count i { display: block; height: 2px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.count i::after { content: ""; display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: right; }
+.count button[aria-selected="true"] i::after { animation: fill 7s linear forwards; }
+.count button.done i::after { transform: scaleX(1); }
+.hall.paused .count button[aria-selected="true"] i::after { animation-play-state: paused; }
+@keyframes fill { to { transform: scaleX(1); } }
+.plate { padding: 20px 22px 18px; background: var(--wall); color: var(--navy); }
+.plate b { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.3; }
+.plate small { display: block; margin-top: 4px; font-size: 13px; color: var(--mute); }
+.plate.swap b, .plate.swap small { animation: rise .7s var(--ease-out); }
+@keyframes rise { from { opacity: 0; translate: 0 8px; } }
+.next { display: flex; align-items: center; gap: 10px; padding: 14px 22px; background: rgba(8, 11, 24, .72); font-size: 14px; color: #fff; transition: background .25s; }
+.next span { font-weight: 500; color: var(--red); }
+.next .i { width: 16px; height: 16px; margin-inline-start: auto; }
+.next:hover { background: var(--navy); }
+
+/* Vertical rail: social and language at mid height of the far edge */
+.rail { position: absolute; inset-inline-end: calc(var(--px) - 64px); top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rail::before, .rail::after { content: ""; width: 1px; height: 64px; margin-block: 8px; background: var(--hair-w); }
+.rail a { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; opacity: .85; transition: opacity .2s, color .2s; }
+.rail .i { width: 16px; height: 16px; }
+.rail a:hover { opacity: 1; color: var(--red); }
+.rail .lang { height: 36px; padding: 0; border: 0; font-size: 13px; letter-spacing: .08em; }
+
+/* ===== Rooms below ===== */
+.sec { padding-block: 136px; }
+.sec.prog, .sec.ev, .sec.dir { background: var(--floor); }
+
+/* Story: an introduction wall; the quote is a white wall plate */
+.quote { background: var(--wall); color: var(--navy); border-top: 3px solid var(--red); }
+.quote p { font-weight: 500; }
+.quote em { color: var(--red-text); }
+.quote footer { color: var(--mute); }
+
+/* Chronology wall */
+.tline h3 { font-size: 30px; }
+.track b { font-weight: 500; }
+
+/* Gaza: a dark projection room */
+.impact { background: var(--navy); }
+
+/* Programmes: a salon hang of unequal frames, each with its wall label */
+.pgrid { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 28px 28px; }
+.pcard { display: flex; flex-direction: column; }
+.pcard:first-child { grid-row: 1 / span 2; }
+.pcard:nth-child(4) { grid-column: 2 / span 2; }
+.pcard img { flex: 1; min-height: 0; height: 100%; aspect-ratio: auto; }
+.pcard .b { padding: 14px 0 0; border: 0; }
+.pcard .b::after { display: none; }
+.pcard h3 { font-family: var(--display); font-weight: 500; font-size: 22px; }
+.pcard .go { display: grid; place-items: center; width: 36px; height: 36px; background: var(--wall); }
+.sec.prog .pgrid { grid-template-rows: 280px 280px; }
+
+/* Directory: one navy wayfinding board */
+.dgrid { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 0; margin-top: 52px; padding: 18px 44px; background: var(--navy); border: 0; }
+.dcard, .dcard:first-child { grid-row: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; background: none; color: #fff; border-bottom: 1px solid var(--hair-w); }
+.dgrid > :nth-child(odd) { margin-inline-end: 28px; }
+.dgrid > :nth-child(even) { margin-inline-start: 28px; }
+.dgrid > :nth-last-child(-n+1) { border-bottom: 0; }
+.dcard b, .dcard:first-child b { font-size: 26px; font-weight: 500; }
+.dcard small, .dcard:first-child small { color: var(--ink-soft); font-size: 14px; }
+.dcard > .i { flex: none; width: 28px; height: 28px; color: var(--red); transition: translate .3s var(--ease-out); }
+a.dcard:hover, a.dcard:first-child:hover { background: none; color: #fff; }
+a.dcard:hover > .i { translate: -8px 0; }
+.dcard.faq { background: none; }
+.dcard.faq b { font-size: 20px; }
+.dcard.faq a { color: var(--red); }
+
+/* Newsletter: a dark room */
+.sec.letter { background: var(--navy); }
+
+/* Browser surfaces */
+::selection { background: var(--red); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .count button[aria-selected="true"] i::after { animation: none; transform: scaleX(1); } .room { transition: none; } }
+
+/* Fixes after first look */
+.top .tab, .support, .next span, .next { white-space: nowrap; }
+.top { gap: 28px; }
+.top .tab { padding-inline: 11px; }
+.top .ti:first-child .tab { padding-inline-start: 11px; }
+.top .tab::after, .top .ti:first-child .tab::after { inset-inline: 11px; }
+.top .tab .chev { width: 12px; height: 12px; }
+
+/* The display face only from 22px up; smaller titles use the text face */
+h4, .glist h4, .ncard h4, .evs h3, .record h3, .arcard b, .act b, .dcard.faq b, .sub-h, .p-h b, .p-book b, .logos .nm, .letter p, .quote p { font-family: var(--text); font-weight: 500; }
+.quote p { font-size: 19px; line-height: 1.6; }
+.q-panel .finder, .q-panel .field { width: 100%; max-width: none; margin: 0; }
+
+/* Keep the hero line to two rows */
+.wall { width: min(900px, 62vw); }
+.wall h1 { font-size: 58px; line-height: 1.25; }
+
+/* ===== Finish review fixes ===== */
+/* Smoother header: no dropdown chevrons; submenus still open on hover and focus */
+.top .tab .chev { display: none; }
+
+/* One plate: the next event sits inside the wall label, under a hairline */
+.plate .next { margin: 14px -22px -18px; padding: 13px 22px; background: none; border-top: 1px solid var(--line); color: var(--navy); }
+.plate .next span { color: var(--mute); font-weight: 400; }
+.plate .next:hover { background: var(--floor); }
+
+/* Figures become white wall labels with navy numbers; red marks the hero title, the main action and the chronology */
+.total, .lib .stat { background: var(--wall); color: var(--navy); }
+.total span, .lib .stat span { color: var(--mute); font-weight: 400; }
+.quote em { color: var(--navy); font-weight: 600; }
+.track li.now b { color: var(--red); }
+.ruler::after { background: var(--red); }
+
+/* Every image carries a wall label */
+.sec.arc { background: var(--floor); }
+.ncard .b, .record .b { padding: 16px 18px; background: var(--wall); border: 0; }
+.ncard .b { gap: 4px; }
+
+/* Headings balance; the library photo keeps its sign whole */
+.sec h2 { text-wrap: balance; }
+.lib figure img { object-position: 0 center; }
+.plate .next { white-space: normal; flex-wrap: wrap; gap: 2px 10px; line-height: 1.5; }
+.plate .next span { white-space: nowrap; }
+.rail .i { width: 18px; height: 18px; stroke-width: 1.6; }
+
+/* Gaza: one full-bleed photograph; the figures are read off the room, the total is its wall label */
+.impact { display: block; position: relative; min-height: 780px; isolation: isolate; }
+.im-photo { position: absolute; inset: 0; min-height: 0; z-index: -1; }
+.im-photo img { object-position: center 40%; }
+.im-photo::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(to left, rgba(8, 11, 24, .92) 0%, rgba(8, 11, 24, .78) 42%, rgba(8, 11, 24, .2) 75%, rgba(8, 11, 24, .1) 100%); }
+.im-body { position: relative; width: 50%; min-height: 780px; padding: 110px var(--px) 110px 0; padding-inline-start: var(--px); padding-inline-end: 0; }
+.total { inset-inline-end: var(--px); bottom: 72px; padding: 22px 26px; }
+.total b { font-size: 52px; }
+.total span { font-size: 15px; }
+
+.total { z-index: 2; }
+
+/* Chronology in red: the drawn line, every milestone node and today */
+.track li::before { background: var(--red); }
+.track li { border-color: rgba(255, 84, 64, .45); }
+
+/* ===== Soft corners on every button, icon tile and popup ===== */
+.btn, .ibtn, .support, .more .c, .pcard .go, .act .ic, .letter .ic, .plate,
+.panel, .sub, .q-panel .field, .field, .finder input, .lib form, .lib button { border-radius: 7px; }
+.panel, .sub { overflow: hidden; }
+.plate { overflow: hidden; }
+
+/* News and archive cards: every label plate runs to the row's height, the date sits on the bottom line */
+.ncard, .record { display: flex; flex-direction: column; }
+.ncard .b, .record .b { flex: 1; }
+.ncard .b time, .record .b time { margin-top: auto; }

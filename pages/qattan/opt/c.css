@@ -1,0 +1,115 @@
+/* C · Tonal: each section a pale wash of its colour.
+   The calligraphy appears only in the story, newsletter and footer;
+   elsewhere a faint Palestinian / Arabic pattern sits in one corner and fades out. */
+:root { --hero-bg: #FFEAE6; --letter-bg: #FFEAE6; --card: rgba(255, 255, 255, .72); }
+body { background: #fff; }
+.t-coral { --tint: #FFEAE6; } .t-olive { --tint: #EEF1E3; } .t-indigo { --tint: #EBEDF7; }
+.t-saffron { --tint: #FBF1DC; } .t-glass { --tint: #E3EFEE; } .t-ink { --tint: #ECEDF1; }
+.drawer .tab { background: var(--tint); color: var(--ink); }
+.drawer .tab .i { color: var(--c); }
+.drawer .t-saffron .i { color: var(--saffron-ink); }
+.drawer .t-coral .i { color: var(--coral-ink); }
+
+.about { --sheet: #FFF3F0; }
+.prog  { --sheet: #EEF1E3; }
+.lib   { --sheet: #EBEDF7; }
+.ev    { --sheet: #FBF1DC; }
+.fac   { --sheet: #E3EFEE; }
+.arc   { --sheet: #ECEDF1; }
+.file .ftab { background: var(--sheet); color: var(--ink); }
+.file .ftab .i { color: var(--c); }
+.ev .ftab .i { color: var(--saffron-ink); }
+.file.about .ftab .i { color: var(--coral-ink); }
+.slip { box-shadow: 0 30px 60px -30px rgba(16, 22, 42, .3); }
+
+/* Calligraphy: story, newsletter, footer only */
+.about .sheet { --mark-o: .09; --mark-s: auto 85%; --mark-p: left -150px bottom -120px; }
+.letter .card { --mark-o: .14; --mark-s: auto 300%; --mark-p: left -40px top -90px; }
+.foot { --mark-c: #fff; --mark-o: .05; --mark-s: auto 140%; --mark-p: left -140px top -90px; }
+
+/* Patterns: two tones, two layers (::before + ::after), each tile masked by a fade.
+   Tatreez and keffiyeh alternate down the page. --py is set by main.js for a gentle parallax. */
+.front::before, .front::after, .prog .sheet::before, .prog .sheet::after, .lib .sheet::before, .lib .sheet::after,
+.ev .sheet::before, .ev .sheet::after, .arc .sheet::before, .arc .sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.front::after, .prog .sheet::after, .lib .sheet::after, .ev .sheet::after, .arc .sheet::after {
+  background: var(--pat-c); opacity: var(--pat-o, .5);
+  -webkit-mask: var(--pat) 0 var(--py, 0px) / var(--pat-s) repeat, var(--fade);
+  mask: var(--pat) 0 var(--py, 0px) / var(--pat-s) repeat, var(--fade);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.front::before, .prog .sheet::before, .lib .sheet::before, .ev .sheet::before, .arc .sheet::before {
+  background: var(--pat2-c); opacity: var(--pat-o, .5);
+  -webkit-mask: var(--pat2) 0 var(--py, 0px) / var(--pat-s) repeat, var(--fade);
+  mask: var(--pat2) 0 var(--py, 0px) / var(--pat-s) repeat, var(--fade);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* Tatreez and keffiyeh alternate; each pattern in one colour, the section colour */
+/* From Programmes on: keffiyeh, tatreez, keffiyeh, tatreez */
+.front, .lib .sheet, .arc .sheet { --pat: url("../img/tatreez-a.svg"); --pat2: url("../img/tatreez-b.svg"); }
+.prog .sheet, .ev .sheet { --pat: url("../img/keffiyeh.svg"); }
+.prog .sheet::before, .ev .sheet::before { display: none; }
+
+/* Hero: tatreez covers the whole copy side, strongest low, clear behind the headline */
+.front { --pat-s: 48px; --pat-c: var(--coral-ink); --pat2-c: var(--coral-ink); --pat-o: .19;
+  --fade: radial-gradient(ellipse 85% 95% at 100% 100%, #000 25%, rgba(0,0,0,.35) 55%, transparent 85%); }
+.prog .sheet { --pat-s: 34px; --pat-c: var(--olive); --pat2-c: var(--olive); --pat-o: .3;
+  --fade: radial-gradient(ellipse 62% 48% at 0% 0%, #000 15%, transparent 78%); }
+.lib .sheet { --pat-s: 44px; --pat-c: var(--indigo); --pat2-c: var(--indigo); --pat-o: .24;
+  --fade: radial-gradient(ellipse 50% 75% at 100% 0%, #000 15%, transparent 78%); }
+.ev .sheet { --pat-s: 34px; --pat-c: var(--saffron-ink); --pat2-c: var(--saffron-ink); --pat-o: .26;
+  --fade: radial-gradient(ellipse 58% 40% at 0% 0%, #000 15%, transparent 78%); }
+.arc .sheet { --pat-s: 44px; --pat-c: var(--ink); --pat2-c: var(--ink); --pat-o: .18;
+  --fade: radial-gradient(ellipse 58% 45% at 0% 0%, #000 15%, transparent 78%); }
+
+/* Directory: tinted index cards with a coloured card stacked behind, icon in a solid tile, a corner of pattern */
+.dgrid { gap: 16px; }
+.dcard { background: var(--tint); box-shadow: inset 0 0 0 1px rgba(16, 22, 42, .05), 0 12px 0 -5px var(--c), 0 34px 40px -26px rgba(16, 22, 42, .4);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease); isolation: isolate; }
+.dcard:hover { transform: translateY(-10px); box-shadow: inset 0 0 0 1px rgba(16, 22, 42, .05), 0 22px 0 -5px var(--c), 0 48px 50px -26px rgba(16, 22, 42, .45); }
+.dcard::before { display: none; }
+.dcard > * { position: relative; z-index: 1; }
+.dcard .i { box-sizing: border-box; width: 60px; height: 60px; padding: 15px; border-radius: 18px; background: var(--c); color: var(--paper); stroke-width: 1.6; }
+.dcard.t-saffron .i, .dcard.t-coral .i { color: var(--ink); }
+.dcard.t-ink .i { color: var(--paper); }
+.dcard::after { display: none; }
+
+/* Partners: three logos in one row, inked to one colour, each warming to its own colour on hover */
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.logos a { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-block: 24px; transition: transform .45s var(--ease); }
+.logos a:hover { transform: translateY(-6px); }
+.logos .nm { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.logos a:hover .nm { color: var(--coral-ink); }
+.logos .logo { display: block; width: var(--w); height: 104px; object-fit: contain; }
+.logos .logo.inv { filter: invert(1); }
+
+/* Partners breathe before the Masahaat band; coral buttons carry white text */
+.logos { margin-bottom: 56px; }
+.btn-coral { background: #D63A25; color: #fff; }
+.btn-coral:hover { background: var(--coral-ink); color: #fff; }
+
+/* Footer, calmer scale */
+.foot { margin-top: 120px; padding-block: 64px 32px; border-radius: 28px 28px 0 0; }
+.foot-top { padding-bottom: 44px; gap: 40px; }
+.foot-top img { height: 72px; }
+.foot-top p { margin-top: 16px; font-size: 16px; }
+.voice h2 { font-size: 17px; margin-bottom: 12px; }
+.place { padding: 22px 24px; gap: 4px; }
+.place h3 { font-size: 17px; }
+.place p, .place a { font-size: 14px; }
+.place a { margin-top: 10px; }
+.legal { margin-top: 40px; padding-top: 22px; font-size: 13px; }
+
+/* Page ground: the tatreez field in the far corner, fixed behind the page.
+   It shows only in the white gaps between sections and bobs gently with scroll (--gy from main.js). */
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; inset-inline-end: 0; top: 14vh; width: 46vw; height: 80vh; transform: translateY(var(--gy, 0px)); }
+body::before { background: var(--coral); opacity: .1;
+  -webkit-mask: url("../img/tatreez-a.svg") 0 0 / 48px repeat, radial-gradient(ellipse 100% 70% at 0% 50%, #000 8%, transparent 72%);
+  mask: url("../img/tatreez-a.svg") 0 0 / 48px repeat, radial-gradient(ellipse 100% 70% at 0% 50%, #000 8%, transparent 72%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+body::after { background: var(--coral); opacity: .1;
+  -webkit-mask: url("../img/tatreez-b.svg") 0 0 / 48px repeat, radial-gradient(ellipse 100% 70% at 0% 50%, #000 8%, transparent 72%);
+  mask: url("../img/tatreez-b.svg") 0 0 / 48px repeat, radial-gradient(ellipse 100% 70% at 0% 50%, #000 8%, transparent 72%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
