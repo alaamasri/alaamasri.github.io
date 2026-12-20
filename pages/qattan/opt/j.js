@@ -26,3 +26,19 @@
   sheet.addEventListener('focusout', () => hold(false));
   run();
 })();
+
+// Timeline slider: arrows step one milestone; the milestone at the start edge is the one in focus
+document.querySelectorAll('.tlx').forEach(tl => {
+  const track = tl.querySelector('.tlx-track'), items = [...track.children];
+  const prev = tl.querySelector('.prev'), next = tl.querySelector('.next');
+  const rtl = getComputedStyle(track).direction === 'rtl';
+  const update = () => {
+    const best = Math.min(items.length - 1, Math.round(Math.abs(track.scrollLeft) / items[0].offsetWidth));
+    items.forEach((it, i) => it.classList.toggle('on', i === best));
+    prev.disabled = best === 0; next.disabled = best === items.length - 1;
+  };
+  const go = dir => { const w = items[0].getBoundingClientRect().width; track.scrollBy({ left: (rtl ? -1 : 1) * dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', update); update();
+});
