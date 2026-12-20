@@ -180,19 +180,22 @@
       </figure>
     </div>
 
-    <div class="tline">
-      <h3>أبرز المحطات في مسيرتنا</h3>
-      <div class="track">
-        <div class="ruler" aria-hidden="true"></div>
-        <ol>
-        <li class="up" style="--at:0%; --n:0"><b>1993</b><p>التأسيس بتمويل عائلي مستقل</p></li>
-        <li class="dn" style="--at:15.15%; --n:1"><b>1998</b><p>التسجيل الرسمي في فلسطين</p></li>
-        <li class="up" style="--at:45.45%; --n:2"><b>2008</b><p>قاعات الموزاييك في لندن</p></li>
-        <li class="dn" style="--at:54.55%; --n:3"><b>2011</b><p>الثقافة والتربية في الشتات</p></li>
-        <li class="up" style="--at:75.76%; --n:4"><b>2018</b><p>مبنى المؤسسة في رام الله</p></li>
-        <li class="dn now" style="--at:100%; --n:5"><b>اليوم</b><p>حضور في فلسطين والشتات</p></li>
-        </ol>
+    <div class="tline tlx">
+      <div class="tlx-head">
+        <h3>أبرز المحطات في مسيرتنا</h3>
+        <div class="tlx-nav">
+          <button class="prev" type="button" aria-label="المحطة السابقة" disabled><svg viewBox="0 0 62 16"><path d="M0 8h60M53 1l7 7-7 7"/></svg></button>
+          <button class="next" type="button" aria-label="المحطة التالية"><svg viewBox="0 0 62 16"><path d="M62 8H2M9 1L2 8l7 7"/></svg></button>
+        </div>
       </div>
+      <ol class="tlx-track">
+        <li class="tlx-item on"><div class="tlx-yc"><span class="tlx-yr">1993</span></div><figure><img src="img/team-group.webp" alt="" loading="lazy"></figure><h4>التأسيس</h4><p>تأسست المؤسسة على يد عبد المحسن القطّان، بدعم من زوجته ليلى المقدادي القطّان، مؤسسةً عائلية مستقلة مموّلة ذاتياً.</p></li>
+        <li class="tlx-item"><div class="tlx-yc"><span class="tlx-yr">1998</span></div><figure><img src="img/classroom-making.webp" alt="" loading="lazy"></figure><h4>التسجيل الرسمي في فلسطين</h4></li>
+        <li class="tlx-item"><div class="tlx-yc"><span class="tlx-yr">2008</span></div><figure><img src="img/gallery-viewer.webp" alt="" loading="lazy"></figure><h4>قاعات الموزاييك في لندن</h4></li>
+        <li class="tlx-item"><div class="tlx-yc"><span class="tlx-yr">2011</span></div><figure><img src="img/children-drawings.webp" alt="" loading="lazy"></figure><h4>الثقافة والتربية في الشتات</h4></li>
+        <li class="tlx-item"><div class="tlx-yc"><span class="tlx-yr">2018</span></div><figure><img src="img/building-ramallah.webp" alt="مبنى المؤسسة في رام الله" loading="lazy"></figure><h4>مبنى المؤسسة في رام الله</h4></li>
+        <li class="tlx-item"><div class="tlx-yc"><span class="tlx-yr">اليوم</span></div><figure><img src="img/opening-crowd.webp" alt="" loading="lazy"></figure><h4>حضور في فلسطين والشتات</h4></li>
+      </ol>
     </div>
 
     <div class="impact ledger">
@@ -244,23 +247,20 @@
 
 <!-- 3 · Library -->
 <section class="sec lib" id="lib" aria-labelledby="lib-h">
-  <div class="sheet">
-    <div class="txt">
-      <h2 id="lib-h">مكتبة ليلى المقدادي القطّان</h2>
-      <p class="lib-line">البحث في الفهرس وحجز مكان للقراءة، من هنا مباشرة.</p>
-      <form class="libq" role="search" action="https://libsys.qattanfoundation.org" target="_blank">
-        <label class="field">
-          <svg class="i"><use href="#i-search"/></svg>
-          <span class="sr">البحث في الفهرس</span>
-          <input id="libq" name="q" type="search" placeholder="عنوان كتاب، مؤلف أو موضوع">
-        </label>
-        <button class="btn btn-navy" type="submit">بحث</button>
-      </form>
-      <p class="topics"><span>مواضيع:</span><a href="#">أدب فلسطيني</a><a href="#">كتب أطفال</a><a href="#">تاريخ شفوي</a><a href="#">فنون بصرية</a></p>
-      <a class="more" href="#">حجز مقعد للقراءة<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+    <div class="lx-st">
+      <img src="img/library-entrance.webp" alt="مدخل مكتبة القطان بواجهتها المثقبة واسمها بالعربية والإنجليزية" loading="lazy" width="1600" height="1067">
+      <div class="lx-sheet">
+        <h2 id="lib-h">مكتبة ليلى المقدادي القطّان</h2>
+        <p class="lx-line">البحث في الفهرس وحجز مكان للقراءة، من هنا مباشرة.</p>
+        <form class="lx-q" role="search" action="https://libsys.qattanfoundation.org" target="_blank">
+          <label class="lx-f"><svg class="i"><use href="#i-search"/></svg><span class="sr">البحث في الفهرس</span><input id="libq" name="q" type="search" placeholder="عنوان كتاب، مؤلف أو موضوع"></label>
+          <button class="btn btn-navy" type="submit">بحث</button>
+        </form>
+        <p class="lx-topics"><a href="#">أدب فلسطيني</a><a href="#">كتب أطفال</a><a href="#">تاريخ شفوي</a><a href="#">فنون بصرية</a></p>
+        <a class="more" href="#">حجز مقعد للقراءة<span class="c"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <p class="lx-fact"><b>111K+</b><span>عنوان بين رام الله وغزة</span><small>مدخل المكتبة، مبنى المؤسسة في رام الله</small></p>
     </div>
-    <figure><img src="img/library-entrance.webp" alt="مدخل مكتبة القطان بواجهتها المثقبة واسمها بالعربية والإنجليزية" loading="lazy" width="1600" height="1067"><figcaption class="stat"><b>111K+</b><span>عنوان بين رام الله وغزة</span></figcaption></figure>
-  </div>
 </section>
 
 <!-- 4 · Events + news -->
@@ -332,29 +332,38 @@
 
 <!-- Newsletter -->
 <section class="sec letter" aria-labelledby="nl-h">
-  <div class="card">
-    <span class="ic"><svg class="i"><use href="#i-mail"/></svg></span>
-    <div><h2 id="nl-h">النشرة الشهرية</h2><p>أخبار وفرص ومواعيد، مرة في الشهر.</p></div>
-    <form data-newsletter action="#">
-      <label class="sr" for="nl">البريد الإلكتروني</label>
-      <input id="nl" type="email" required placeholder="البريد الإلكتروني" autocomplete="email">
-      <button class="btn btn-navy" type="submit">اشتراك</button>
-    </form>
+  <div class="card nx">
+    <div class="env">
+      <div class="env-in">
+        <span class="stamp" aria-hidden="true"><img src="img/mark-red.svg" alt=""></span>
+        <h2 id="nl-h">النشرة الشهرية</h2>
+        <p class="lede">أخبار وفرص ومواعيد، مرة في الشهر.</p>
+        <form data-newsletter action="#">
+          <label class="sr" for="nl">البريد الإلكتروني</label>
+          <input id="nl" type="email" required placeholder="البريد الإلكتروني" autocomplete="email">
+          <button class="btn" type="submit">اشتراك</button>
+        </form>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Directory -->
-<section class="sec dir" id="dir" aria-labelledby="dir-h">
-  <h2 id="dir-h">كل أقسام المؤسسة، بلا قوائم متداخلة</h2>
-  <div class="dgrid">
-    <a class="dcard" href="#about" style="--n:0"><span><b>عن القطان</b><small>منذ 1993</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <a class="dcard" href="#prog" style="--n:1"><span><b>برامجنا</b><small>3 منح مفتوحة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <a class="dcard" href="#lib" style="--n:2"><span><b>المكتبة</b><small>+111K عنوان</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <a class="dcard" href="#ev" style="--n:3"><span><b>الفعاليات والأخبار</b><small>3 مواعيد قادمة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <a class="dcard" href="#fac" style="--n:4"><span><b>مرافق القطان</b><small>رام الله · غزة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <a class="dcard" href="#arc" style="--n:5"><span><b>الأرشيف</b><small>14 عاماً</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
-    <div class="dcard faq"><span><b>سؤال عن خدماتنا أو برامجنا؟</b><a href="#">أسئلة وأجوبة شائعة<svg class="i"><use href="#i-arrow"/></svg></a></span></div>
-  </div>
+<section class="sec dir" id="dir" aria-label="أقسام المؤسسة">
+    <div class="dx-flyer">
+      <div class="dx-body">
+        <p>سؤال عن خدماتنا أو برامجنا؟</p>
+        <a href="#">أسئلة وأجوبة شائعة<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <nav class="dx-tabs" aria-label="أقسام المؤسسة">
+        <a class="dx-tab" href="#about"><span><b>عن القطان</b><small>منذ 1993</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="dx-tab" href="#prog"><span><b>برامجنا</b><small>3 منح مفتوحة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="dx-tab" href="#lib"><span><b>المكتبة</b><small>+111K عنوان</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="dx-tab" href="#ev"><span><b>الفعاليات والأخبار</b><small>3 مواعيد قادمة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="dx-tab" href="#fac"><span><b>مرافق القطان</b><small>رام الله · غزة</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="dx-tab" href="#arc"><span><b>الأرشيف</b><small>14 عاماً</small></span><svg class="i"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
 </section>
 
 <!-- Partners -->
