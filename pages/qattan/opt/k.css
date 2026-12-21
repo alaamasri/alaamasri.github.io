@@ -53,11 +53,11 @@ ul, ol { padding: 0; list-style: none; }
 /* Settings option: a solid header above the hero instead of over it */
 .hdr-solid .k-top:not(.scrolled):not(.open) { background: rgba(255, 255, 255, .97); }
 .hdr-solid .k-hero { margin-top: 0; min-height: max(600px, calc(100vh - 84px)); }
-:root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open)::before { opacity: 1; }
-:root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open) .k-logo img { display: none; }
-:root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open) .k-logo .on-photo { display: block; }
-:root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open) .k-nav a, :root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open) .k-ico { color: #fff; }
-:root:not(.hdr-dark):not(.hdr-solid) .k-top:not(.scrolled):not(.open) .k-ico:hover { background: rgba(255, 255, 255, .16); }
+:root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open)::before { opacity: 1; }
+:root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open) .k-logo img { display: none; }
+:root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open) .k-logo .on-photo { display: block; }
+:root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open) .k-nav a, :root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open) .k-ico { color: #fff; }
+:root:not(.hdr-dark):not(.hdr-solid):not(.hero-window) .k-top:not(.scrolled):not(.open) .k-ico:hover { background: rgba(255, 255, 255, .16); }
 .k-logo img { height: 50px; width: auto; }
 .k-nav ul { display: flex; gap: 26px; }
 .k-nav a, .btn { white-space: nowrap; }
@@ -100,6 +100,47 @@ ul, ol { padding: 0; list-style: none; }
 .k-rail a:hover { color: var(--red-ink); }
 .k-rail .i { width: 20px; height: 20px; }
 
+/* Banner options (settings panel: Banner). The default stays the photo under the perforated tatreez veil.
+   One extra element, .kh-art, becomes the stitched window, the arched doorway or the embroidered sash */
+:root { --banner: veil; --hf-bg: #d63a25; --hf-ink: #ff5440; --hf-ink-a: .5; --hf-text: #ffffff; --hs-tint: .16; --hs-a: .4; --hs-w: 132px; --hs-x: 140px; --hs-scale: 1; }
+.kh-art { display: none; }
+.hero-window .k-hero, .hero-field .k-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: 56px; padding: 84px var(--px) 0; text-align: start; }
+.hero-window .k-hero > img, .hero-field .k-hero > img, .hero-window .k-hero::before, .hero-window .k-hero::after, .hero-field .k-hero::after, .hero-sash .k-hero::before { display: none; }
+.hero-window .k-hero .in, .hero-field .k-hero .in { max-width: 680px; }
+.hero-window .k-hero h1, .hero-field .k-hero h1, .hero-sash .k-hero h1 { font-size: clamp(42px, 5.8vw, 86px); line-height: 1.08; }
+.hero-window .k-hero .lede, .hero-field .k-hero .lede, .hero-sash .k-hero .lede { max-width: 34ch; font-size: 20px; }
+.hero-window .k-hero .acts, .hero-field .k-hero .acts, .hero-sash .k-hero .acts { justify-content: flex-start; }
+/* Embroidered window: the building seen through one giant stitched flower */
+.hero-window .k-hero { background: var(--paper-2); }
+.hero-window .k-hero h1 { font-size: clamp(40px, 5.2vw, 76px); }
+.hero-window .kh-art { display: block; width: min(600px, 40vw); aspect-ratio: 1; background: url("../img/building-ramallah.webp") 38% 40% / cover; -webkit-mask: url("../img/tatreez-flower.svg") center / 100% 100% no-repeat; mask: url("../img/tatreez-flower.svg") center / 100% 100% no-repeat; animation: hero-in 2.4s var(--ease) both; }
+/* Arched doorway: a coloured field woven tone-on-tone with tatreez, the photo in an arch (colours: settings panel) */
+.hero-field .k-hero { background: var(--hf-bg); color: var(--hf-text); }
+.hero-field:not(.hdr-solid) .k-top:not(.scrolled):not(.open) .btn-red { background: var(--hf-text); color: var(--hf-bg); }
+@media (min-width: 901px) { .hero-window .k-hero, .hero-field .k-hero { padding-inline-end: calc(var(--px) + 64px); } }
+.hero-field .k-hero::before { background: var(--hf-ink); opacity: var(--hf-ink-a); -webkit-mask: url("../img/tatreez-tile.svg") 0 0 / 210px 210px repeat, linear-gradient(to left, transparent 25%, #000 75%); -webkit-mask-composite: source-in; mask: url("../img/tatreez-tile.svg") 0 0 / 210px 210px repeat, linear-gradient(to left, transparent 25%, #000 75%); mask-composite: intersect; }
+.hero-field .k-hero h1 em { color: var(--navy); }
+.hero-field .k-hero .lede, .hero-field .k-next, .hero-field .k-next b, .hero-field .k-next .i, .hero-field .k-rail a { color: var(--hf-text); }
+.hero-field .k-rail::before, .hero-field .k-rail::after { background: currentColor; opacity: .35; color: var(--hf-text); }
+.hero-field .k-hero .btn-red { background: var(--hf-text); color: var(--hf-bg); }
+.hero-field .k-hero .btn-red:hover { background: var(--navy); color: #fff; }
+.hero-field .k-hero .btn-line { border-color: var(--hf-text); color: var(--hf-text); }
+.hero-field .k-hero .btn-line:hover { background: var(--hf-text); color: var(--hf-bg); }
+.hero-field .kh-art { position: relative; z-index: 2; display: block; align-self: end; width: min(520px, 36vw); height: min(720px, 78vh); border-radius: 260px 260px 0 0; background: url("../img/building-ramallah.webp") 36% 50% / cover; box-shadow: 0 30px 60px -30px rgba(16, 22, 42, .6); animation: rise 1.2s .1s var(--ease) both; }
+.hero-field .kh-art::after { content: ""; position: absolute; inset: 14px 14px 0; border: 2px dashed rgba(255, 255, 255, .75); border-bottom: 0; border-radius: 246px 246px 0 0; }
+/* Embroidered sash: a navy-toned photo with a faded stitched band running the full height */
+.hero-sash .k-hero { background: var(--navy); justify-items: start; text-align: start; padding-bottom: 96px; }
+.hero-sash .k-hero > img { filter: grayscale(1) contrast(1.1); opacity: .6; }
+.hero-sash .k-hero::after { background: linear-gradient(to top, rgba(16, 22, 42, .95) 8%, rgba(16, 22, 42, .3) 55%, rgba(16, 22, 42, .5)); }
+.hero-sash .k-hero .in { max-width: 900px; }
+.hero-sash .k-hero h1 { color: #fff; } .hero-sash .k-hero h1 em { color: var(--red); }
+.hero-sash .k-hero .lede, .hero-sash .k-next { color: rgba(255, 255, 255, .85); }
+.hero-sash .k-next b, .hero-sash .k-rail a { color: #fff; }
+.hero-sash .k-rail::before, .hero-sash .k-rail::after { background: rgba(255, 255, 255, .3); }
+.hero-sash .k-hero .btn-line { border-color: rgba(255, 255, 255, .8); color: #fff; }
+.hero-sash .k-hero .btn-line:hover { background: #fff; color: var(--navy); }
+.hero-sash .kh-art { position: absolute; z-index: 1; display: block; inset-block: 0; inset-inline-end: var(--hs-x); width: var(--hs-w); background: rgba(255, 84, 64, var(--hs-tint)); }
+.hero-sash .kh-art::after { content: ""; position: absolute; inset: 0; background: url("../img/tatreez-sash.svg") 50% 0 / calc(100% * var(--hs-scale)) auto repeat-y; opacity: var(--hs-a); }
 .k-next { display: inline-block; max-width: 100%; margin-top: 26px; font-size: 15px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
 .k-next .i { vertical-align: -3px; margin-inline-end: 8px; }
 .k-next b { color: var(--navy); font-weight: 600; }
@@ -420,6 +461,11 @@ ul, ol { padding: 0; list-style: none; }
   .k-hero { min-height: 644px; padding-bottom: 48px; }
   .hdr-solid .k-hero { min-height: 560px; }
   .k-rail { display: none; }
+  .hero-window .k-hero, .hero-field .k-hero { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 120px; }
+  .hero-window .kh-art { width: min(340px, 82vw); justify-self: center; margin-top: 36px; }
+  .hero-field .kh-art { width: 100%; height: 300px; margin-top: 36px; border-radius: 150px 150px 0 0; }
+  .hero-field .kh-art::after { border-radius: 136px 136px 0 0; }
+  .hero-sash .kh-art { inset-inline-end: calc(var(--hs-x) * .1); width: calc(var(--hs-w) * .42); }
   .k-hero { --pat-w: 415px; --pat-pool: radial-gradient(70% 34% at 50% 58%, rgba(255, 255, 255, var(--pat-pool-a)), rgba(255, 255, 255, 0)); }
   .k-about .grid, .k-steps .grid, .k-lib .grid, .k-facgrid, .k-arc { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .k-collage { grid-template-rows: repeat(11, 34px); }
@@ -491,6 +537,7 @@ ul, ol { padding: 0; list-style: none; }
 .k-tune details[open] > summary::after { rotate: 225deg; translate: 0 2px; }
 .k-tune .grp .body { padding: 2px 0 12px; }
 .k-tune label.f { grid-template-columns: 1fr; }
+.k-tune [hidden] { display: none !important; }
 .k-tune select { width: 100%; height: 34px; padding-inline: 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--navy); font: 400 13px var(--text); }
 .k-tune label.t { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-weight: 500; cursor: pointer; }
 .k-tune label.t input { width: 16px; height: 16px; accent-color: var(--red-ink); }

@@ -124,6 +124,11 @@
     // Stitched section edges: on by default only where the page opts in (option-l.html); a saved on/off choice wins
     const pageEdges = root.hasAttribute('data-edges'), pre = pageEdges ? 'l' : 'k', EDGE_ON = pre + '-edge-on';
     if (localStorage.getItem(EDGE_ON) !== null) root.classList.toggle('tatreez-edges', localStorage.getItem(EDGE_ON) === '1');
+    // Banner-specific controls show only while that banner is chosen
+    function showWhen() {
+      const p = document.querySelector('.k-tune'), b = groups.find(g => g.key === 'k-banner'); if (!p || !b.val) return;
+      p.querySelectorAll('[data-when]').forEach(l => { l.hidden = l.dataset.when !== b.val('--banner'); });
+    }
     const groups = [{
       title: 'Header', key: 'k-header', el: root,
       opts: [
@@ -133,12 +138,20 @@
       ],
       paint: g => { root.classList.toggle('hdr-solid', !g.val('--hdr-clear')); root.classList.toggle('hdr-dark', !g.val('--hdr-light')); }
     }, {
-      title: 'Fonts', key: 'k-fonts', el: root,
+      title: 'Banner', key: 'k-banner', el: root,
       opts: [
-        ['--display', 'Headings', 'font'],
-        ['--text', 'Body text', 'font']
+        ['--banner', 'Style', 'choice', { veil: 'Photo with tatreez veil', window: 'Embroidered window', field: 'Arched doorway', sash: 'Embroidered sash' }],
+        ['--hf-bg', 'Background colour', 'color', , , , 'field'],
+        ['--hf-ink', 'Pattern colour', 'color', , , , 'field'],
+        ['--hf-ink-a', 'Pattern strength', 0, 1, .01, '', 'field'],
+        ['--hf-text', 'Text colour', 'color', , , , 'field'],
+        ['--hs-tint', 'Band tint', 0, 1, .01, '', 'sash'],
+        ['--hs-a', 'Stitch strength', 0, 1, .01, '', 'sash'],
+        ['--hs-w', 'Band width', 40, 480, 1, 'px', 'sash'],
+        ['--hs-x', 'Distance from left', 0, 1300, 1, 'px', 'sash'],
+        ['--hs-scale', 'Pattern size', .3, 3, .05, '', 'sash']
       ],
-      paint: g => g.opts.forEach(([v]) => loadFont(g.val(v)))
+      paint: g => { ['window', 'field', 'sash'].forEach(b => root.classList.toggle('hero-' + b, g.val('--banner') === b)); showWhen(); }
     }, {
       title: 'Hero pattern', key: 'k-hero-pattern', el: hero,
       opts: [
@@ -178,6 +191,13 @@
         if (ink === g.defaults['--edge-ink'] && a === g.defaults['--edge-ink-a']) return root.style.removeProperty('--edge-tile');
         load('img/tatreez-edge.svg').then(t => root.style.setProperty('--edge-tile', uri(t.replace(/<g [^>]*>/, `<g fill="${ink}" fill-opacity="${a}">`))));
       }
+    }, {
+      title: 'Fonts', key: 'k-fonts', el: root,
+      opts: [
+        ['--display', 'Headings', 'font'],
+        ['--text', 'Body text', 'font']
+      ],
+      paint: g => g.opts.forEach(([v]) => loadFont(g.val(v)))
     }];
     groups.forEach(g => {
       const cs = getComputedStyle(g.el);
@@ -185,13 +205,17 @@
       g.type = v => g.opts.find(o => o[0] === v)[2];
       g.defaults = Object.fromEntries(g.opts.map(([v, , type]) => {
         const raw = cs.getPropertyValue(v).trim();
+        if (type === 'choice') return [v, raw];
         if (type === 'font') { const m = raw.match(/^"?([^",]+?)"?\s*(?:,(.*))?$/); g.rest[v] = (m[2] || 'sans-serif').trim(); return [v, m[1]]; }
         return [v, type === 'color' ? raw.toLowerCase() : parseFloat(raw)];
       }));
       g.saved = JSON.parse(localStorage.getItem(g.key) || '{}');
+      // a link like option-k.html?banner=field opens on that banner
+      const qb = new URLSearchParams(location.search).get('banner');
+      if (g.key === 'k-banner' && qb) g.saved['--banner'] = qb;
       g.val = v => v in g.saved ? g.saved[v] : g.defaults[v];
       g.unit = v => g.opts.find(o => o[0] === v)[5] || '';
-      g.css = v => g.type(v) === 'font' ? `"${g.val(v)}", ${g.rest[v]}` : g.val(v) + g.unit(v);
+      g.css = v => g.type(v) === 'choice' ? g.val(v) : g.type(v) === 'font' ? `"${g.val(v)}", ${g.rest[v]}` : g.val(v) + g.unit(v);
       g.apply = v => v in g.saved ? g.el.style.setProperty(v, g.css(v)) : g.el.style.removeProperty(v);
       g.opts.forEach(([v]) => g.apply(v));
       g.paint(g);
@@ -201,10 +225,13 @@
     btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
     const panel = document.createElement('div');
     panel.className = 'k-tune'; panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Design settings');
-    const control = (i, [v, label, min, max, step]) => min === 'check'
+    const control = (i, o) => { const html = field(i, o); return o[6] ? html.replace('<label', `<label data-when="${o[6]}"`) : html; };
+    const field = (i, [v, label, min, max, step]) => min === 'check'
       ? `<label class="k"><input type="checkbox" data-g="${i}" data-v="${v}"> ${label}</label>`
       : min === 'color'
       ? `<label class="c">${label}<output data-o="${v}"></output><input type="color" data-g="${i}" data-v="${v}"></label>`
+      : min === 'choice'
+      ? `<label class="f">${label}<select data-g="${i}" data-v="${v}">${Object.entries(max).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>`
       : min === 'font'
       ? `<label class="f">${label}<select data-g="${i}" data-v="${v}">${Object.keys(FONTS).map(f => `<option>${f}</option>`).join('')}</select></label>`
       : `<label>${label}<output data-o="${v}"></output><input type="range" data-g="${i}" data-v="${v}" min="${min}" max="${max}" step="${step}"></label>`;
@@ -227,7 +254,7 @@
       if (input.type === 'checkbox') input.checked = !!g.val(v); else input.value = g.val(v);
       if (out) out.textContent = g.val(v) + g.unit(v);
     }));
-    sync();
+    sync(); showWhen();
     panel.addEventListener('input', e => {
       const v = e.target.dataset.v; if (!v) return;
       const t = e.target.type, g = groups[+e.target.dataset.g];
