@@ -83,6 +83,7 @@
 .sec.about::before { display: block; background: var(--navy); opacity: .11; --at: 0 100%; }
 .sec.prog, .sec.ev, .sec.arc, .sec.dir { background: var(--paper-2); }
 .story .txt { order: 2; }
+@media (min-width: 901px) { .story .txt { padding-inline-start: 20px; } } /* right in Arabic, left in English */
 .story figure { margin-inline-end: 0; margin-inline-start: calc(-1 * var(--px)); }
 .story .quote { inset-inline-start: auto; inset-inline-end: -64px; z-index: 2; background: var(--red); color: #fff; border-top: 0; }
 .story .quote em { color: #fff; }
@@ -227,7 +228,7 @@
 /* Timeline: a horizontal run of milestones, each a wide photograph with its year set upright beside a fine rule */
 .tline.tlx { margin-top: 180px; }
 .tlx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
-.tline.tlx h3 { margin: 0; font: 500 clamp(30px, 3vw, 42px)/1.15 var(--display); color: var(--navy); }
+.tline.tlx h3 { margin: 0; font: 400 clamp(30px, 3vw, 42px)/1.15 var(--poster); color: var(--navy); }
 .tlx-nav { display: flex; gap: 28px; }
 .tlx-nav button, .tlx-nav button:hover { display: grid; place-items: center; padding: 10px 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--navy); cursor: pointer; transition: opacity .3s var(--ease), translate .3s var(--ease); }
 .tlx-nav button:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 4px; }
@@ -244,11 +245,11 @@
 .tlx-yc::after { content: ""; position: absolute; top: -6px; inset-inline-start: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(64, 84, 100, .4); }
 .tlx-item.on .tlx-yc::before { background: var(--red-ink); }
 .tlx-item.on .tlx-yc::after { top: -10px; inset-inline-start: -10px; width: 21px; height: 21px; border-radius: 0; box-shadow: none; background: var(--red-ink); -webkit-mask: url("../img/tatreez-full.svg") center / contain no-repeat; mask: url("../img/tatreez-full.svg") center / contain no-repeat; }
-.tlx-yr { writing-mode: vertical-rl; rotate: 180deg; font: 400 60px/.9 var(--display); color: rgba(64, 84, 100, .75); font-variant-numeric: lining-nums; transition: color .6s var(--ease); }
+.tlx-yr { writing-mode: vertical-rl; rotate: 180deg; font: 400 60px/.9 var(--poster); color: rgba(64, 84, 100, .75); font-variant-numeric: lining-nums; transition: color .6s var(--ease); }
 .tlx-item.on .tlx-yr { color: var(--red-ink); }
 .tlx-item figure { grid-area: 1 / 2; margin: 30px 0 0; }
 .tlx-item img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.tlx-item h4 { grid-area: 2 / 2; margin: 22px 0 0; font: 600 21px/1.4 var(--display); color: var(--navy); }
+.tlx-item h4 { grid-area: 2 / 2; margin: 22px 0 0; font: 400 21px/1.4 var(--poster); color: var(--navy); }
 .tlx-item p { grid-area: 3 / 2; margin: 12px 0 0; max-width: 46ch; font: 400 15px/1.7 var(--text); color: var(--ink-2); }
 @media (max-width: 900px) {
   .tlx-head { margin-bottom: 36px; }
@@ -288,3 +289,7 @@
 .arcard .ic .i { width: 26px; height: 26px; }
 .arc .head .more { flex: none; white-space: nowrap; }
 .arc .head .more:not(:hover) .c { background: #fff; }
+/* Our Story, Gaza and the footer carry the same title face as every other section */
+.sec.about #about-h, .impact .lead h3, .masahaat h3, .foot h2 { font-family: var(--poster); font-weight: 400; }
+.impact .lead h3 { font-size: 38px; }
+@media (min-width: 901px) and (max-width: 1180px) { .impact .lead { flex-direction: column; align-items: flex-start; gap: 14px; } .impact .lead h3 { white-space: nowrap; } }

@@ -147,6 +147,7 @@
   .tline.tlx h3 { font-size: 32px; }
   .impact .lead { flex-direction: column; align-items: flex-start; gap: 14px; }
   .impact .lead h3 { font-size: 32px; }
+  [lang="ar"] .impact .lead h3 { font-size: 36px; }
   .impact { margin-top: 72px; }
   .im-photo { position: relative; inset: auto; height: 66vw; z-index: 1; }
   .im-photo::after { display: none; }
