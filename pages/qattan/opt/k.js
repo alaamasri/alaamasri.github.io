@@ -146,15 +146,20 @@
       l.href = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}:${FONTS[name]}&display=swap`;
       document.head.append(l);
     };
+    // The official Option K (no ?banner= in the address) is fixed on the embroidered sash and offers only its settings;
+    // option-l.html and the ?banner=… links keep the full panel
+    const asked = new URLSearchParams(location.search).get('banner');
+    const qb = ['veil', 'window', 'field', 'sash'].includes(asked) ? asked : null;
+    const official = root.classList.contains('k-main') && !qb;
     // Stitched section edges: on by default only where the page opts in (option-l.html); a saved on/off choice wins
     const pageEdges = root.hasAttribute('data-edges'), pre = pageEdges ? 'l' : 'k', EDGE_ON = pre + '-edge-on';
-    if (localStorage.getItem(EDGE_ON) !== null) root.classList.toggle('tatreez-edges', localStorage.getItem(EDGE_ON) === '1');
+    if (!official && localStorage.getItem(EDGE_ON) !== null) root.classList.toggle('tatreez-edges', localStorage.getItem(EDGE_ON) === '1');
     // Banner-specific controls show only while that banner is chosen
     function showWhen() {
-      const p = document.querySelector('.k-tune'), b = groups.find(g => g.key === 'k-banner'); if (!p || !b.val) return;
+      const p = document.querySelector('.k-tune'), b = groups.find(g => g.key === 'k-banner'); if (!p || !b || !b.val) return;
       p.querySelectorAll('[data-when]').forEach(l => { l.hidden = l.dataset.when !== b.val('--banner'); });
     }
-    const groups = [{
+    let groups = [{
       title: 'Header', key: 'k-header', el: root,
       opts: [
         ['--hdr-clear', 'Transparent over the hero', 'check'],
@@ -224,6 +229,15 @@
       ],
       paint: g => g.opts.forEach(([v]) => loadFont(g.val(v)))
     }];
+    if (official) {
+      const b = groups.find(g => g.key === 'k-banner');
+      groups = [{ title: 'Banner', key: 'k-sash', el: root, opts: b.opts.filter(o => o[6] === 'sash').map(o => o.slice(0, 6)), paint() {} }];
+      // Band values already tuned in the shared panel carry over once
+      if (localStorage.getItem('k-sash') === null) {
+        const old = JSON.parse(localStorage.getItem('k-banner') || '{}');
+        localStorage.setItem('k-sash', JSON.stringify(Object.fromEntries(Object.entries(old).filter(([v]) => v.startsWith('--hs-')))));
+      }
+    }
     groups.forEach(g => {
       const cs = getComputedStyle(g.el);
       g.rest = {};
@@ -236,7 +250,6 @@
       }));
       g.saved = JSON.parse(localStorage.getItem(g.key) || '{}');
       // a link like option-k.html?banner=field opens on that banner
-      const qb = new URLSearchParams(location.search).get('banner');
       if (g.key === 'k-banner' && qb) g.saved['--banner'] = qb;
       g.val = v => v in g.saved ? g.saved[v] : g.defaults[v];
       g.unit = v => g.opts.find(o => o[0] === v)[5] || '';
@@ -261,19 +274,19 @@
       ? `<label class="f">${label}<select data-g="${i}" data-v="${v}">${Object.keys(FONTS).map(f => `<option>${f}</option>`).join('')}</select></label>`
       : `<label>${label}<output data-o="${v}"></output><input type="range" data-g="${i}" data-v="${v}" min="${min}" max="${max}" step="${step}"></label>`;
     const opened = JSON.parse(localStorage.getItem('k-tune-open') || '[]');
-    panel.innerHTML = groups.map((g, i) => `<details class="grp" data-grp="${i}"${opened.includes(i) ? ' open' : ''}><summary>${g.title}</summary><div class="body">` +
+    panel.innerHTML = groups.map((g, i) => `<details class="grp" data-grp="${i}"${official || opened.includes(i) ? ' open' : ''}><summary>${g.title}</summary><div class="body">` +
       (g.toggle ? '<label class="t"><input type="checkbox" data-toggle> Show tatreez edges</label>' : '') +
       (g.presets ? '<div class="presets">' + Object.keys(g.presets).map(p => `<button type="button" data-g="${i}" data-preset="${p}">${p}</button>`).join('') + '</div>' : '') +
       g.opts.map(o => control(i, o)).join('') + '</div></details>').join('') +
       '<div class="row"><button type="button" class="reset">Reset</button><button type="button" class="copy">Copy values</button></div>';
     document.body.append(btn, panel);
-    panel.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (!official) panel.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
       localStorage.setItem('k-tune-open', JSON.stringify([...panel.querySelectorAll('details[open]')].map(x => +x.dataset.grp)));
     }));
     const toggle = panel.querySelector('[data-toggle]');
-    const syncToggle = () => { toggle.checked = root.classList.contains('tatreez-edges'); toggle.closest('.grp').classList.toggle('off', !toggle.checked); };
+    const syncToggle = () => { if (!toggle) return; toggle.checked = root.classList.contains('tatreez-edges'); toggle.closest('.grp').classList.toggle('off', !toggle.checked); };
     syncToggle();
-    toggle.addEventListener('change', () => { root.classList.toggle('tatreez-edges', toggle.checked); localStorage.setItem(EDGE_ON, toggle.checked ? '1' : '0'); syncToggle(); });
+    if (toggle) toggle.addEventListener('change', () => { root.classList.toggle('tatreez-edges', toggle.checked); localStorage.setItem(EDGE_ON, toggle.checked ? '1' : '0'); syncToggle(); });
     const sync = () => groups.forEach(g => g.opts.forEach(([v]) => {
       const input = panel.querySelector(`[data-v="${v}"]`), out = panel.querySelector(`[data-o="${v}"]`);
       if (input.type === 'checkbox') input.checked = !!g.val(v); else input.value = g.val(v);
@@ -294,8 +307,9 @@
       localStorage.setItem(g.key, JSON.stringify(g.saved)); sync();
     });
     panel.querySelector('.reset').addEventListener('click', () => {
-      groups.forEach(g => { g.saved = {}; localStorage.removeItem(g.key); g.opts.forEach(([v]) => g.apply(v)); g.paint(g); });
-      localStorage.removeItem(EDGE_ON); root.classList.toggle('tatreez-edges', pageEdges); syncToggle(); sync();
+      groups.forEach(g => { g.saved = {}; if (official) localStorage.setItem(g.key, '{}'); else localStorage.removeItem(g.key); g.opts.forEach(([v]) => g.apply(v)); g.paint(g); });
+      if (!official) { localStorage.removeItem(EDGE_ON); root.classList.toggle('tatreez-edges', pageEdges); syncToggle(); }
+      sync();
     });
     panel.querySelector('.copy').addEventListener('click', e => {
       const text = groups.map(g => g.opts.map(([v]) => `${v}: ${g.css(v)};`).join(' ')).join('\n');
