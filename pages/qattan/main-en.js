@@ -36,7 +36,7 @@
     ['Event', 'var(--saffron)', 'Opening: Bouchra Khalili exhibition', '18 February · London', '#ev'],
     ['Event', 'var(--saffron)', 'The Annual Edward Said Lecture', '5 March · Ramallah', '#ev'],
     ['Event', 'var(--saffron)', 'Drama in Education workshop', '21 March · Ramallah', '#ev'],
-    ['Library', 'var(--indigo)', 'Leila Al-Muqaddadi Al-Qattan Library catalogue', 'Books, Palestinian literature, oral history', '#lib'],
+    ['Library', 'var(--indigo)', 'Leila Miqdadi Al-Qattan Library catalogue', 'Books, Palestinian literature, oral history', '#lib'],
     ['Library', 'var(--indigo)', 'Book a reading seat', 'Ramallah · Gaza', '#lib'],
     ['Facilities', 'var(--glass)', 'Book a hall or space', 'Ramallah · Gaza', '#fac'],
     ['Facilities', 'var(--glass)', 'Guest House', 'Book a stay', '#fac'],

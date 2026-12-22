@@ -1,0 +1,54 @@
+/* Option K, English: left-to-right mirror of the few direction-bound details */
+.btn:hover .i, .link:hover .i, .k-fac .acts a:hover .go { translate: 4px 0; }
+.k-card:hover h3 .i { translate: 5px 0; }
+.k-wm { translate: -50% -50%; }
+.k-libfig figcaption b, .ki-total b { text-align: left; }
+.k-arrows .prev svg { transform: scaleX(-1); }
+.k-arrows .next svg { transform: none; }
+
+/* Pattern fades run the other way */
+.k-lib::before { -webkit-mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to right, transparent 25%, #000 80%); mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to right, transparent 25%, #000 80%); }
+.hero-field .k-hero::before { -webkit-mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to right, transparent 25%, #000 75%); mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to right, transparent 25%, #000 75%); }
+
+/* Postcard: stamp and postmark on the far side of the text */
+.k-nl .msg { padding-left: 0; padding-right: 190px; }
+.k-nl .stamp { left: auto; right: 26px; }
+.k-nl .pmark { left: auto; right: 94px; }
+.k-main .k-foot::before { left: auto; right: -110px; }
+@media (max-width: 640px) {
+  .k-nl .msg { padding-right: 164px; }
+  .k-nl .stamp { right: 14px; }
+  .k-nl .pmark { right: 62px; }
+}
+
+/* English labels run longer: tighter menu, smaller quote and postmark */
+@media (min-width: 1321px) { .k-main .k-top { gap: 28px; } .k-nav a { font-size: 13.5px; } .k-nav > ul:has(.has) { gap: 14px; } }
+@media (min-width: 1321px) and (max-width: 1430px) { .k-main .k-top { gap: 18px; } .k-nav > ul:has(.has) { gap: 10px; } .k-nav a { font-size: 13px; } }
+.k-stack em { font-style: normal; color: var(--red-ink); }
+#about-h span:nth-child(2) { color: inherit; }
+.k-nl h2 { font-size: clamp(32px, 3vw, 43px); }
+.k-nl .pmark { font-size: 11px; }
+@media (max-width: 640px) {
+  .k-badge span { font-size: 11px; }
+  .k-thumbs b { font-size: 14px; line-height: 1.3; }
+  .k-thumbs span { font-size: 12px; }
+  .k-thumbs li:not(:first-child) img { aspect-ratio: 1; }
+  .k-nl .pmark { font-size: 9.5px; }
+}
+.k-search label { min-width: 0; }
+@media (min-width: 901px) { .k-libfig { margin: 0 48px 0 0; } }
+/* About, desktop: the quote gets its own room in the circle, the two notes line up with the photographs */
+@media (min-width: 901px) {
+  .k-collage { grid-template-rows: repeat(12, 52px); }
+  .k-collage .ph-a { grid-area: 1 / 7 / 8 / 13; }
+  .k-collage .ph-b { grid-area: 6 / 2 / 11 / 8; }
+  .k-collage .n1 { grid-area: 1 / 2 / 6 / 7; align-self: center; padding: 14px 18px 0 0; }
+  .k-collage .n2 { grid-area: 8 / 8 / 13 / 13; padding-top: 30px; }
+  .k-collage .n3 { grid-area: 11 / 2 / 13 / 8; padding-top: 30px; }
+  .k-note blockquote { font-size: clamp(12px, 1vw, 19px); font-weight: 400; line-height: 1.5; text-wrap: balance; padding-top: 41px; }
+  .k-note cite { margin-top: 12px; line-height: 1.5; }
+  .k-note cite b { display: block; font-weight: 600; color: var(--navy); }
+  .k-note h3 { font-size: clamp(17px, 1.45vw, 21px); }
+  .k-about .txt > p { text-wrap: pretty; }
+  .k-note p { font-size: 15px; text-wrap: pretty; }
+}

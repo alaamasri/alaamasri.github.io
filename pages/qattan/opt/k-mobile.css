@@ -1,0 +1,159 @@
+/* Option K on phones, Arabic and English. Loaded last. */
+
+/* ===== Milestones: the same pinned scroll as desktop, with the line running down the side ===== */
+@media (max-width: 900px) and (min-height: 520px) {
+  .k-sec.k-steps { height: calc(100vh + 5 * 42vh); height: calc(100svh + 5 * 42svh); padding-block: 0; }
+  .kt-pin { position: sticky; top: 84px; display: block; height: calc(100vh - 84px); height: calc(100svh - 84px); min-height: 0; padding-block: 30px 22px; }
+  .kt { height: 100%; grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 26px 20px; align-items: stretch; }
+  .kt .txt { grid-column: 1 / -1; }
+  .kt .txt > p, .kt .txt .btn { display: none; }
+  .kt .k-stack { font-size: clamp(27px, 7.8vw, 42px); }
+  [lang="en"] .kt .k-stack { font-size: clamp(22px, 6.9vw, 40px); }
+  .kt .k-stack span { display: inline-block; margin-inline-end: .24em; }
+
+  .kt-rail { flex-flow: column nowrap; justify-content: space-between; gap: 0; height: 100%; padding: 0 0 22px; }
+  .kt-rail::before { display: block; top: 12px; bottom: 34px; }
+  .kt-rail::after { display: block; top: 12px; height: calc((100% - 46px) * var(--q, 0)); }
+  .kt-rail button { width: 24px; height: 24px; padding: 0; border-radius: 50%; box-shadow: none; }
+  .kt-rail button::before { display: block; }
+  .kt-rail button span { position: absolute; inset: 23px auto auto 50%; translate: -50% 0; padding: 0 5px; background: var(--paper-2); color: var(--mute); font-size: 13px; line-height: 1.4; transition: background 0s .3s; }
+  .kt-rail button[aria-selected="true"] { width: 58px; height: 58px; margin: 0; padding: 0; border-radius: 50%; box-shadow: 0 0 0 7px var(--paper-2); }
+  .kt-rail button[aria-selected="true"] span { position: static; translate: none; padding: 0; background: none; font-size: 16px; color: #fff; transition: none; }
+
+  .kt-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); padding: 0; }
+  .kt-photo { justify-self: center; width: min(100%, 42vh); width: min(100%, 42svh); }
+  .kt-photo .r2 { inset: 5%; } .kt-photo .disc { inset: 10%; }
+  .kt-photo .tag { bottom: 6%; padding: 9px 16px; font-size: 26px; }
+  .kt-story { padding-top: 22px; }
+  .kt-story h3 { font-size: clamp(23px, 6.6vw, 32px); }
+  .kt-story p { margin-top: 8px; font-size: 15px; line-height: 1.7; }
+  .kt-after { gap: 12px; padding-top: 16px; }
+  .kt-after b { font-size: 15px; font-weight: 600; color: var(--mute); }
+}
+@media (max-width: 900px) and (min-height: 520px) and (max-height: 700px) { .kt-after { display: none; } }
+
+/* ===== Phones ===== */
+@media (max-width: 640px) {
+  .k-tune-btn { right: auto; left: auto; inset-inline-end: 12px; bottom: 12px; width: 42px; height: 42px; }
+  .k-main .k-top { gap: 12px; }
+  .k-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-sec { padding-block: 64px; }
+  .k-head { margin-bottom: 28px; }
+  .k-newssec .k-h2 { white-space: nowrap; }
+  .k-newssec .k-head { gap: 16px; }
+  .k-newssec .k-arrows { gap: 14px; }
+  .k-arrows button { width: 52px; }
+  .k-arrows svg { width: 44px; }
+
+  /* Hero: a bright photograph, the slogan and one row of actions */
+  .hero-sash .k-hero { min-height: 0; height: 620px; height: clamp(520px, 82svh, 660px); padding-bottom: 68px; }
+  .hero-sash .k-hero > img { opacity: 1; filter: grayscale(1) brightness(1.12); object-position: 16% 50%; }
+  .hero-sash .k-hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-sash .k-hero .in { width: 100%; }
+  .hero-sash .k-hero .btn-red { height: 48px; padding-inline: 18px; font-size: 14px; }
+  .hero-sash .k-hero::after { background: linear-gradient(to bottom, rgba(var(--shade-rgb), .34) 0, rgba(var(--shade-rgb), 0) 24%, rgba(var(--shade-rgb), 0) 38%, rgba(var(--shade-rgb), .78) 70%, rgba(var(--shade-rgb), .94) 100%); }
+  .hero-sash .k-hero h1 { font-size: clamp(31px, 9vw, 42px); line-height: 1.18; }
+  .hero-sash[lang="en"] .k-hero h1 { font-size: clamp(25px, 7.9vw, 38px); }
+  .hero-sash[lang="en"] .k-hero .btn-red .i { display: none; }
+  .hero-sash .k-hero .lede, .hero-sash .k-next { display: none; }
+  .hero-sash .k-hero .acts { align-items: center; gap: 10px 20px; margin-top: 22px; }
+  .hero-sash .k-hero .btn-line, .hero-sash .k-hero .btn-line:hover { height: auto; padding: 6px 0; font-size: 14px; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .6); border-radius: 0; background: none; color: #fff; }
+  .hero-sash .kh-art { inset-inline-end: 0; width: calc(var(--hs-w) * .36); -webkit-mask: linear-gradient(to bottom, #000 30%, transparent 58%); mask: linear-gradient(to bottom, #000 30%, transparent 58%); }
+
+  /* Less to read: secondary lines step aside */
+  .m-cut, .ki-intro .note, .k-arc-lede, .k-lib .txt > p, .k-fac .acts small { display: none; }
+  .k-about .grid, .k-lib .grid, .k-facgrid { gap: 40px; }
+  /* About: the two photographs lead, the title sits right under them */
+  .k-sec.k-about { padding-top: 40px; }
+  .k-about .grid { gap: 26px; }
+  .k-collage { order: -1; grid-template-rows: repeat(9, 34px); }
+  .k-collage .ph-b { grid-area: 4 / 1 / 10 / 8; }
+  .k-about .txt > p { margin-top: 20px; font-size: 17px; line-height: 1.8; }
+  .k-about .txt .btn { margin-top: 26px; }
+  .k-fac .txt > p { font-size: 16px; line-height: 1.75; }
+  .k-fac .acts { margin-top: 24px; }
+  .k-fac .acts a { padding-block: 14px; }
+
+  /* Open grants: ticket-like cards, the whole card opens the grant */
+  .k-grants { margin-top: 64px; }
+  .k-grants .k-head { flex-flow: row wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 18px; }
+  .k-grants .k-head .link { font-size: 14px; }
+  .k-grant { position: relative; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 18px; min-height: 118px; margin-top: 12px; padding: 0; padding-inline-end: 40px; border: 0; background: #fff; box-shadow: 0 18px 30px -26px rgba(var(--navy-rgb), .5); }
+  .k-grant .k-badge { width: 84px; height: 100%; grid-row: 1 / span 2; }
+  .k-grant .k-badge b { font-size: 34px; }
+  .k-grant .k-badge span { font-size: 12.5px; }
+  .k-grant > div { align-self: end; padding-top: 16px; }
+  .k-grant .k-cat { margin-bottom: 2px; font-size: 13px; }
+  .k-grant h4 { font-size: 19px; line-height: 1.35; }
+  .k-grant .left { padding: 4px 0 16px; font-size: 13.5px; color: var(--mute); }
+  .k-grant .btn { position: absolute; inset: 0; z-index: 1; display: block; width: auto; height: auto; padding: 0; overflow: hidden; border: 0; background: none; box-shadow: none; color: transparent; }
+  .k-grant::after, .k-arc .kinds a::after { content: ""; position: absolute; top: 50%; inset-inline-end: 20px; width: 9px; height: 9px; border: solid var(--red-ink); border-width: 2px 0 0; border-inline-end-width: 2px; translate: 0 -50%; rotate: 45deg; }
+  [dir="rtl"] .k-grant::after, [dir="rtl"] .k-arc .kinds a::after { rotate: -45deg; }
+
+  /* Library: the entrance first, then one clean search */
+  .k-lib { padding-top: 88px; }
+  .k-lib::before { -webkit-mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to bottom, #000, transparent 46%); mask-image: url("../img/tatreez-tile.svg"), linear-gradient(to bottom, #000, transparent 46%); }
+  .k-lib .grid { gap: 62px; }
+  .k-libfig { order: -1; margin: 0; }
+  .k-libfig::before { top: -24px; inset-inline-end: calc(-1 * var(--px)); width: 58%; height: 82%; }
+  .k-libfig img { display: block; aspect-ratio: 2; }
+  .k-libfig figcaption { display: flex; align-items: center; gap: 12px; inset-inline-start: 0; bottom: -30px; padding: 13px 18px; }
+  .k-libfig figcaption b { font-size: 30px; }
+  .k-libfig figcaption span { margin: 0; font-size: 14px; }
+  .k-lib .k-stack { font-size: clamp(31px, 9.2vw, 40px); }
+  .k-lib .k-stack span { display: inline-block; margin-inline-end: .24em; }
+  .k-search { gap: 0; margin-top: 22px; }
+  .k-search label { min-width: 0; height: 56px; border-start-end-radius: 0; border-end-end-radius: 0; }
+  .k-search .btn { flex: none; height: 56px; padding-inline: 22px; border-start-start-radius: 0; border-end-start-radius: 0; }
+  .k-topics { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--px)); padding: 2px var(--px); scrollbar-width: none; }
+  .k-topics::-webkit-scrollbar { display: none; }
+  .k-topics a { flex: none; background: #fff; }
+  .k-lib .link { margin-top: 22px; }
+
+  /* Archive: the red room runs edge to edge, its two doors one above the other */
+  .k-sec.k-arc { gap: 0; padding: 0; }
+  .k-arc .side { padding: 64px var(--px) 48px; }
+  .k-arc .k-h2 { margin-bottom: 20px; }
+  .k-filter { margin-bottom: 18px; }
+  .k-arc .panel { padding: 0 var(--px) 48px; }
+  .k-feat { margin-inline: calc(-1 * var(--px)); }
+  .k-feat img { display: block; aspect-ratio: 16 / 10; }
+  .k-feat figcaption { margin-top: 0; padding: 14px var(--px); background: rgba(0, 0, 0, .14); }
+  .k-arc .kinds { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 12px; }
+  .k-arc .kinds a { position: relative; padding: 20px 0; padding-inline-end: 44px; border-radius: 0; box-shadow: none; border-bottom: 1px solid rgba(255, 255, 255, .4); }
+  .k-arc .kinds a::after { inset-inline-end: 6px; border-color: #fff; }
+  .k-arc .kinds a:hover { background: none; color: #fff; }
+  .k-arc .kinds b { font-size: 21px; }
+  .k-arc .kinds span { font-size: 14px; }
+  .k-arc .panel .btn { width: 100%; justify-content: center; margin-top: 28px; }
+}
+
+/* ===== Small phones ===== */
+@media (max-width: 389px) {
+  .k-tools { gap: 0; }
+  .k-ico { width: 42px; }
+}
+@media (max-width: 359px) {
+  .k-logo img { height: 42px; }
+  .k-newssec .k-h2 { font-size: 27px; }
+  .k-newssec .k-arrows { gap: 6px; }
+  .k-arrows button { width: 40px; }
+  .k-arrows svg { width: 34px; }
+  .k-filter { gap: 6px; }
+  .k-filter button { padding-inline: 11px; font-size: 13.5px; }
+  .kw-h { font-size: 22px; }
+  .k-libfig figcaption { padding-inline: 14px; }
+  .k-libfig figcaption b { font-size: 25px; }
+  .k-libfig figcaption span { font-size: 12.5px; }
+  .k-ico { width: 38px; }
+  .k-about .txt .btn { padding-inline: 16px; font-size: 13px; }
+  .k-card h3 { font-size: 18px; gap: 6px; }
+}
+@media (max-width: 900px) and (min-height: 520px) and (max-height: 620px) {
+  .kt-pin { padding-block: 20px 14px; }
+  .kt { row-gap: 16px; }
+  .kt-photo { width: min(100%, 30vh); }
+  .kt-story { padding-top: 12px; }
+  .kt-story h3 { font-size: 20px; }
+  .kt-story p { font-size: 14px; line-height: 1.55; }
+}

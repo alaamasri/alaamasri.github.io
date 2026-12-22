@@ -1,5 +1,8 @@
 // Option K: header state, mobile menu, milestone tabs, events stepper, archive filter, newsletter.
 (() => {
+  const fwd = document.documentElement.dir === 'ltr' ? 1 : -1; // reading direction on the x axis
+  // EN / AR links keep the chosen banner (?banner=…)
+  document.querySelectorAll('[data-lang]').forEach(l => { l.search = location.search; });
 
   const top = document.querySelector('.k-top');
   const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
@@ -11,6 +14,24 @@
     menu.setAttribute('aria-expanded', open);
   });
   top.querySelectorAll('.k-nav a').forEach(a => a.addEventListener('click', () => { top.classList.remove('open'); menu.setAttribute('aria-expanded', false); }));
+
+  // Main menu dropdowns: hover and keyboard focus open them on desktop, the arrow opens them on touch and phones
+  const tgs = [...top.querySelectorAll('.k-nav .tg')];
+  const setSub = (t, open) => { t.setAttribute('aria-expanded', open); t.parentElement.classList.toggle('on', open); };
+  tgs.forEach(t => t.addEventListener('click', () => { const open = t.getAttribute('aria-expanded') !== 'true'; tgs.forEach(o => setSub(o, o === t && open)); }));
+  document.addEventListener('click', e => { if (!e.target.closest('.k-nav .has') || e.target.closest('.k-nav a')) tgs.forEach(t => setSub(t, false)); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const t = tgs.find(t => t.parentElement.classList.contains('on')); if (t) { setSub(t, false); t.focus(); } } });
+
+  // Panels behind the four-squares and login buttons
+  top.querySelectorAll('.k-quick').forEach(quick => {
+    const btn = quick.querySelector('button'), panel = quick.querySelector('.k-qpanel');
+    const setQuick = open => { panel.hidden = !open; btn.setAttribute('aria-expanded', open); };
+    btn.addEventListener('click', () => { setQuick(panel.hidden); top.classList.remove('open'); menu.setAttribute('aria-expanded', false); });
+    menu.addEventListener('click', () => setQuick(false));
+    panel.addEventListener('click', e => { if (e.target.closest('a')) setQuick(false); });
+    document.addEventListener('click', e => { if (!quick.contains(e.target)) setQuick(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setQuick(false); btn.focus(); } });
+  });
 
   // Milestones: the dots on the line choose a year; the photo, story and the next two years follow
   const kt = document.querySelector('.kt');
@@ -44,25 +65,27 @@
       setTimeout(() => { while (disc.children.length > 1 && disc.firstElementChild !== next) disc.firstElementChild.remove(); }, 500);
       clearTimeout(textTimer); kt.classList.add('swap'); textTimer = setTimeout(text, 180);
     };
-    // Wide screens: the section is a scroll track; the timeline stays pinned and the scroll picks the year
+    // Where the section is pinned (wide screens, and phones in Option K) it is a scroll track; the timeline stays pinned and the scroll picks the year
     const sec = kt.closest('.k-steps'), rail = kt.querySelector('.kt-rail');
-    const wide = matchMedia('(min-width: 901px)');
+    const pinEl = sec.querySelector('.kt-pin');
+    const pinned = () => getComputedStyle(pinEl).position === 'sticky';
     const track = () => { const r = sec.getBoundingClientRect(); return { top: r.top + scrollY, len: sec.offsetHeight - innerHeight }; };
     const goTo = i => { const t = track(); scrollTo({ top: t.top + (i + .5) / tabs.length * t.len, behavior: 'smooth' }); };
     let cur = 0;
     const onScroll = () => {
-      if (!wide.matches) return;
+      if (!pinned()) return;
       const t = track(), prog = Math.min(1, Math.max(0, (scrollY - t.top) / t.len));
       rail.style.setProperty('--p', prog.toFixed(3));
+      rail.style.setProperty('--q', Math.min(1, Math.max(0, (prog * tabs.length - .5) / (tabs.length - 1))).toFixed(3));
       const i = Math.min(tabs.length - 1, Math.floor(prog * tabs.length));
       if (i !== cur) { cur = i; show(tabs[i]); }
     };
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
-    const pick = i => { if (wide.matches) goTo(i); else if (i !== cur) { cur = i; show(tabs[i]); } };
+    const pick = i => { if (pinned()) goTo(i); else if (i !== cur) { cur = i; show(tabs[i]); } };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => { if (t.getAttribute('aria-selected') !== 'true') pick(i); });
       t.addEventListener('keydown', e => {
-        const d = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return;
+        const d = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: -fwd, ArrowRight: fwd }[e.key]; if (!d) return;
         e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); pick(n);
       });
     });
@@ -81,8 +104,8 @@
       const x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
       prev.disabled = x < 4; next.disabled = x > max - 4;
     };
-    prev.addEventListener('click', () => row.scrollTo({ left: Math.min(0, row.scrollLeft + step()), behavior: 'smooth' }));
-    next.addEventListener('click', () => row.scrollTo({ left: row.scrollLeft - step(), behavior: 'smooth' }));
+    prev.addEventListener('click', () => row.scrollTo({ left: fwd * Math.max(0, Math.abs(row.scrollLeft) - step()), behavior: 'smooth' }));
+    next.addEventListener('click', () => row.scrollTo({ left: row.scrollLeft + fwd * step(), behavior: 'smooth' }));
     row.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   });
 
@@ -103,8 +126,10 @@
   const form = document.querySelector('[data-k-news]');
   if (form) form.addEventListener('submit', e => {
     e.preventDefault();
-    form.nextElementSibling.textContent = 'تم الاشتراك. ستصلك النشرة القادمة على هذا البريد.';
+    form.nextElementSibling.textContent = fwd > 0 ? 'Subscribed. The next newsletter will arrive at this address.' : 'تم الاشتراك. ستصلك النشرة القادمة على هذا البريد.';
     form.reset();
+    const card = form.closest('.k-nl');
+    if (card) { card.classList.remove('sent'); void card.offsetWidth; card.classList.add('sent'); }
   });
 
   // Settings panel: a design tool. One collapsible group per goal; controls write CSS variables, remember them, and copy them out

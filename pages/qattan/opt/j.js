@@ -42,3 +42,26 @@ document.querySelectorAll('.tlx').forEach(tl => {
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   addEventListener('resize', update); update();
 });
+
+// Small screens: the menu button opens the main menu as a list; tapping a name opens its links
+(() => {
+  const top = document.querySelector('.top'), burger = top && top.querySelector('.burger');
+  if (!burger) return;
+  const small = matchMedia('(max-width: 1180px)'), items = [...top.querySelectorAll('.ti')];
+  const fold = except => items.forEach(t => { if (t !== except) { t.classList.remove('on'); const a = t.querySelector('.tab[aria-haspopup]'); if (a && small.matches) a.setAttribute('aria-expanded', 'false'); } });
+  const set = open => { top.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); if (!open) fold(); };
+  burger.addEventListener('click', () => set(!top.classList.contains('open')));
+  items.forEach(t => {
+    const a = t.querySelector('.tab');
+    a.addEventListener('click', e => {
+      if (!small.matches) return;
+      if (!t.querySelector('.sub')) return set(false);
+      e.preventDefault(); fold(t);
+      a.setAttribute('aria-expanded', String(t.classList.toggle('on')));
+    });
+    t.querySelectorAll('.sub a').forEach(l => l.addEventListener('click', () => { if (small.matches) set(false); }));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.tabs, .burger')) set(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); burger.focus(); } });
+  small.addEventListener('change', () => { set(false); items.forEach(t => { const a = t.querySelector('.tab'); a.removeAttribute('aria-expanded'); }); });
+})();
