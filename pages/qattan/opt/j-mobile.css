@@ -154,7 +154,7 @@
   .im-photo img { object-position: 60% center; }
   .total { inset-inline: var(--px); bottom: -46px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 20px 22px; box-shadow: 0 18px 30px -20px rgba(16, 24, 32, .7); }
   .total b { font-size: 46px; }
-  .total span { margin: 0; color: var(--navy); font-weight: 500; }
+  .total span { margin: 0; color: var(--navy-text, var(--navy)); font-weight: 500; }
   .im-body { padding-block: 88px 56px; background: var(--navy); }
   .figs { gap: 0 24px; }
   .figs li { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: 4px; }

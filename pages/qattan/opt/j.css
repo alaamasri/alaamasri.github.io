@@ -13,18 +13,18 @@
 }
 
 /* ===== Header: navy ink on the paper ===== */
-.top { background: none; color: var(--navy); }
+.top { background: none; color: var(--navy-text, var(--navy)); }
 .top::after { display: none; }
-.top .tab { color: var(--navy); }
+.top .tab { color: var(--navy-text, var(--navy)); }
 .top .tab::after { background: var(--red); }
 .top .sub { top: calc(100% + -29px); }
-.top .ibtn { color: var(--navy); }
+.top .ibtn { color: var(--navy-text, var(--navy)); }
 .top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(64, 84, 100, .08); }
-.support { border-color: rgba(64, 84, 100, .4); color: var(--navy); }
+.support { border-color: rgba(64, 84, 100, .4); color: var(--navy-text, var(--navy)); }
 .support:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 
 /* ===== The poster ===== */
-.poster-hall { background: var(--paper); color: var(--navy); }
+.poster-hall { background: var(--paper); color: var(--navy-text, var(--navy)); }
 .poster-hall::after { display: none; }
 
 /* The print: a framed, hard black-and-white photograph printed onto the paper */
@@ -37,8 +37,8 @@
 .series { position: absolute; top: 136px; inset-inline-start: calc(var(--px) + 16px); z-index: 2; display: flex; align-items: center; gap: 14px; padding: 6px 12px; border-radius: 7px; background: var(--paper); }
 .nums { display: flex; gap: 2px; }
 .nums button { padding: 3px 5px; font-size: 13px; letter-spacing: .06em; color: var(--mute); border-bottom: 2px solid transparent; font-variant-numeric: tabular-nums; }
-.nums button[aria-selected="true"] { color: var(--navy); border-color: var(--red); }
-.series .cap { font-size: 13px; color: var(--navy); }
+.nums button[aria-selected="true"] { color: var(--navy-text, var(--navy)); border-color: var(--red); }
+.series .cap { font-size: 13px; color: var(--navy-text, var(--navy)); }
 
 /* One heavy line across the sheet */
 .poster-hall h1 { position: absolute; inset-inline: var(--px); bottom: 118px; font-family: var(--poster); font-weight: 400; font-size: min(5.15vw, 73px); margin-bottom: 10px; line-height: 1.15; white-space: nowrap; color: #10162A; }
@@ -46,12 +46,12 @@
 .foot-row { position: absolute; inset-inline: var(--px); bottom: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .foot-row .lede { font-size: 18px; color: var(--ink-2); }
 .foot-row .ctas { display: flex; gap: 12px; }
-.btn-line { border: 1px solid rgba(64, 84, 100, .45); color: var(--navy); }
+.btn-line { border: 1px solid rgba(64, 84, 100, .45); color: var(--navy-text, var(--navy)); }
 .btn-line .i { width: 14px; height: 14px; }
 .btn-line:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 
 /* The next event: a ticket pasted over the print's corner, with a big poster date */
-.ticket { position: absolute; inset-inline-end: calc(var(--px) + 28px); bottom: 228px; z-index: 2; display: flex; align-items: stretch; width: 380px; overflow: hidden; border-radius: 7px; background: #fff; color: var(--navy); transition: transform .3s var(--ease); }
+.ticket { position: absolute; inset-inline-end: calc(var(--px) + 28px); bottom: 228px; z-index: 2; display: flex; align-items: stretch; width: 380px; overflow: hidden; border-radius: 7px; background: #fff; color: var(--navy-text, var(--navy)); transition: transform .3s var(--ease); }
 .ticket .date { display: grid; place-content: center; width: 96px; flex: none; background: var(--red); color: #fff; text-align: center; font-size: 14px; }
 .ticket .date b { font-family: var(--poster); font-weight: 400; font-size: 46px; line-height: 1; font-variant-numeric: tabular-nums; }
 .ticket .what { display: grid; gap: 2px; padding: 16px 18px; flex: 1; }
@@ -65,7 +65,7 @@
 .poster-hall .rail { inset-inline-start: auto; inset-inline-end: calc(var(--px) + 16px); top: calc((120px + 100% - 360px) / 2); translate: 0 -50%; padding: 10px 0; gap: 2px; border-radius: 7px;
   background: rgba(244, 239, 228, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .poster-hall .rail::before, .poster-hall .rail::after { display: none; }
-.poster-hall .rail a { color: var(--navy); }
+.poster-hall .rail a { color: var(--navy-text, var(--navy)); }
 .poster-hall .rail a:hover { color: var(--red); }
 
 /* ===== Every photograph below is printed the same way: hard black and white on the paper ===== */
@@ -93,11 +93,11 @@
 .st-h { background: var(--red); }
 .st-h p { color: #fff; }
 .act.hot { background: var(--navy); }
-.act.hot .ic { color: var(--navy); }
+.act.hot .ic { color: var(--navy-text, var(--navy)); }
 .act.hot:hover { background: var(--red); }
 .sec.letter { background: var(--paper-2); padding-block: 0; overflow: visible; }
 .letter .btn-navy { background: var(--navy); color: #fff; padding-inline: 32px; }
-.letter .btn-navy:hover { background: #fff; color: var(--navy); }
+.letter .btn-navy:hover { background: #fff; color: var(--navy-text, var(--navy)); }
 
 /* ===== Soft corners on every button, icon tile and popup ===== */
 .btn, .ibtn, .support, .more .c, .pcard .go, .act .ic, .letter .ic,
@@ -131,7 +131,7 @@
 .glist, .evs { border-top: 6px solid var(--navy); }
 .glist a, .evs li { border-bottom: 2px solid var(--navy); }
 .glist .date b, .evs .date b { font-family: var(--poster); font-weight: 400; font-size: 64px; line-height: 1; color: var(--red); }
-.glist .date i, .evs .date i { font-size: 14px; color: var(--navy); font-weight: 600; }
+.glist .date i, .evs .date i { font-size: 14px; color: var(--navy-text, var(--navy)); font-weight: 600; }
 .glist h4, .evs h3 { font-family: var(--poster); font-weight: 400; font-size: 30px; line-height: 1.3; }
 .glist .bar { height: 4px; background: rgba(64, 84, 100, .12); }
 
@@ -172,7 +172,7 @@
 .lib .lx-line { margin: 16px 0 0; font-size: 18px; color: var(--ink-2); }
 .lib .lx-q { display: flex; margin-top: 30px; border-radius: 7px; }
 .lib .lx-f { flex: 1; display: flex; align-items: center; gap: 12px; height: 58px; padding-inline: 18px; background: var(--paper); border-start-start-radius: 7px; border-end-start-radius: 7px; }
-.lib .lx-f .i { width: 18px; height: 18px; color: var(--navy); }
+.lib .lx-f .i { width: 18px; height: 18px; color: var(--navy-text, var(--navy)); }
 .lib .lx-f input { flex: 1; font-size: 16px; }
 .lib .lx-f input::placeholder { color: var(--mute); }
 .lib .lx-q .btn { height: 58px; padding-inline: 32px; border-radius: 0; border-start-end-radius: 7px; border-end-end-radius: 7px; }
@@ -188,7 +188,7 @@
 /* Directory: a street flyer with the departments as tear-off tabs along its foot */
 .dir .dx-flyer { margin-top: 0; background: #fff; box-shadow: 0 26px 44px -30px rgba(64, 84, 100, .45); rotate: -.4deg; }
 .dir .dx-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 48px 52px 40px; }
-.dir .dx-body p { margin: 0; font: 400 46px/1.25 var(--poster); color: var(--navy); }
+.dir .dx-body p { margin: 0; font: 400 46px/1.25 var(--poster); color: var(--navy-text, var(--navy)); }
 .dir .dx-body a { display: inline-flex; align-items: center; gap: 10px; flex: none; height: 52px; padding-inline: 26px; border-radius: 7px; background: var(--navy); color: #fff; font: 500 15px var(--text); transition: background .2s; }
 .dir .dx-body a:hover { background: var(--red-ink); }
 .dir .dx-body a .i { width: 17px; height: 17px; }
@@ -212,15 +212,15 @@
 /* The library photograph runs edge to edge between its neighbours, with no paper gap above or below */
 .sec.lib { padding-block: 0; }
 /* Newsletter: the sign-up form inside an airmail envelope, the Qattan mark as its stamp */
-.letter .nx { display: block; margin: 0; padding: 0; background: none; color: var(--navy); }
+.letter .nx { display: block; margin: 0; padding: 0; background: none; color: var(--navy-text, var(--navy)); }
 .letter .env { position: relative; max-width: 880px; margin-inline: auto; padding: 8px; background: repeating-linear-gradient(-45deg, var(--red) 0 22px, #fff 22px 34px, var(--navy) 34px 56px, #fff 56px 68px); box-shadow: 0 34px 50px -34px rgba(64, 84, 100, .5); rotate: -.6deg; }
 .letter .env-in { position: relative; padding: 56px 64px 60px; background: #fff; }
 .letter .stamp { position: absolute; top: 28px; inset-inline-end: 32px; display: grid; place-items: center; width: 84px; height: 100px; padding: 10px; background: var(--paper); outline: 2px dashed rgba(64, 84, 100, .3); outline-offset: -6px; rotate: 6deg; }
 .letter .stamp img { width: 100%; height: auto; }
-.letter .nx h2 { color: var(--navy); border-top-color: var(--navy); }
+.letter .nx h2 { color: var(--navy-text, var(--navy)); border-top-color: var(--navy); }
 .letter .nx .lede { margin: 16px 0 0; font: 500 19px/1.6 var(--text); color: var(--ink-2); }
 .letter .nx form { display: flex; gap: 12px; margin-top: 34px; }
-.letter .nx input { flex: 1; height: 56px; border-bottom: 2px solid var(--navy); font-size: 17px; color: var(--navy); }
+.letter .nx input { flex: 1; height: 56px; border-bottom: 2px solid var(--navy); font-size: 17px; color: var(--navy-text, var(--navy)); }
 .letter .nx input::placeholder { color: var(--mute); }
 .letter .nx .btn { height: 56px; padding-inline: 34px; background: var(--red-ink); color: #fff; }
 .letter .nx .btn:hover { background: var(--navy); color: #fff; }
@@ -228,9 +228,9 @@
 /* Timeline: a horizontal run of milestones, each a wide photograph with its year set upright beside a fine rule */
 .tline.tlx { margin-top: 180px; }
 .tlx-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 36px; }
-.tline.tlx h3 { margin: 0; font: 400 clamp(30px, 3vw, 42px)/1.15 var(--poster); color: var(--navy); }
+.tline.tlx h3 { margin: 0; font: 400 clamp(30px, 3vw, 42px)/1.15 var(--poster); color: var(--navy-text, var(--navy)); }
 .tlx-nav { display: flex; gap: 28px; }
-.tlx-nav button, .tlx-nav button:hover { display: grid; place-items: center; padding: 10px 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--navy); cursor: pointer; transition: opacity .3s var(--ease), translate .3s var(--ease); }
+.tlx-nav button, .tlx-nav button:hover { display: grid; place-items: center; padding: 10px 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--navy-text, var(--navy)); cursor: pointer; transition: opacity .3s var(--ease), translate .3s var(--ease); }
 .tlx-nav button:focus-visible { outline: 2px solid var(--red-ink); outline-offset: 4px; }
 .tlx-nav button:disabled { opacity: .25; cursor: default; }
 .tlx-nav button:not(:disabled):hover { translate: -4px 0; }
@@ -249,7 +249,7 @@
 .tlx-item.on .tlx-yr { color: var(--red-ink); }
 .tlx-item figure { grid-area: 1 / 2; margin: 30px 0 0; }
 .tlx-item img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.tlx-item h4 { grid-area: 2 / 2; margin: 22px 0 0; font: 400 21px/1.4 var(--poster); color: var(--navy); }
+.tlx-item h4 { grid-area: 2 / 2; margin: 22px 0 0; font: 400 21px/1.4 var(--poster); color: var(--navy-text, var(--navy)); }
 .tlx-item p { grid-area: 3 / 2; margin: 12px 0 0; max-width: 46ch; font: 400 15px/1.7 var(--text); color: var(--ink-2); }
 @media (max-width: 900px) {
   .tlx-head { margin-bottom: 36px; }

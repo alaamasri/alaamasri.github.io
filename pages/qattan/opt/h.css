@@ -30,15 +30,15 @@ h1, h2, h3, .sec h2, #about-h, .track b, .dcard b, .p-h b, .sub-h, .logos .nm, .
 .top .tab .chev { opacity: .6; }
 .top .tab::after { inset-inline: 14px; bottom: 0; background: #fff; }
 .top .ti:first-child .tab::after { inset-inline-start: 14px; }
-.top .sub { top: calc(100% + 1px); color: var(--navy); }
+.top .sub { top: calc(100% + 1px); color: var(--navy-text, var(--navy)); }
 .tools { display: flex; align-items: center; gap: 6px; margin-inline-start: auto; }
 .top .ibtn { width: 44px; height: 44px; border: 0; background: none; color: #fff; }
 .top .ibtn .i { width: 20px; height: 20px; }
 .top .ibtn:hover, .top .ibtn[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
-.top .panel { top: calc(100% + 34px); color: var(--navy); }
+.top .panel { top: calc(100% + 34px); color: var(--navy-text, var(--navy)); }
 .support { display: inline-flex; align-items: center; gap: 9px; height: 44px; margin-inline-start: 10px; padding-inline: 18px; border: 1px solid rgba(255, 255, 255, .55); font-size: 14px; color: #fff; transition: background .25s, border-color .25s, color .25s; }
 .support .i { width: 16px; height: 16px; color: var(--red); transition: color .25s; }
-.support:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.support:hover { background: #fff; border-color: #fff; color: var(--navy-text, var(--navy)); }
 
 /* Search lives in a panel behind its icon */
 .q-panel { width: 560px; padding: 22px; }
@@ -74,7 +74,7 @@ h1, h2, h3, .sec h2, #about-h, .track b, .dcard b, .p-h b, .sub-h, .logos .nm, .
 .wall .ctas { display: flex; gap: 12px; margin-top: 32px; }
 .btn-glass { border: 1px solid rgba(255, 255, 255, .55); color: #fff; }
 .btn-glass .i { width: 14px; height: 14px; }
-.btn-glass:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.btn-glass:hover { background: #fff; border-color: #fff; color: var(--navy-text, var(--navy)); }
 
 /* Wall label: what is on now, and what comes next */
 .label { position: absolute; inset-inline-end: calc(var(--px) + 56px); bottom: 72px; width: 340px; }
@@ -86,7 +86,7 @@ h1, h2, h3, .sec h2, #about-h, .track b, .dcard b, .p-h b, .sub-h, .logos .nm, .
 .count button.done i::after { transform: scaleX(1); }
 .hall.paused .count button[aria-selected="true"] i::after { animation-play-state: paused; }
 @keyframes fill { to { transform: scaleX(1); } }
-.plate { padding: 20px 22px 18px; background: var(--wall); color: var(--navy); }
+.plate { padding: 20px 22px 18px; background: var(--wall); color: var(--navy-text, var(--navy)); }
 .plate b { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.3; }
 .plate small { display: block; margin-top: 4px; font-size: 13px; color: var(--mute); }
 .plate.swap b, .plate.swap small { animation: rise .7s var(--ease-out); }
@@ -109,7 +109,7 @@ h1, h2, h3, .sec h2, #about-h, .track b, .dcard b, .p-h b, .sub-h, .logos .nm, .
 .sec.prog, .sec.ev, .sec.dir { background: var(--floor); }
 
 /* Story: an introduction wall; the quote is a white wall plate */
-.quote { background: var(--wall); color: var(--navy); border-top: 3px solid var(--red); }
+.quote { background: var(--wall); color: var(--navy-text, var(--navy)); border-top: 3px solid var(--red); }
 .quote p { font-weight: 500; }
 .quote em { color: var(--red-text); }
 .quote footer { color: var(--mute); }
@@ -178,14 +178,14 @@ h4, .glist h4, .ncard h4, .evs h3, .record h3, .arcard b, .act b, .dcard.faq b, 
 .top .tab .chev { display: none; }
 
 /* One plate: the next event sits inside the wall label, under a hairline */
-.plate .next { margin: 14px -22px -18px; padding: 13px 22px; background: none; border-top: 1px solid var(--line); color: var(--navy); }
+.plate .next { margin: 14px -22px -18px; padding: 13px 22px; background: none; border-top: 1px solid var(--line); color: var(--navy-text, var(--navy)); }
 .plate .next span { color: var(--mute); font-weight: 400; }
 .plate .next:hover { background: var(--floor); }
 
 /* Figures become white wall labels with navy numbers; red marks the hero title, the main action and the chronology */
-.total, .lib .stat { background: var(--wall); color: var(--navy); }
+.total, .lib .stat { background: var(--wall); color: var(--navy-text, var(--navy)); }
 .total span, .lib .stat span { color: var(--mute); font-weight: 400; }
-.quote em { color: var(--navy); font-weight: 600; }
+.quote em { color: var(--navy-text, var(--navy)); font-weight: 600; }
 .track li.now b { color: var(--red); }
 .ruler::after { background: var(--red); }
 
