@@ -32,24 +32,32 @@ document.querySelectorAll('.tlx').forEach(tl => {
   const track = tl.querySelector('.tlx-track'), items = [...track.children];
   const prev = tl.querySelector('.prev'), next = tl.querySelector('.next');
   const rtl = getComputedStyle(track).direction === 'rtl';
+  const last = items.length - 1, start = el => rtl ? -(el.offsetLeft + el.offsetWidth) : el.offsetLeft;
+  const end = () => track.scrollWidth - track.clientWidth;
+  /* where each milestone stops; on wide screens the last few share the end of the run */
+  const stop = i => Math.min(end(), start(items[i]) - start(items[0]));
+  /* the milestone asked for with the arrows, until the visitor scrolls by hand; quick taps count on from it */
+  let goal = null;
+  const at = () => {
+    if (goal !== null) return goal;
+    const x = Math.abs(track.scrollLeft);
+    if (x >= end() - 2) return last;
+    return items.reduce((best, _, i) => Math.abs(stop(i) - x) < Math.abs(stop(best) - x) ? i : best, 0);
+  };
   const update = () => {
-    const best = Math.min(items.length - 1, Math.round(Math.abs(track.scrollLeft) / items[0].offsetWidth));
-    items.forEach((it, i) => it.classList.toggle('on', i === best));
-    prev.disabled = best === 0; next.disabled = best === items.length - 1;
+    const now = at();
+    items.forEach((it, i) => it.classList.toggle('on', i === now));
+    prev.disabled = now === 0; next.disabled = now === last;
   };
-  /* each tap aims at a milestone, counted from the last one asked for, so quick taps are never lost */
-  const at = () => Math.min(items.length - 1, Math.round(Math.abs(track.scrollLeft) / items[0].offsetWidth));
-  let goal = null, rest;
-  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { goal = null; }, 400); };
   const go = dir => {
-    goal = Math.max(0, Math.min(items.length - 1, (goal ?? at()) + dir));
-    track.scrollTo({ left: (rtl ? -1 : 1) * Math.abs(items[goal].offsetLeft + (rtl ? items[goal].offsetWidth : 0) - items[0].offsetLeft - (rtl ? items[0].offsetWidth : 0)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    settle();
+    goal = Math.max(0, Math.min(last, at() + dir));
+    track.scrollTo({ left: (rtl ? -1 : 1) * stop(goal), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    update();
   };
-  track.addEventListener('scroll', settle, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(t => track.addEventListener(t, () => { goal = null; }, { passive: true }));
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
-  addEventListener('resize', update); update();
+  addEventListener('resize', () => { goal = null; update(); }); update();
 });
 
 // Small screens: the menu button opens the main menu as a list; tapping a name opens its links
