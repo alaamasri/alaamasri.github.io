@@ -1,0 +1,46 @@
+/* Scroll motion for options J and K, in the language of the AEG and Talhouni sites (same easing, timings, distances).
+   Nothing is hidden by this file alone: without reveal.js every block is simply visible. */
+:root { --m-ease: cubic-bezier(.16, 1, .3, 1); --m-x: -1; }
+[dir="rtl"] { --m-x: 1; }
+
+/* Lines that draw themselves from the reading side (reveal.js swaps the border for this) */
+.m-line { position: relative; }
+.m-line.m-top { border-top-color: transparent !important; }
+.m-line.m-bottom { border-bottom-color: transparent !important; }
+.m-line.m-top::before, .m-line.m-bottom::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; transform-origin: left; }
+[dir="rtl"] .m-line.m-top::before, [dir="rtl"] .m-line.m-bottom::after { transform-origin: right; }
+.m-line.m-top::before { top: calc(-1 * var(--m-top-w)); height: var(--m-top-w); background: var(--m-top); }
+.m-line.m-bottom::after { bottom: calc(-1 * var(--m-bottom-w)); height: var(--m-bottom-w); background: var(--m-bottom); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening: the headline glides in from the reading side and settles, the rest follows as a quiet second beat */
+  /* J: the opening is one scene. Photo, headline and event card overlap on one curve, start a breath apart
+     and all settle at the same moment (delay + duration = --m-meet) */
+  .poster-hall { --m-meet: 2s; --m-soft: cubic-bezier(.33, 0, .2, 1); }
+  .poster-hall :is(.prints, .series, .rail, h1, .ticket) { animation: m-in calc(var(--m-meet) - var(--d, 0s)) var(--m-soft) var(--d, 0s) backwards; }
+  .poster-hall h1 { --d: .2s; }
+  .poster-hall :is(.series, .rail) { --d: .4s; }
+  .poster-hall .ticket { --d: .4s; animation-name: m-in, m-down; } /* also comes down from above */
+  /* K: the headline types itself (reveal.js); where that is not possible it simply fades in */
+  .k-hero h1 { position: relative; animation: m-in 1.8s ease 100ms backwards; }
+  .k-hero h1.m-type { animation: none; }
+  ::highlight(untyped) { color: transparent; }
+  .m-caret { position: absolute; width: 3px; border-radius: 1px; background: currentColor; pointer-events: none; }
+  .m-caret.wait { animation: m-blink 1s steps(1) infinite; }
+  .m-caret.done { opacity: 0; transition: opacity .5s ease; }
+  .k-hero .in { animation: none; }
+  .poster-hall .lede, .poster-hall .ctas, .k-hero .lede, .k-hero .acts { animation: m-in 2.2s var(--m-ease) 350ms backwards, m-up 2.2s var(--m-ease) 350ms backwards; }
+  .k-hero .k-next { animation: m-in 2.2s var(--m-ease) 600ms backwards; }
+
+  /* Photographs drift slowly inside a still frame; reveal.js writes --py. The picture is a little larger than its place and
+     crops itself back to it, so the box around it never clips the cards that hang over the edge */
+  .m-side { overflow-x: clip; } /* the larger picture must not widen the page */
+  .m-drift { scale: 1.14; translate: 0 var(--py, 0px); will-change: translate, clip-path;
+    clip-path: inset(calc(6.14% - var(--py, 0px) / 1.14) 6.14% calc(6.14% + var(--py, 0px) / 1.14)); }
+  .prints .print, .k-hero > img { translate: 0 var(--py, 0px); }
+  .foot::after { translate: 0 var(--py, 0px); }
+}
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-down { from { translate: 0 -48px; } }
+@keyframes m-up { from { translate: 0 10px; } }
+@keyframes m-blink { 50% { opacity: 0; } }

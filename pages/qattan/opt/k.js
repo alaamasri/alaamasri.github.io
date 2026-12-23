@@ -319,3 +319,25 @@
     addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
   }
 })();
+
+// Library tags on phones: one line only; tags that do not fit are dropped and the line ends with "…"
+(() => {
+  const row = document.querySelector('.k-topics');
+  if (!row) return;
+  const phone = matchMedia('(max-width: 640px)'), tags = [...row.children];
+  const more = document.createElement('a');
+  more.href = '#';
+  more.textContent = '…';
+  more.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'All topics' : 'كل المواضيع');
+  row.append(more);
+  const fit = () => {
+    tags.forEach(t => { t.hidden = false; });
+    more.hidden = true;
+    if (!phone.matches || row.scrollWidth <= row.clientWidth) return;
+    more.hidden = false;
+    for (let i = tags.length - 1; i > 0 && row.scrollWidth > row.clientWidth; i--) tags[i].hidden = true;
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+})();

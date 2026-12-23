@@ -3,7 +3,9 @@
    one heavy headline across the sheet; red ink for the title words and the main action. */
 
 :root {
-  --navy: #405464;       /* J runs on a slate blue in place of the shared navy; the hero headline keeps the original */
+  --navy: #405464;       /* J runs on a slate blue in place of the shared navy; text and headings use --navy-text */
+  --navy-text: #222b34;  /* text, headings and the bar above them */
+  --ink-2: #222b34;
   --navy-2: #344552;
   --line: rgba(64, 84, 100, .2);
   --paper: #F4EFE4;      /* light manila poster stock */
@@ -41,7 +43,7 @@
 .series .cap { font-size: 13px; color: var(--navy-text, var(--navy)); }
 
 /* One heavy line across the sheet */
-.poster-hall h1 { position: absolute; inset-inline: var(--px); bottom: 118px; font-family: var(--poster); font-weight: 400; font-size: min(5.15vw, 73px); margin-bottom: 10px; line-height: 1.15; white-space: nowrap; color: #10162A; }
+.poster-hall h1 { position: absolute; inset-inline: var(--px); bottom: 118px; font-family: var(--poster); font-weight: 400; font-size: min(5.15vw, 73px); margin-bottom: 10px; line-height: 1.15; white-space: nowrap; color: var(--navy-text); }
 .poster-hall h1 em { font-style: normal; color: var(--red); }
 .foot-row { position: absolute; inset-inline: var(--px); bottom: 48px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .foot-row .lede { font-size: 18px; color: var(--ink-2); }
@@ -114,7 +116,7 @@
    ===================================================================== */
 
 /* Section titles: Lalezar under a thick printed bar */
-.sec h2 { font-size: 60px; line-height: 1.15; padding-top: 22px; border-top: 6px solid var(--navy); width: fit-content; max-width: 100%; }
+.sec h2 { font-size: 60px; line-height: 1.15; padding-top: 22px; border-top: 6px solid var(--navy-text); width: fit-content; max-width: 100%; }
 .sec.letter h2, .st-h h2 { border-top-color: #fff; }
 .sec.dir h2 { font-size: 52px; }
 
@@ -217,7 +219,7 @@
 .letter .env-in { position: relative; padding: 56px 64px 60px; background: #fff; }
 .letter .stamp { position: absolute; top: 28px; inset-inline-end: 32px; display: grid; place-items: center; width: 84px; height: 100px; padding: 10px; background: var(--paper); outline: 2px dashed rgba(64, 84, 100, .3); outline-offset: -6px; rotate: 6deg; }
 .letter .stamp img { width: 100%; height: auto; }
-.letter .nx h2 { color: var(--navy-text, var(--navy)); border-top-color: var(--navy); }
+.letter .nx h2 { color: var(--navy-text, var(--navy)); border-top-color: var(--navy-text); }
 .letter .nx .lede { margin: 16px 0 0; font: 500 19px/1.6 var(--text); color: var(--ink-2); }
 .letter .nx form { display: flex; gap: 12px; margin-top: 34px; }
 .letter .nx input { flex: 1; height: 56px; border-bottom: 2px solid var(--navy); font-size: 17px; color: var(--navy-text, var(--navy)); }
@@ -245,7 +247,7 @@
 .tlx-yc::after { content: ""; position: absolute; top: -6px; inset-inline-start: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 0 0 1px rgba(64, 84, 100, .4); }
 .tlx-item.on .tlx-yc::before { background: var(--red-ink); }
 .tlx-item.on .tlx-yc::after { top: -10px; inset-inline-start: -10px; width: 21px; height: 21px; border-radius: 0; box-shadow: none; background: var(--red-ink); -webkit-mask: url("../img/tatreez-full.svg") center / contain no-repeat; mask: url("../img/tatreez-full.svg") center / contain no-repeat; }
-.tlx-yr { writing-mode: vertical-rl; rotate: 180deg; font: 400 60px/.9 var(--poster); color: rgba(64, 84, 100, .75); font-variant-numeric: lining-nums; transition: color .6s var(--ease); }
+.tlx-yr { writing-mode: vertical-rl; rotate: 180deg; font: 400 60px/.9 var(--poster); color: rgba(34, 43, 52, .75); font-variant-numeric: lining-nums; transition: color .6s var(--ease); }
 .tlx-item.on .tlx-yr { color: var(--red-ink); }
 .tlx-item figure { grid-area: 1 / 2; margin: 30px 0 0; }
 .tlx-item img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }

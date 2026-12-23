@@ -119,7 +119,7 @@
   .top { gap: 8px; height: 76px; }
   .top .logo img { height: 46px; }
   .top .tools { gap: 0; }
-  .top .tools .support { display: none; }
+  .top .tools .support, .top .dd:has(> [aria-controls="dd-qa"]) { display: none; }
   .top .m-support { display: flex; align-items: center; justify-content: center; gap: 10px; flex: none; height: 50px; margin: 22px 0 0; border: 0; background: var(--red-ink); color: #fff; font-size: 16px; }
   .top .m-support .i { color: #fff; }
   .top .tabs { max-height: calc(100dvh - 76px); }
@@ -240,6 +240,10 @@
 
   .foot { padding-block: 56px 28px; }
   .f-links { white-space: normal; }
+  /* Three contact buttons share one line, label only */
+  .f-voice .btn .i { display: none; }
+  .f-voice .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .f-voice .btn { justify-content: center; height: auto; min-height: 50px; padding: 8px 4px; font-size: clamp(11px, 3.2vw, 13px); line-height: 1.3; text-align: center; white-space: normal; }
   .legal { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
 }
 

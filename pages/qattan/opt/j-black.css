@@ -1,6 +1,0 @@
-/* Option J Black: option J with its navy text and headings in #222b34. Loaded last.
-   Dark blocks, buttons and hairlines keep J's slate blue. */
-:root { --navy-text: #222b34; --ink-2: #222b34; }
-.poster-hall h1 { color: var(--navy-text); }
-.sec h2, .letter .nx h2 { border-top-color: var(--navy-text); }
-.tlx-yr { color: rgba(34, 43, 52, .75); }
