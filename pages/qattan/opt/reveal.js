@@ -51,7 +51,7 @@
     ['.story .txt > *', 'up', 80],
     ['.story .quote', 'slow', 0],
     ['.tlx-head > *', 'up', 80],
-    ['.tlx-item', 'side', 90],
+    ['.tlx-item > *', 'side', 0], // the contents, not the slide: moving a slide would move the place it stops at
     ['.im-body .lead > *', 'up', 80],
     ['.figs > li', 'up', 60],
     ['.im-body .note', 'small', 0],

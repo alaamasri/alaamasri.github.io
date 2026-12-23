@@ -254,12 +254,19 @@
 .tlx-item h4 { grid-area: 2 / 2; margin: 22px 0 0; font: 400 21px/1.4 var(--poster); color: var(--navy-text, var(--navy)); }
 .tlx-item p { grid-area: 3 / 2; margin: 12px 0 0; max-width: 46ch; font: 400 15px/1.7 var(--text); color: var(--ink-2); }
 @media (max-width: 900px) {
-  .tlx-head { margin-bottom: 36px; }
-  .tlx-nav { display: none; }
+  /* the title keeps the full width; the arrows sit under the milestones, in line with the photograph, each a full thumb-size target */
+  .tline.tlx { display: flex; flex-direction: column; }
+  .tlx-head { display: contents; }
+  .tline.tlx h3 { margin-bottom: 36px; }
+  .tlx-nav { order: 1; gap: 4px; margin-top: 16px; margin-inline-start: 52px; }
+  .tlx-nav button, .tlx-nav button:hover { width: 52px; height: 48px; padding: 0; }
+  .tlx-nav svg { width: 40px; height: 14px; stroke-width: 2; }
   .tlx-item { flex-basis: 80vw; grid-template-columns: 44px 1fr; column-gap: 14px; padding-inline-end: 20px; }
   .tlx-yr { font-size: 44px; }
   .tlx-item h4 { margin-top: 16px; font-size: 18px; }
+  .tlx-item p { font-size: 12px; }
 }
+@media (hover: none) { .tlx-nav button:not(:disabled):hover { translate: none; } } /* no stuck nudge after a tap */
 @media (prefers-reduced-motion: reduce) { .tlx-item, .tlx-yr, .tlx-nav button { transition: none; } }
 /* Events calendar on white */
 .sec.ev { background: #fff; }

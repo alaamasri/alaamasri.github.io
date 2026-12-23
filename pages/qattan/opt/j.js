@@ -37,7 +37,16 @@ document.querySelectorAll('.tlx').forEach(tl => {
     items.forEach((it, i) => it.classList.toggle('on', i === best));
     prev.disabled = best === 0; next.disabled = best === items.length - 1;
   };
-  const go = dir => { const w = items[0].getBoundingClientRect().width; track.scrollBy({ left: (rtl ? -1 : 1) * dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  /* each tap aims at a milestone, counted from the last one asked for, so quick taps are never lost */
+  const at = () => Math.min(items.length - 1, Math.round(Math.abs(track.scrollLeft) / items[0].offsetWidth));
+  let goal = null, rest;
+  const settle = () => { clearTimeout(rest); rest = setTimeout(() => { goal = null; }, 400); };
+  const go = dir => {
+    goal = Math.max(0, Math.min(items.length - 1, (goal ?? at()) + dir));
+    track.scrollTo({ left: (rtl ? -1 : 1) * Math.abs(items[goal].offsetLeft + (rtl ? items[goal].offsetWidth : 0) - items[0].offsetLeft - (rtl ? items[0].offsetWidth : 0)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    settle();
+  };
+  track.addEventListener('scroll', settle, { passive: true });
   prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
   track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
   addEventListener('resize', update); update();
